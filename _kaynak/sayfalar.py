@@ -7,8 +7,9 @@ from sablon import *
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def yaz(path, html):
-    hedef = os.path.join(KOK, path.strip("/"), "index.html") if path != "/" else os.path.join(KOK, "index.html")
+def yaz(key, html):
+    path = url(key)
+    hedef = os.path.join(KOK, path.strip("/"), "index.html") if path.strip("/") else os.path.join(KOK, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     with open(hedef, "w", encoding="utf-8") as f:
         f.write(html)
@@ -20,7 +21,7 @@ def yaz(path, html):
 # =====================================================================
 def ana_sayfa():
     planets = "".join(
-        f'<a href="/{p[0]}/" class="planet" style="--a:{i*72}deg;--c:{p[3]}"><span>{ic(p[5])}<em>{p[1].replace("Sihirli ","")}</em></span></a>'
+        f'<a href="{url(p[0])}" class="planet" style="--a:{i*72}deg;--c:{p[3]}"><span>{ic(p[5])}<em>{p[1].replace("Sihirli ","")}</em></span></a>'
         for i, p in enumerate(PROGS))
     cards_txt = {
         "matematik-ozel-dersi": "Matematik öğretmenimizle birebir ve küçük grup dersler. Ezber yok, mantık var.",
@@ -30,7 +31,7 @@ def ana_sayfa():
         "sihirli-bilsem": "1–3. sınıflar için merak uyandıran, düşündüren özgün beceri etkinlikleri.",
     }
     cards = "".join(
-        f'''<a href="/{p[0]}/" class="card tilt reveal" style="--c:{p[3]}">
+        f'''<a href="{url(p[0])}" class="card tilt reveal" style="--c:{p[3]}">
         <div class="card-ic">{ic(p[5])}</div><h3>{p[2]}</h3><p>{cards_txt[p[0]]}</p>
         <span class="more">Sayfayı incele {ic("i-arrow")}</span></a>''' for p in PROGS)
 
@@ -54,10 +55,10 @@ def ana_sayfa():
     rows = ""
     for i, (slug, h, t, bl) in enumerate(show):
         p = PROG[slug]
-        vis = f'<img src="/assets/logo/{p[6]}.svg" alt="{p[2]}">' if p[6] else f'<div class="sc-ic">{ic(p[5])}</div><b>{p[2]}</b>'
+        vis = f'<img src="/assets/logo/{p[6]}.svg" alt="{p[2]}" class="lg-d"><img src="/assets/logo/{p[6]}-beyaz.svg" alt="" class="lg-l">' if p[6] else f'<div class="sc-ic">{ic(p[5])}</div><b>{p[2]}</b>'
         li = "".join(f"<li>{ic('i-check')}{x}</li>" for x in bl)
         rows += f'''<div class="srow{' rev' if i % 2 else ''}" style="--c:{p[3]};--c2:{p[4]}">
-      <a href="/{slug}/" class="svis reveal" aria-label="{p[2]}">
+      <a href="{url(slug)}" class="svis reveal" aria-label="{p[2]}">
         <div class="svis-in">{vis}</div>
         <span class="sh1"></span><span class="sh2"></span><span class="sh3"></span>
       </a>
@@ -66,7 +67,7 @@ def ana_sayfa():
         <h3>{h}</h3>
         <p>{t}</p>
         <ul class="feats">{li}</ul>
-        <a href="/{slug}/" class="btn btn-c">Detaylı incele {ic("i-arrow","ic")}</a>
+        <a href="{url(slug)}" class="btn btn-c">Detaylı incele {ic("i-arrow","ic")}</a>
       </div>
     </div>'''
 
@@ -157,9 +158,9 @@ def ana_sayfa():
 
 {contact_block(sid="iletisim-form")}
 """
-    return page("/", "Sihirli Akademi Sakarya | Matematik, Öğrenci Koçluğu, Sihirli Okuma, Dikkat ve Bilsem",
+    return page("home", "Sihirli Akademi Sakarya | Matematik, Öğrenci Koçluğu, Sihirli Okuma, Dikkat ve Bilsem",
                 "Sihirli Akademi Adapazarı / Sakarya: Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma (hızlı okuma), Sihirli Dikkat ve Sihirli Bilsem programları.",
-                body, "home")
+                body)
 
 
 # =====================================================================
@@ -209,7 +210,7 @@ def matematik():
     ], cls="who3")
     body += demo("Zihnini ısıt: <span class=\"hl\">Hızlı Matematik</span>",
                  "İşlem hızı, matematik başarısının görünmeyen kahramanıdır. Bu küçük oyunla kaç soruyu üst üste doğru yapabildiğini dene. Çocuğunuzla birlikte oynayın, kim daha uzun seri yapacak?<br><br>Merkezimizde işlem hızını ve doğruluğunu ayrıca Sihirli Dikkat'in <b>İşlem Bataryası</b> ile ölçebiliyoruz.",
-                 GAME_MATH)
+                 game_math())
     body += tips("Matematiği evde <span class=\"hl\">sevdirmenin</span> yolları", [
         ("i-shapes", "Günlük hayatta matematik", "Alışverişte para üstünü, mutfakta ölçüleri, yolculukta kalan süreyi birlikte hesaplayın."),
         ("i-heart", "“Ben de sevmezdim” demeyin", "Bu cümle çocuğa matematiğin zor ve kaçınılmaz bir yük olduğu mesajını verir."),
@@ -226,10 +227,10 @@ def matematik():
         ("Çocuğumun gelişimini nasıl takip edeceğim?", "Kontrol testlerinin sonuçlarını ve öğretmen gözlemlerini düzenli olarak sizinle paylaşıyoruz."),
     ])
     body += others(s)
-    body += contact_block("Matematik Özel Dersi", "Matematikle barışmaya <span class=\"hl\">bugün</span> başlayın.")
-    return page(f"/{s}/", "Matematik Özel Dersi Adapazarı | Sihirli Akademi Sakarya",
+    body += contact_block("matematik-ozel-dersi", "Matematikle barışmaya <span class=\"hl\">bugün</span> başlayın.")
+    return page(s, "Matematik Özel Dersi Adapazarı | Sihirli Akademi Sakarya",
                 "Adapazarı'nda matematik özel dersi: matematik öğretmenimizle birebir ve küçük grup dersler, ilkokuldan liseye destek, LGS ve YKS matematik hazırlığı.",
-                body, s)
+                body)
 
 
 # =====================================================================
@@ -286,7 +287,7 @@ def kocluk():
     ], cls="who3", soft=True)
     body += demo("Bir koçluk haftası <span class=\"hl\">nasıl görünür?</span>",
                  "Koçluk programımızda her öğrencinin kendine ait, gerçekçi bir haftalık planı olur. Görevler küçük ve net; ilerleme görünür. Hafta sonunda yapılan koç görüşmesinde neyin işe yaradığını, neyin değişmesi gerektiğini birlikte konuşuruz.",
-                 GAME_PLAN)
+                 game_plan())
     body += tips("Evde çalışma ortamını <span class=\"hl\">destekleyin</span>", [
         ("i-home", "Sabit bir çalışma yeri", "Her gün aynı masada çalışmak, beynin “çalışma moduna” daha hızlı geçmesini sağlar."),
         ("i-phone", "Telefon başka odada", "Çalışma süresince telefonun göz önünde olmaması bile odaklanmayı artırır."),
@@ -303,10 +304,10 @@ def kocluk():
         ("Sonuçları ne zaman görürüz?", "Her öğrenci farklıdır. Çalışma düzenindeki değişim genellikle ilk haftalardan itibaren fark edilir; akademik sonuçlar ise düzenli uygulamayla zaman içinde ortaya çıkar."),
     ])
     body += others(s)
-    body += contact_block("Öğrenci Koçluğu", "Planlı bir başlangıç için <span class=\"hl\">bize yazın.</span>")
-    return page(f"/{s}/", "Öğrenci Koçluğu Adapazarı | Sihirli Akademi Sakarya",
+    body += contact_block("ogrenci-koclugu", "Planlı bir başlangıç için <span class=\"hl\">bize yazın.</span>")
+    return page(s, "Öğrenci Koçluğu Adapazarı | Sihirli Akademi Sakarya",
                 "Adapazarı'nda öğrenci koçluğu: kişiye özel haftalık çalışma programı, verimli çalışma teknikleri, deneme analizi, LGS ve YKS hazırlık koçluğu.",
-                body, s)
+                body)
 
 
 # =====================================================================
@@ -376,7 +377,7 @@ def okuma():
     ])
     body += demo("Okuma hızını <span class=\"hl\">hisset</span>",
                  "Kelimeler ekranın ortasında tek tek belirecek. Kaydırıcıyla hızı artırarak kaç kelime/dakikada hâlâ anlayabildiğini dene. Sihirli Okuma'daki egzersizler, gözün ve zihnin bu hıza adım adım alışmasını sağlar.",
-                 GAME_READ)
+                 game_read())
     body += tips("Okuma alışkanlığı için <span class=\"hl\">evde yapabilecekleriniz</span>", [
         ("i-book", "Her gün birlikte okuyun", "Günde 15–20 dakikalık ortak okuma saati, en güçlü alışkanlıklardan biridir."),
         ("i-heart", "İlgi alanına göre kitap", "Dinozor, uzay, futbol… Çocuğun sevdiği konudaki kitaplar okumayı keyfe dönüştürür."),
@@ -393,10 +394,10 @@ def okuma():
         ("Ne kadar sürede sonuç alınır?", "Her öğrenci farklıdır; ancak düzenli çalışan öğrenciler birkaç hafta içinde belirgin bir gelişim görebilir. Haftalık grafikler bu gelişimi somut olarak gösterir."),
     ])
     body += others(s)
-    body += contact_block("Sihirli Okuma", "Seviye testine <span class=\"hl\">bugün</span> kayıt olun.")
-    return page(f"/{s}/", "Sihirli Okuma Sakarya | Hızlı Okuma Programı | Sihirli Akademi",
+    body += contact_block("sihirli-okuma", "Seviye testine <span class=\"hl\">bugün</span> kayıt olun.")
+    return page(s, "Sihirli Okuma Sakarya | Hızlı Okuma Programı | Sihirli Akademi",
                 "Sihirli Okuma Sakarya bayisi: okuma hızını (kelime/dk) ve anlama oranını ölçen, 4 seviyeli hızlı okuma programı. Göz egzersizleri, okuma oyunları, haftalık gelişim grafiği.",
-                body, s)
+                body)
 
 
 # =====================================================================
@@ -454,7 +455,7 @@ def dikkat():
     ])
     body += demo("Dikkatini <span class=\"hl\">test et</span>",
                  "Bu tablo, dikkat ve görsel tarama becerisini çalıştıran klasik bir etkinliktir. 1'den 16'ya kadar sayıları sırayla ve olabildiğince hızlı bul. Tekrar karıştırıp süreni geliştirmeyi dene!<br><br><small>Bu örnek, Sihirli Dikkat platformundaki ölçümlerin yerine geçmez; yalnızca eğlenceli bir denemedir.</small>",
-                 GAME_SCHULTE)
+                 game_schulte())
     body += tips("Dikkati destekleyen <span class=\"hl\">günlük alışkanlıklar</span>", [
         ("i-moon", "Düzenli uyku", "Yeterli ve düzenli uyku, dikkat ve belleğin en temel yakıtıdır."),
         ("i-target", "Tek seferde tek iş", "Ödev yaparken televizyon ve telefonun kapalı olması, odaklanmayı kolaylaştırır."),
@@ -472,10 +473,10 @@ def dikkat():
         ("Çocuğum her alanda iyiyse ne olacak?", "Güçlü performans gösteren çocuklar için de çalışma önerileri hazırlanır; böylece güçlü yönler daha da desteklenir."),
     ])
     body += others(s)
-    body += contact_block("Sihirli Dikkat", "Ölçüm için <span class=\"hl\">randevu alın.</span>")
-    return page(f"/{s}/", "Sihirli Dikkat Sakarya | Dikkat ve Bilişsel Gelişim | Sihirli Akademi",
+    body += contact_block("sihirli-dikkat", "Ölçüm için <span class=\"hl\">randevu alın.</span>")
+    return page(s, "Sihirli Dikkat Sakarya | Dikkat ve Bilişsel Gelişim | Sihirli Akademi",
                 "Sihirli Dikkat Sakarya bayisi: 13 bilişsel alanı ölçen 3 batarya, 158 etkinlik ve kişisel çalışma listesi. 1–12. sınıf, tarayıcıda çalışır, kurulum gerektirmez.",
-                body, s)
+                body)
 
 
 # =====================================================================
@@ -537,7 +538,7 @@ def bilsem():
     ])
     body += demo("Örüntüyü <span class=\"hl\">bulabilir misin?</span>",
                  "Şekillerin, renklerin ve yönlerin belli bir kurala göre sıralandığı bu küçük bulmacada soru işaretinin yerine hangi şeklin gelmesi gerektiğini bul. Her doğru cevapta yeni bir bulmaca gelir!",
-                 GAME_PUZZLE)
+                 game_puzzle())
     body += tips("Meraklı bir zihin için <span class=\"hl\">evde yapabilecekleriniz</span>", [
         ("i-chat", "Sorularına kucak açın", "“Neden?” sorusunu sabırla dinleyin; cevabı birlikte araştırmak, cevabın kendisinden daha değerlidir."),
         ("i-refresh", "Hata yapmasına izin verin", "Denemekten korkmayan çocuk daha çok öğrenir. Yanlışları düzeltmek yerine “başka nasıl olabilir?” diye sorun."),
@@ -554,10 +555,10 @@ def bilsem():
         ("Çocuğum BİLSEM'e aday gösterilmediyse yine katılabilir mi?", "Elbette. Etkinlikler BİLSEM sürecinden bağımsız olarak, düşünme becerilerini geliştirmek isteyen tüm 1–3. sınıf öğrencileri için uygundur."),
     ])
     body += others(s)
-    body += contact_block("Sihirli Bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
-    return page(f"/{s}/", "Sihirli Bilsem Sakarya | 1–3. Sınıf Beceri Etkinlikleri | Sihirli Akademi",
+    body += contact_block("sihirli-bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
+    return page(s, "Sihirli Bilsem Sakarya | 1–3. Sınıf Beceri Etkinlikleri | Sihirli Akademi",
                 "Sihirli Bilsem Sakarya bayisi: 1–3. sınıf öğrencileri için örüntü, görsel-uzamsal düşünme, mantık ve problem çözme becerilerini geliştiren özgün etkinlikler.",
-                body, s)
+                body)
 
 
 # =====================================================================
@@ -573,18 +574,26 @@ def iletisim():
     body += f"""<section class="section">
   <div class="container">
     {sec_head('Programlarımız', 'Hangi program <span class="hl">ilginizi çekiyor?</span>')}
-    <div class="ogrid">{''.join(f'<a href="/{p[0]}/" class="ocard reveal" style="--c:{p[3]}"><span class="card-ic">{ic(p[5])}</span><b>{p[2]}</b>{ic("i-arrow","oa")}</a>' for p in PROGS)}</div>
+    <div class="ogrid">{prog_links()}</div>
   </div>
 </section>"""
-    return page("/iletisim/", "İletişim | Sihirli Akademi Sakarya",
-                f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body, "iletisim")
+    return page("iletisim", "İletişim | Sihirli Akademi Sakarya",
+                f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body)
+
+
+def hepsi():
+    yaz("home", ana_sayfa())
+    yaz("matematik-ozel-dersi", matematik())
+    yaz("ogrenci-koclugu", kocluk())
+    yaz("sihirli-okuma", okuma())
+    yaz("sihirli-dikkat", dikkat())
+    yaz("sihirli-bilsem", bilsem())
+    yaz("iletisim", iletisim())
 
 
 if __name__ == "__main__":
-    yaz("/", ana_sayfa())
-    yaz("/matematik-ozel-dersi/", matematik())
-    yaz("/ogrenci-koclugu/", kocluk())
-    yaz("/sihirli-okuma/", okuma())
-    yaz("/sihirli-dikkat/", dikkat())
-    yaz("/sihirli-bilsem/", bilsem())
-    yaz("/iletisim/", iletisim())
+    set_lang("tr")
+    hepsi()
+    import sayfalar_en
+    set_lang("en")
+    sayfalar_en.hepsi(yaz)

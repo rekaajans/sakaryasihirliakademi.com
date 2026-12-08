@@ -4,6 +4,17 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
+  const EN = document.documentElement.lang === 'en';
+  const t = (tr, en) => EN ? en : tr;
+
+  /* Tema */
+  const tb = $('#themeBtn');
+  if (tb) tb.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('tema', next); } catch (e) {}
+  });
 
   /* Preloader */
   const pre = $('#preloader');
@@ -38,7 +49,8 @@
   });
 
   /* Rotator */
-  const words = ['okuma hızını', 'dikkatini', 'matematik başarısını', 'özgüvenini', 'düşünme gücünü'];
+  const words = t(['okuma hızını', 'dikkatini', 'matematik başarısını', 'özgüvenini', 'düşünme gücünü'],
+                  ['reading speed', 'attention', 'math success', 'self-confidence', 'thinking power']);
   const rot = $('#rotator'); let wi = 0;
   if (rot && !reduce) setInterval(() => {
     const cur = rot.firstElementChild; cur.className = 'out';
@@ -79,12 +91,12 @@
   })();
   }
 
-  /* Magic dust cursor (hero only) */
+  /* Sihirli değnek tozu (tüm sitede) */
   if (fine && !reduce) {
-    let last = 0;
-    const hero = $('.hero'); if (hero) hero.addEventListener('mousemove', e => {
-      const now = performance.now(); if (now - last < 35) return; last = now;
-      const p = document.createElement('i'); p.className = 'spark';
+    let last = 0, n = 0;
+    document.addEventListener('mousemove', e => {
+      const now = performance.now(); if (now - last < 40) return; last = now;
+      const p = document.createElement('i'); p.className = (++n % 3 === 0) ? 'spark s2' : 'spark';
       p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
       p.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); p.style.setProperty('--dy', (Math.random() * 30 + 10) + 'px');
       document.body.appendChild(p); setTimeout(() => p.remove(), 900);
@@ -118,7 +130,8 @@
   /* Form -> WhatsApp */
   $$('.wa-form').forEach(form => form.addEventListener('submit', e => {
     e.preventDefault(); const f = new FormData(e.target);
-    const msg = `Merhaba, Sihirli Akademi web sitesinden yazıyorum.\n\nVeli: ${f.get('ad')}\nSınıf: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`;
+    const msg = t(`Merhaba, Sihirli Akademi web sitesinden yazıyorum.\n\nVeli: ${f.get('ad')}\nSınıf: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`,
+                  `Hello, I'm writing from the Sihirli Akademi website.\n\nParent: ${f.get('ad')}\nGrade: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`);
     window.open('https://wa.me/905050147208?text=' + encodeURIComponent(msg.trim()), '_blank');
   }));
 
@@ -174,19 +187,20 @@
 
   /* ===== Hızını dene (okuma) ===== */
   if ($('#rStart')) (function () {
-    const text = 'Okumak zihnin en güzel yolculuğudur. Gözlerin kelimeleri yakaladıkça hayal gücün kanatlanır. Düzenli çalışan her çocuk her gün biraz daha hızlı okur ve okuduğunu daha iyi anlar. Şimdi hızını biraz daha artırmaya ne dersin?';
+    const text = t('Okumak zihnin en güzel yolculuğudur. Gözlerin kelimeleri yakaladıkça hayal gücün kanatlanır. Düzenli çalışan her çocuk her gün biraz daha hızlı okur ve okuduğunu daha iyi anlar. Şimdi hızını biraz daha artırmaya ne dersin?',
+                   'Reading is the most beautiful journey of the mind. As your eyes catch the words, your imagination takes flight. Every child who practises regularly reads a little faster each day and understands a little more. How about turning up the speed a bit?');
     const words = text.split(' '), el = $('#rWord'), r = $('#wpm'), v = $('#wpmVal'), btn = $('#rStart');
-    let t = null, i = 0;
+    let tm = null, i = 0;
     r.addEventListener('input', () => v.textContent = r.value);
-    function stop(done) { clearTimeout(t); t = null; btn.textContent = done ? '↻ Tekrar' : '▶ Başlat'; }
+    function stop(done) { clearTimeout(tm); tm = null; btn.textContent = done ? t('↻ Tekrar', '↻ Again') : t('▶ Başlat', '▶ Start'); }
     function step() {
-      if (i >= words.length) { el.textContent = '🎉 Harika!'; stop(true); return; }
-      el.textContent = words[i++]; t = setTimeout(step, 60000 / r.value);
+      if (i >= words.length) { el.textContent = t('🎉 Harika!', '🎉 Great!'); stop(true); return; }
+      el.textContent = words[i++]; tm = setTimeout(step, 60000 / r.value);
     }
     btn.addEventListener('click', () => {
-      if (t) { stop(); return; }
-      i = 0; btn.textContent = '■ Durdur'; let c = 3;
-      (function cd() { if (c) { el.textContent = c--; t = setTimeout(cd, 500); } else step(); })();
+      if (tm) { stop(); return; }
+      i = 0; btn.textContent = t('■ Durdur', '■ Stop'); let c = 3;
+      (function cd() { if (c) { el.textContent = c--; tm = setTimeout(cd, 500); } else step(); })();
     });
   })();
 
@@ -195,7 +209,7 @@
     const g = $('#sGrid'), tm = $('#sTime'), msg = $('#sMsg');
     let nextN = 1, t0 = 0, raf;
     function build() {
-      nextN = 1; t0 = 0; cancelAnimationFrame(raf); tm.textContent = '0.0'; msg.innerHTML = 'Sıradaki: <b>1</b>';
+      nextN = 1; t0 = 0; cancelAnimationFrame(raf); tm.textContent = '0.0'; msg.innerHTML = t('Sıradaki', 'Next') + ': <b>1</b>';
       const nums = Array.from({ length: 16 }, (_, i) => i + 1).sort(() => Math.random() - .5);
       g.innerHTML = '';
       nums.forEach(n => {
@@ -204,8 +218,8 @@
           if (n !== nextN) { b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss'); return; }
           if (n === 1) { t0 = performance.now(); tick(); }
           b.classList.add('hit'); nextN++;
-          if (nextN > 16) { cancelAnimationFrame(raf); msg.innerHTML = `🎉 Süper! <b>${tm.textContent} sn</b>`; }
-          else msg.innerHTML = `Sıradaki: <b>${nextN}</b>`;
+          if (nextN > 16) { cancelAnimationFrame(raf); msg.innerHTML = `🎉 ${t('Süper!', 'Super!')} <b>${tm.textContent} ${t('sn', 's')}</b>`; }
+          else msg.innerHTML = `${t('Sıradaki', 'Next')}: <b>${nextN}</b>`;
         };
         g.appendChild(b);
       });
@@ -249,8 +263,8 @@
       all.forEach(o => {
         const b = document.createElement('button'); b.innerHTML = svg(o.h);
         b.onclick = () => {
-          if (o.ok) { b.classList.add('ok'); score++; sc.textContent = score; msg.textContent = rnd(['Harika! 🌟', 'Süpersin! 🚀', 'Tam isabet! 🎯']); setTimeout(make, 900); }
-          else { b.classList.add('no'); msg.textContent = 'Bir daha dene, sen yaparsın! 💪'; setTimeout(() => b.classList.remove('no'), 500); }
+          if (o.ok) { b.classList.add('ok'); score++; sc.textContent = score; msg.textContent = rnd(t(['Harika! 🌟', 'Süpersin! 🚀', 'Tam isabet! 🎯'], ['Great! 🌟', "You're a star! 🚀", 'Spot on! 🎯'])); setTimeout(make, 900); }
+          else { b.classList.add('no'); msg.textContent = t('Bir daha dene, sen yaparsın! 💪', 'Try again, you can do it! 💪'); setTimeout(() => b.classList.remove('no'), 500); }
         };
         optEl.appendChild(b);
       });

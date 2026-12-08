@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>İletişim | Sihirli Akademi Sakarya</title>
 <meta name="description" content="Sihirli Akademi Sakarya iletişim: 0 505 014 72 08, Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi, Adapazarı / Sakarya.">
 <link rel="canonical" href="https://sakaryasihirliakademi.com/iletisim/">
+<link rel="alternate" hreflang="tr" href="https://sakaryasihirliakademi.com/iletisim/">
+<link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/contact/">
+<link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/iletisim/">
 <meta name="theme-color" content="#0F1B3D">
 <meta property="og:title" content="İletişim | Sihirli Akademi Sakarya">
 <meta property="og:description" content="Sihirli Akademi Sakarya iletişim: 0 505 014 72 08, Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi, Adapazarı / Sakarya.">
@@ -16,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Sihirli Akademi Sakarya","url":"https://sakaryasihirliakademi.com/","telephone":"+905050147208","address":{"@type":"PostalAddress","streetAddress":"Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi","addressLocality":"Adapazarı","addressRegion":"Sakarya","addressCountry":"TR"}}
 </script>
@@ -52,13 +56,27 @@
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></symbol>
 </defs></svg>
 <div class="preloader" id="preloader"><div class="pl-bar"></div><div class="pl-text"><b>Sihirli</b> Akademi</div></div>
 <div class="progress" id="progress"></div>
 <header class="nav" id="nav">
+  <div class="topbar">
+    <div class="container tb-in">
+      <a href="tel:+905050147208" class="tb-call"><span class="tb-ring"><svg><use href="#i-phone"/></svg></span><b>Hemen Ara</b><span class="tb-num">0 505 014 72 08</span></a>
+      <a href="https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8" target="_blank" rel="noopener" class="tb-addr"><svg><use href="#i-pin"/></svg> Alya İş Merkezi, Adapazarı / Sakarya</a>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Dil">
+          <a href="/iletisim/" hreflang="tr" lang="tr" class="on">TR</a>
+          <a href="/en/contact/" hreflang="en" lang="en">EN</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Koyu / açık tema"><svg class="t-sun"><use href="#i-sun"/></svg><svg class="t-moon"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </div>
   <div class="container nav-in">
-    <a href="/" class="brand" aria-label="Sihirli Akademi ana sayfa">
+    <a href="/" class="brand" aria-label="Sihirli Akademi">
       <img src="/assets/logo/akademi-beyaz.svg" class="logo-w" alt="Sihirli Akademi" width="140" height="63">
       <img src="/assets/logo/akademi-koyu.svg" class="logo-d" alt="" width="140" height="63">
     </a>
@@ -85,7 +103,7 @@
       <p class="lead reveal">Çocuğunuz için en uygun programı birlikte belirleyelim. Arayın, WhatsApp'tan yazın ya da Alya İş Merkezi'ndeki kurumumuza uğrayın.</p>
       <div class="hero-cta reveal">
         <a href="#form-alani" class="btn btn-gold magnetic">Ön görüşme ayarla <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="https://wa.me/905050147208?text=Merhaba%2C%20Program%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp'tan Sor</a>
+        <a href="https://wa.me/905050147208?text=Merhaba%2C%20Sihirli%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp'tan Sor</a>
       </div>
       <div class="facts reveal"><span><svg><use href="#i-star"/></svg>0 505 014 72 08</span><span><svg><use href="#i-star"/></svg>Alya İş Merkezi</span><span><svg><use href="#i-star"/></svg>Adapazarı / Sakarya</span></div>
     </div>
@@ -118,7 +136,7 @@
     </form>
   </div>
   <div class="container"><div class="map reveal">
-      <iframe title="Sihirli Akademi konum" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alya%20%C4%B0%C5%9F%20Merkezi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&amp;output=embed"></iframe>
+      <iframe title="Sihirli Akademi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alya%20%C4%B0%C5%9F%20Merkezi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&amp;output=embed&amp;hl=tr"></iframe>
     </div></div>
 </section><section class="section">
   <div class="container">
@@ -159,7 +177,7 @@
   </div>
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · Tüm hakları saklıdır.</div>
 </footer>
-<a href="https://wa.me/905050147208?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg><use href="#i-wa"/></svg><span>Bize yazın</span></a>
-<script src="/assets/js/main.js?v=5"></script>
+<a href="https://wa.me/905050147208?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>Bize yazın</span></a>
+<script src="/assets/js/main.js?v=6"></script>
 </body>
 </html>
