@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=10">
+<link rel="stylesheet" href="/assets/css/style.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Sihirli Akademi Sakarya","url":"https://sakaryasihirliakademi.com/","telephone":"+905050147208","address":{"@type":"PostalAddress","streetAddress":"Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi","addressLocality":"Adapazarı","addressRegion":"Sakarya","addressCountry":"TR"}}
 </script>
@@ -226,16 +226,21 @@
       <a class="ci" href="https://wa.me/905050147208" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp</small><b>Message us now</b></div></a>
       <a class="ci" href="https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>Address</small><b>Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25<br>Alya İş Merkezi, Adapazarı / Sakarya</b></div></a>
     </div>
-    <form class="form wa-form reveal">
+    <form class="form wa-form reveal" action="/form-gonder.php" method="post" novalidate>
       <h3>Information form</h3>
-      <p>Fill in the form and your message will reach us via WhatsApp.</p>
-      <label>Parent's full name<input name="ad" required placeholder="Your full name"></label>
-      <label>Student's grade<input name="sinif" placeholder="e.g. 4th grade"></label>
+      <p>Fill in the form and we'll call you back as soon as possible.</p>
+      <label>Parent's full name<input name="ad" required maxlength="80" autocomplete="name" placeholder="Your full name"></label>
+      <label>Phone<input name="tel" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+      <label>Student's grade<input name="sinif" maxlength="40" placeholder="e.g. 4th grade"></label>
       <label>Program of interest
         <select name="program"><option>Math Tutoring</option><option>Student Coaching</option><option selected>Speed Reading</option><option>Attention Training</option><option>Bilsem Skills</option><option>Not decided yet</option></select>
       </label>
-      <label>Your message<textarea name="mesaj" rows="3" placeholder="Your questions..."></textarea></label>
-      <button class="btn btn-gold magnetic" type="submit"><svg class="ic"><use href="#i-wa"/></svg> Send via WhatsApp</button>
+      <label>Your message<textarea name="mesaj" rows="3" maxlength="2000" placeholder="Your questions..."></textarea></label>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="dil" value="en">
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-gold magnetic" type="submit"><span class="bt">Send</span> <svg class="ic"><use href="#i-arrow"/></svg></button>
+      <small class="form-note">Your details are used only to get back to you. You can also message us on WhatsApp.</small>
     </form>
   </div>
   <div class="container"><div class="map reveal">
@@ -272,6 +277,6 @@
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · All rights reserved.</div>
 </footer>
 <a href="https://wa.me/905050147208?text=Hello%2C%20I%20would%20like%20to%20get%20some%20information." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>Message us</span></a>
-<script src="/assets/js/main.js?v=10"></script>
+<script src="/assets/js/main.js?v=11"></script>
 </body>
 </html>

@@ -130,13 +130,30 @@
   }), { threshold: .5 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* Form -> WhatsApp */
-  $$('.wa-form').forEach(form => form.addEventListener('submit', e => {
-    e.preventDefault(); const f = new FormData(e.target);
-    const msg = t(`Merhaba, Sihirli Akademi web sitesinden yazıyorum.\n\nVeli: ${f.get('ad')}\nSınıf: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`,
-                  `Hello, I'm writing from the Sihirli Akademi website.\n\nParent: ${f.get('ad')}\nGrade: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`);
-    window.open('https://wa.me/905050147208?text=' + encodeURIComponent(msg.trim()), '_blank');
+  /* Bilgi formu -> e-posta (form-gonder.php) */
+  $$('.wa-form').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('.form-msg', form), btn = $('button[type=submit]', form), bt = $('.bt', btn);
+    const say = (txt, cls) => { msg.textContent = txt; msg.className = 'form-msg ' + (cls || ''); };
+    const ad = form.ad.value.trim(), tel = form.tel.value.replace(/\D/g, '');
+    $$('input,textarea', form).forEach(i => i.classList.remove('bad'));
+    if (ad.length < 2) { form.ad.classList.add('bad'); form.ad.focus(); return say(t('Lütfen adınızı ve soyadınızı yazın.', 'Please enter your full name.'), 'err'); }
+    if (tel.length < 10 || tel.length > 15) { form.tel.classList.add('bad'); form.tel.focus(); return say(t('Lütfen geçerli bir telefon numarası yazın.', 'Please enter a valid phone number.'), 'err'); }
+    const eski = bt.textContent; btn.disabled = true; bt.textContent = t('Gönderiliyor…', 'Sending…'); say('');
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const d = await r.json().catch(() => ({}));
+      if (d.ok) {
+        form.reset();
+        say(t('Teşekkürler! Mesajınız bize ulaştı, en kısa sürede sizi arayacağız.', "Thank you! We've received your message and will call you soon."), 'ok');
+      } else if (d.kod === 'sinir') {
+        say(t('Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin ya da bizi arayın.', 'Too many attempts. Please try again later or call us.'), 'err');
+      } else { throw new Error(d.kod || 'hata'); }
+    } catch (err) {
+      say(t('Mesaj gönderilemedi. Lütfen 0 505 014 72 08 numarasından bizi arayın ya da WhatsApp\'tan yazın.', "Your message couldn't be sent. Please call us on 0 505 014 72 08 or message us on WhatsApp."), 'err');
+    } finally { btn.disabled = false; bt.textContent = eski; }
   }));
+  $$('.wa-form input, .wa-form textarea').forEach(i => i.addEventListener('input', () => i.classList.remove('bad')));
 
   /* ===== Hızlı Matematik ===== */
   if ($('#mathGame')) (function () {

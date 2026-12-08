@@ -639,3 +639,14 @@ body{transition:background .4s,color .4s}
 .spark{width:7px;height:7px}
 .spark.s2{width:10px;height:10px;background:none;border-radius:0}
 .spark.s2::before{content:"✦";position:absolute;inset:-4px;font-size:14px;line-height:1;color:var(--gold2);text-shadow:0 0 6px rgba(242,210,122,.9)}
+/* Bilgi formu */
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-msg{font-size:.9rem;font-weight:600;margin:0 0 10px;min-height:0}
+.form-msg:empty{display:none}
+.form-msg.ok{color:#15803D;background:#DCFCE7;padding:12px 14px;border-radius:12px}
+.form-msg.err{color:#B91C1C;background:#FEE2E2;padding:12px 14px;border-radius:12px}
+[data-theme="dark"] .form-msg.ok{color:#86EFAC;background:rgba(22,163,74,.15)}
+[data-theme="dark"] .form-msg.err{color:#FCA5A5;background:rgba(220,38,38,.15)}
+.form input.bad,.form textarea.bad{border-color:#DC2626;box-shadow:0 0 0 4px rgba(220,38,38,.12)}
+.form button[disabled]{opacity:.7;cursor:progress}
+.form-note{display:block;margin-top:12px;font-size:.78rem;color:var(--muted);text-align:center}

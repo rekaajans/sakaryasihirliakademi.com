@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "10"  # css/js önbellek sürümü
+V = "11"  # css/js önbellek sürümü
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
 LANG = "tr"
@@ -377,16 +377,21 @@ def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru"):
       <a class="ci" href="{WA}" target="_blank" rel="noopener">{ic('i-wa')}<div><small>WhatsApp</small><b>{T('Hemen yazın', 'Message us now')}</b></div></a>
       <a class="ci" href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')}<div><small>{T('Adres', 'Address')}</small><b>{ADRES1}<br>{ADRES2}</b></div></a>
     </div>
-    <form class="form wa-form reveal">
+    <form class="form wa-form reveal" action="/form-gonder.php" method="post" novalidate>
       <h3>{T('Bilgi formu', 'Information form')}</h3>
-      <p>{T('Formu doldurun, mesajınız WhatsApp üzerinden bize ulaşsın.', 'Fill in the form and your message will reach us via WhatsApp.')}</p>
-      <label>{T('Veli adı soyadı', "Parent's full name")}<input name="ad" required placeholder="{T('Adınız Soyadınız', 'Your full name')}"></label>
-      <label>{T('Öğrencinin sınıfı', "Student's grade")}<input name="sinif" placeholder="{T('Örn. 4. sınıf', 'e.g. 4th grade')}"></label>
+      <p>{T('Formu doldurun, en kısa sürede sizi arayalım.', "Fill in the form and we'll call you back as soon as possible.")}</p>
+      <label>{T('Veli adı soyadı', "Parent's full name")}<input name="ad" required maxlength="80" autocomplete="name" placeholder="{T('Adınız Soyadınız', 'Your full name')}"></label>
+      <label>{T('Telefon', 'Phone')}<input name="tel" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+      <label>{T('Öğrencinin sınıfı', "Student's grade")}<input name="sinif" maxlength="40" placeholder="{T('Örn. 4. sınıf', 'e.g. 4th grade')}"></label>
       <label>{T('İlgilendiğiniz program', 'Program of interest')}
         <select name="program">{opts}<option>{T('Henüz karar vermedim', 'Not decided yet')}</option></select>
       </label>
-      <label>{T('Mesajınız', 'Your message')}<textarea name="mesaj" rows="3" placeholder="{T('Sormak istedikleriniz...', 'Your questions...')}"></textarea></label>
-      <button class="btn btn-gold magnetic" type="submit">{ic('i-wa','ic')} {T('WhatsApp ile gönder', 'Send via WhatsApp')}</button>
+      <label>{T('Mesajınız', 'Your message')}<textarea name="mesaj" rows="3" maxlength="2000" placeholder="{T('Sormak istedikleriniz...', 'Your questions...')}"></textarea></label>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="dil" value="{LANG}">
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-gold magnetic" type="submit"><span class="bt">{T('Gönder', 'Send')}</span> {ic('i-arrow','ic')}</button>
+      <small class="form-note">{T("Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Dilerseniz WhatsApp'tan da yazabilirsiniz.", 'Your details are used only to get back to you. You can also message us on WhatsApp.')}</small>
     </form>
   </div>
   {m}

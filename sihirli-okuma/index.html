@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=10">
+<link rel="stylesheet" href="/assets/css/style.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Sihirli Akademi Sakarya","url":"https://sakaryasihirliakademi.com/","telephone":"+905050147208","address":{"@type":"PostalAddress","streetAddress":"Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi","addressLocality":"Adapazarı","addressRegion":"Sakarya","addressCountry":"TR"}}
 </script>
@@ -226,16 +226,21 @@
       <a class="ci" href="https://wa.me/905050147208" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><div><small>WhatsApp</small><b>Hemen yazın</b></div></a>
       <a class="ci" href="https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>Adres</small><b>Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25<br>Alya İş Merkezi, Adapazarı / Sakarya</b></div></a>
     </div>
-    <form class="form wa-form reveal">
+    <form class="form wa-form reveal" action="/form-gonder.php" method="post" novalidate>
       <h3>Bilgi formu</h3>
-      <p>Formu doldurun, mesajınız WhatsApp üzerinden bize ulaşsın.</p>
-      <label>Veli adı soyadı<input name="ad" required placeholder="Adınız Soyadınız"></label>
-      <label>Öğrencinin sınıfı<input name="sinif" placeholder="Örn. 4. sınıf"></label>
+      <p>Formu doldurun, en kısa sürede sizi arayalım.</p>
+      <label>Veli adı soyadı<input name="ad" required maxlength="80" autocomplete="name" placeholder="Adınız Soyadınız"></label>
+      <label>Telefon<input name="tel" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+      <label>Öğrencinin sınıfı<input name="sinif" maxlength="40" placeholder="Örn. 4. sınıf"></label>
       <label>İlgilendiğiniz program
         <select name="program"><option>Matematik Özel Dersi</option><option>Öğrenci Koçluğu</option><option selected>Sihirli Okuma</option><option>Sihirli Dikkat</option><option>Sihirli Bilsem</option><option>Henüz karar vermedim</option></select>
       </label>
-      <label>Mesajınız<textarea name="mesaj" rows="3" placeholder="Sormak istedikleriniz..."></textarea></label>
-      <button class="btn btn-gold magnetic" type="submit"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp ile gönder</button>
+      <label>Mesajınız<textarea name="mesaj" rows="3" maxlength="2000" placeholder="Sormak istedikleriniz..."></textarea></label>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="dil" value="tr">
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-gold magnetic" type="submit"><span class="bt">Gönder</span> <svg class="ic"><use href="#i-arrow"/></svg></button>
+      <small class="form-note">Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Dilerseniz WhatsApp'tan da yazabilirsiniz.</small>
     </form>
   </div>
   <div class="container"><div class="map reveal">
@@ -272,6 +277,6 @@
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · Tüm hakları saklıdır.</div>
 </footer>
 <a href="https://wa.me/905050147208?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>Bize yazın</span></a>
-<script src="/assets/js/main.js?v=10"></script>
+<script src="/assets/js/main.js?v=11"></script>
 </body>
 </html>
