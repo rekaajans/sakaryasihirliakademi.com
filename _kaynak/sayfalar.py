@@ -89,7 +89,7 @@ def ana_sayfa():
       <p class="lead reveal">Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem programları tek çatı altında. Ölçüyoruz, planlıyoruz, birlikte büyüyoruz.</p>
       <div class="hero-cta reveal">
         <a href="#programlar" class="btn btn-gold magnetic">Programları Keşfet {ic('i-arrow','ic')}</a>
-        <a href="{wa_link('Merhaba, Sihirli Akademi hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="btn btn-ghost magnetic">{ic('i-chat','ic')} WhatsApp'tan Yaz</a>
+        <a href="{wa_link('Merhaba, Sihirli Akademi hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic">{ic('i-wa','ic')} WhatsApp'tan Yaz</a>
       </div>
     </div>
     <div class="orbit-wrap reveal">

@@ -555,3 +555,6 @@ main{--c:var(--gold)}
   .brand img{height:54px}
   .nav.scrolled .brand img{height:46px}
 }
+.btn-wa:hover{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 12px 30px -10px rgba(37,211,102,.7)}
+.btn-wa .ic{transition:transform .3s}
+.btn-wa:hover .ic{transform:scale(1.15) rotate(-8deg)}

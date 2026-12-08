@@ -10,7 +10,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "3"  # css/js önbellek sürümü
+V = "5"  # css/js önbellek sürümü
 
 PROGS = [
     # slug, kısa ad, uzun ad, renk, açık renk, ikon, logo
@@ -31,6 +31,7 @@ ICONS = """
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
@@ -104,13 +105,13 @@ def footer():
     <div class="foot-col">
       <h4>İletişim</h4>
       <a href="{TEL_LINK}">{ic('i-phone')} {TEL}</a>
-      <a href="{WA}" target="_blank" rel="noopener">{ic('i-chat')} WhatsApp</a>
+      <a href="{WA}" target="_blank" rel="noopener">{ic('i-wa')} WhatsApp</a>
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
     </div>
   </div>
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · Tüm hakları saklıdır.</div>
 </footer>
-<a href="{wa_link('Merhaba, bilgi almak istiyorum.')}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{ic('i-chat')}<span>Bize yazın</span></a>"""
+<a href="{wa_link('Merhaba, bilgi almak istiyorum.')}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{ic('i-wa')}<span>Bize yazın</span></a>"""
 
 
 def page(path, title, desc, body, active):
@@ -187,7 +188,7 @@ def phero(slug, title_html, lead, facts, crumb):
       <p class="lead reveal">{lead}</p>
       <div class="hero-cta reveal">
         <a href="#basvuru" class="btn btn-gold magnetic">Ön görüşme ayarla {ic('i-arrow','ic')}</a>
-        <a href="{wa_link(f'Merhaba, {name} hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="btn btn-ghost magnetic">{ic('i-chat','ic')} WhatsApp'tan Sor</a>
+        <a href="{wa_link(f'Merhaba, {name} hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic">{ic('i-wa','ic')} WhatsApp'tan Sor</a>
       </div>
       <div class="facts reveal">{facts_html}</div>
     </div>
@@ -304,7 +305,7 @@ def contact_block(prog_name=None, heading="Sihirli yolculuğa <span class=\"hl\"
       <h2>{heading}</h2>
       <p>Ön görüşme için bize ulaşın, çocuğunuza en uygun programı birlikte belirleyelim.</p>
       <a class="ci" href="{TEL_LINK}">{ic('i-phone')}<div><small>Telefon</small><b>{TEL}</b></div></a>
-      <a class="ci" href="{WA}" target="_blank" rel="noopener">{ic('i-chat')}<div><small>WhatsApp</small><b>Hemen yazın</b></div></a>
+      <a class="ci" href="{WA}" target="_blank" rel="noopener">{ic('i-wa')}<div><small>WhatsApp</small><b>Hemen yazın</b></div></a>
       <a class="ci" href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')}<div><small>Adres</small><b>{ADRES1}<br>{ADRES2}</b></div></a>
     </div>
     <form class="form wa-form reveal">
@@ -316,7 +317,7 @@ def contact_block(prog_name=None, heading="Sihirli yolculuğa <span class=\"hl\"
         <select name="program">{opts}<option>Henüz karar vermedim</option></select>
       </label>
       <label>Mesajınız<textarea name="mesaj" rows="3" placeholder="Sormak istedikleriniz..."></textarea></label>
-      <button class="btn btn-gold magnetic" type="submit">{ic('i-chat','ic')} WhatsApp ile gönder</button>
+      <button class="btn btn-gold magnetic" type="submit">{ic('i-wa','ic')} WhatsApp ile gönder</button>
     </form>
   </div>
   {m}
