@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "7"  # css/js önbellek sürümü
+V = "8"  # css/js önbellek sürümü
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
 LANG = "tr"
