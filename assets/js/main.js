@@ -37,6 +37,9 @@
   const burger = $('#burger'), menu = $('#menu');
   burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
   $$('#menu a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+  const closeMenu = () => { burger.classList.remove('open'); menu.classList.remove('open'); };
+  document.addEventListener('click', e => { if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* Reveal */
   const io = new IntersectionObserver(es => es.forEach(e => {
