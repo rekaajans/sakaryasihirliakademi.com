@@ -3,42 +3,393 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sihirli Akademi Sakarya | Çok Yakında</title>
-<meta name="description" content="Sihirli Akademi Sakarya: Matematik Özel Dersi, Öğrenci Koçluğu, Sihirli Okuma, Sihirli Dikkat, Sihirli Bilsem. Web sitemiz çok yakında yayında.">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{min-height:100vh;display:flex;align-items:center;justify-content:center;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;text-align:center;
-    background:radial-gradient(circle at 30% 20%,#6d28d9 0%,#312e81 45%,#0f0a2e 100%);overflow:hidden;padding:24px}
-  .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:0;animation:twinkle 3s infinite}
-  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
-  .box{position:relative;z-index:1;animation:up 1s ease-out both}
-  @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-  h1{font-size:clamp(2.2rem,7vw,4.5rem);font-weight:800;letter-spacing:-1px;
-    background:linear-gradient(90deg,#fde68a,#f9a8d4,#a5b4fc,#fde68a);background-size:300%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-  @keyframes shine{to{background-position:300%}}
-  .city{font-size:1.1rem;letter-spacing:6px;text-transform:uppercase;opacity:.8;margin-top:6px}
-  .soon{margin-top:28px;font-size:1.3rem;opacity:.95}
-  .tags{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px}
-  .tags span{padding:8px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;
-    background:rgba(255,255,255,.08);backdrop-filter:blur(6px);font-size:.95rem}
-</style>
+<title>Sihirli Akademi Sakarya | Matematik, Öğrenci Koçluğu, Sihirli Okuma, Dikkat ve Bilsem</title>
+<meta name="description" content="Sihirli Akademi Adapazarı / Sakarya: Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma (hızlı okuma), Sihirli Dikkat ve Sihirli Bilsem programları.">
+<meta name="theme-color" content="#0F1B3D">
+<meta property="og:title" content="Sihirli Akademi Sakarya">
+<meta property="og:description" content="Matematik, öğrenci koçluğu, hızlı okuma, dikkat ve Bilsem programları Adapazarı'nda.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakaryasihirliakademi.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Sihirli Akademi Sakarya","url":"https://sakaryasihirliakademi.com/","telephone":"+905050147209","address":{"@type":"PostalAddress","streetAddress":"Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi","addressLocality":"Adapazarı","addressRegion":"Sakarya","addressCountry":"TR"}}
+</script>
 </head>
 <body>
-<div class="box">
-  <h1>✨ Sihirli Akademi</h1>
-  <div class="city">Sakarya</div>
-  <p class="soon">Web sitemiz hazırlanıyor, çok yakında sizlerle! 🚀</p>
-  <div class="tags">
-    <span>Matematik Özel Dersi</span><span>Öğrenci Koçluğu</span>
-    <span>Sihirli Okuma</span><span>Sihirli Dikkat</span><span>Sihirli Bilsem</span>
+
+<!-- İkonlar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<div class="preloader" id="preloader"><div class="pl-bar"></div><div class="pl-text"><b>Sihirli</b> Akademi</div></div>
+<div class="progress" id="progress"></div>
+
+<!-- ÜST MENÜ -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#" class="brand" aria-label="Sihirli Akademi ana sayfa">
+      <img src="assets/logo/akademi-beyaz.svg" class="logo-w" alt="Sihirli Akademi" width="140" height="63">
+      <img src="assets/logo/akademi-koyu.svg" class="logo-d" alt="" width="140" height="63">
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#matematik">Matematik</a>
+      <a href="#kocluk">Koçluk</a>
+      <a href="#okuma">Sihirli Okuma</a>
+      <a href="#dikkat">Sihirli Dikkat</a>
+      <a href="#bilsem">Sihirli Bilsem</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim" class="btn btn-gold btn-sm">İletişim</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="stars"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container hero-in">
+    <div class="hero-text">
+      <span class="pill reveal"><span class="dot"></span> Adapazarı / Sakarya</span>
+      <h1 class="reveal">Çocuğunuzun<br><span class="rotator" id="rotator"><span>okuma hızını</span></span><br>sihirli bir dokunuşla geliştiriyoruz.</h1>
+      <p class="lead reveal">Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem programları tek çatı altında. Ölçüyoruz, planlıyoruz, birlikte büyüyoruz.</p>
+      <div class="hero-cta reveal">
+        <a href="#programlar" class="btn btn-gold magnetic">Programları Keşfet <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="https://wa.me/905050147209?text=Merhaba%2C%20Sihirli%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-ghost magnetic"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp'tan Yaz</a>
+      </div>
+    </div>
+    <div class="orbit-wrap reveal" aria-hidden="true">
+      <div class="orbit-ring r1"></div><div class="orbit-ring r2"></div>
+      <div class="orbit-core"><img src="assets/logo/akademi-beyaz.svg" alt=""></div>
+      <div class="orbit" id="orbit">
+        <div class="planet" style="--a:0deg;--c:#7C3AED"><span><svg><use href="#i-sigma"/></svg><em>Matematik</em></span></div>
+        <div class="planet" style="--a:72deg;--c:#16A34A"><span><svg><use href="#i-compass"/></svg><em>Koçluk</em></span></div>
+        <div class="planet" style="--a:144deg;--c:#E4572E"><span><svg><use href="#i-book"/></svg><em>Okuma</em></span></div>
+        <div class="planet" style="--a:216deg;--c:#2BB3A3"><span><svg><use href="#i-eye"/></svg><em>Dikkat</em></span></div>
+        <div class="planet" style="--a:288deg;--c:#3B82F6"><span><svg><use href="#i-bulb"/></svg><em>Bilsem</em></span></div>
+      </div>
+    </div>
+  </div>
+  <a href="#programlar" class="scroll-hint" aria-label="Aşağı kaydır"><span></span></a>
+</section>
+
+<!-- KAYAN ŞERİT -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Matematik</span><i>✦</i><span>Öğrenci Koçluğu</span><i>✦</i><span>Hızlı Okuma</span><i>✦</i><span>Dikkat</span><i>✦</i><span>Bilsem</span><i>✦</i><span>Özgüven</span><i>✦</i><span>Merak et. Dene. Keşfet.</span><i>✦</i>
+    <span>Matematik</span><i>✦</i><span>Öğrenci Koçluğu</span><i>✦</i><span>Hızlı Okuma</span><i>✦</i><span>Dikkat</span><i>✦</i><span>Bilsem</span><i>✦</i><span>Özgüven</span><i>✦</i><span>Merak et. Dene. Keşfet.</span><i>✦</i>
   </div>
 </div>
-<script>
-  for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';
-    s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';
-    s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s);}
-</script>
+
+<!-- PROGRAMLAR -->
+<section class="section" id="programlar">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Programlarımız</span>
+      <h2>Beş program, <span class="hl">tek hedef:</span> mutlu ve başarılı çocuklar</h2>
+      <p>Her çocuk farklıdır. Önce tanıyor, sonra ona en uygun programı birlikte seçiyoruz.</p>
+    </div>
+    <div class="cards">
+      <a href="#matematik" class="card tilt reveal" style="--c:#7C3AED">
+        <div class="card-ic"><svg><use href="#i-sigma"/></svg></div>
+        <h3>Matematik Özel Dersi</h3>
+        <p>Matematik öğretmenimizle birebir ve küçük grup dersler. Ezber yok, mantık var.</p>
+        <span class="more">Detaylar <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="#kocluk" class="card tilt reveal" style="--c:#16A34A">
+        <div class="card-ic"><svg><use href="#i-compass"/></svg></div>
+        <h3>Öğrenci Koçluğu</h3>
+        <p>Kişiye özel çalışma planı, haftalık takip ve verimli ders çalışma alışkanlığı.</p>
+        <span class="more">Detaylar <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="#okuma" class="card tilt reveal" style="--c:#E4572E">
+        <div class="card-ic"><svg><use href="#i-book"/></svg></div>
+        <h3>Sihirli Okuma</h3>
+        <p>Okuma hızını ve anlama oranını ölçen, seviye seviye geliştiren hızlı okuma programı.</p>
+        <span class="more">Detaylar <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="#dikkat" class="card tilt reveal" style="--c:#2BB3A3">
+        <div class="card-ic"><svg><use href="#i-eye"/></svg></div>
+        <h3>Sihirli Dikkat</h3>
+        <p>13 bilişsel alanı ölçen, 158 etkinlikle kişisel gelişim listesi oluşturan sistem.</p>
+        <span class="more">Detaylar <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="#bilsem" class="card tilt reveal" style="--c:#3B82F6">
+        <div class="card-ic"><svg><use href="#i-bulb"/></svg></div>
+        <h3>Sihirli Bilsem</h3>
+        <p>1–3. sınıflar için merak uyandıran, düşündüren özgün beceri etkinlikleri.</p>
+        <span class="more">Detaylar <svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MATEMATİK -->
+<section class="prog" id="matematik" style="--c:#7C3AED;--c2:#EDE4FF">
+  <div class="symbols" aria-hidden="true"><span>π</span><span>÷</span><span>√</span><span>×</span><span>∑</span><span>%</span><span>+</span><span>∞</span></div>
+  <div class="container prog-in">
+    <div class="prog-text reveal">
+      <span class="tag">Matematik Özel Dersi</span>
+      <h2>Matematik korkulacak değil, <span class="u">keşfedilecek</span> bir dünya.</h2>
+      <p>Eğitmenimiz bir matematik öğretmeni. Her öğrencinin eksiğini önce tespit ediyor, konuyu onun anlayacağı dilde anlatıyoruz. Ezber yerine mantık, korku yerine özgüven.</p>
+      <ul class="feats">
+        <li><svg><use href="#i-check"/></svg>Birebir ve küçük grup dersler</li>
+        <li><svg><use href="#i-check"/></svg>Seviye tespitiyle başlayan, öğrenciye özel ders planı</li>
+        <li><svg><use href="#i-check"/></svg>İlkokuldan liseye okul derslerine destek</li>
+        <li><svg><use href="#i-check"/></svg>LGS ve YKS matematik hazırlığı</li>
+        <li><svg><use href="#i-check"/></svg>Düzenli ödev, konu tekrarı ve deneme takibi</li>
+        <li><svg><use href="#i-check"/></svg>Veliye düzenli gelişim bilgisi</li>
+      </ul>
+      <a href="#iletisim" data-prog="Matematik Özel Dersi" class="btn btn-c">Ön görüşme ayarla <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="prog-visual reveal">
+      <div class="game" id="mathGame">
+        <div class="game-head"><b>⚡ Hızlı Matematik</b><span>Seri: <b id="mStreak">0</b> · En iyi: <b id="mBest">0</b></span></div>
+        <div class="game-q" id="mQ">7 × 8 = ?</div>
+        <div class="game-opts" id="mOpts"></div>
+        <div class="game-bar"><i id="mTime"></i></div>
+        <p class="game-note">Doğru cevaba tıkla, serini büyüt!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOÇLUK -->
+<section class="prog alt" id="kocluk" style="--c:#16A34A;--c2:#DCFCE7">
+  <div class="container prog-in">
+    <div class="prog-text reveal">
+      <span class="tag">Öğrenci Koçluğu</span>
+      <h2>Doğru plan, düzenli takip, <span class="u">kalıcı başarı.</span></h2>
+      <p>Çok çalışmak her zaman yetmez; doğru çalışmak gerekir. Koçluk programımızda öğrencimizle birlikte hedef koyuyor, haftalık planını hazırlıyor ve her adımda yanında oluyoruz.</p>
+      <ul class="feats">
+        <li><svg><use href="#i-check"/></svg>Kişiye özel haftalık çalışma programı</li>
+        <li><svg><use href="#i-check"/></svg>Verimli ders çalışma ve not alma teknikleri</li>
+        <li><svg><use href="#i-check"/></svg>Zaman yönetimi ve motivasyon görüşmeleri</li>
+        <li><svg><use href="#i-check"/></svg>Sınav kaygısıyla başa çıkma</li>
+        <li><svg><use href="#i-check"/></svg>Deneme sınavı analizi ve eksik takibi</li>
+        <li><svg><use href="#i-check"/></svg>Veli, öğrenci ve koç iş birliği</li>
+      </ul>
+      <a href="#iletisim" data-prog="Öğrenci Koçluğu" class="btn btn-c">Koçluk hakkında bilgi al <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="prog-visual reveal">
+      <div class="planner" id="planner">
+        <div class="pl-head">
+          <div><small>Bu haftaki plan</small><b>Elif · 7. sınıf</b></div>
+          <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" class="ring-fg" id="ringFg"/></svg><span id="ringTxt">0%</span></div>
+        </div>
+        <ul class="tasks" id="tasks">
+          <li><i></i><span>Pzt</span>Matematik · Kesirler tekrarı</li>
+          <li><i></i><span>Sal</span>Türkçe · 20 dk Sihirli Okuma</li>
+          <li><i></i><span>Çar</span>Fen · Konu özeti çıkar</li>
+          <li><i></i><span>Per</span>Matematik · 30 soru</li>
+          <li><i></i><span>Cum</span>Deneme sınavı</li>
+          <li><i></i><span>Cmt</span>Deneme analizi · Koç görüşmesi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OKUMA -->
+<section class="prog" id="okuma" style="--c:#E4572E;--c2:#FFE7DF">
+  <div class="container prog-in">
+    <div class="prog-text reveal">
+      <img src="assets/logo/okuma.svg" alt="Sakarya Sihirli Okuma" class="prog-logo" width="150" height="107">
+      <h2>Daha hızlı oku, <span class="u">daha iyi anla.</span></h2>
+      <p>Sihirli Okuma; okuma hızını ve anlama seviyesini ölçüp geliştiren hızlı okuma platformudur. Göz egzersizleri, oyunlar ve zamanlı alıştırmalarla çocuğunuz hem daha hızlı okur hem okuduğunu daha iyi anlar. Bu da sınavlarda zamana karşı büyük avantaj demek.</p>
+      <div class="levels">
+        <div><b>1</b>Başlangıç</div><div><b>2</b>Orta</div><div><b>3</b>İleri</div><div><b>4</b>Profesyonel</div>
+      </div>
+      <ul class="feats">
+        <li><svg><use href="#i-check"/></svg>Kısa seviye belirleme testiyle doğru seviyeden başlangıç</li>
+        <li><svg><use href="#i-check"/></svg>Göz kası egzersizleri ve göz alanını genişletme</li>
+        <li><svg><use href="#i-check"/></svg>Odak egzersizleri, anlama testleri, okuma oyunları</li>
+        <li><svg><use href="#i-check"/></svg>Her egzersizden sonra hız, anlama yüzdesi ve günlük skor</li>
+        <li><svg><use href="#i-check"/></svg>Haftalık grafiklerle gelişim takibi, her aşama sonunda seviye testi</li>
+      </ul>
+      <a href="#iletisim" data-prog="Sihirli Okuma" class="btn btn-c">Seviye testine kayıt ol <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="prog-visual reveal">
+      <div class="reader">
+        <div class="game-head"><b>👀 Hızını Dene</b><span><b id="wpmVal">250</b> kelime/dk</span></div>
+        <div class="reader-screen"><span class="focus"></span><div id="rWord">Hazır mısın?</div></div>
+        <input type="range" id="wpm" min="150" max="700" step="50" value="250" aria-label="Okuma hızı">
+        <div class="reader-cta"><button class="btn btn-c btn-sm" id="rStart">▶ Başlat</button><small>Kaydırıcıyla hızı artır, gözünü ortadaki noktadan ayırma.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DİKKAT -->
+<section class="prog alt" id="dikkat" style="--c:#2BB3A3;--c2:#D5F5F1">
+  <div class="container prog-in">
+    <div class="prog-text reveal">
+      <img src="assets/logo/dikkat.svg" alt="Sakarya Sihirli Dikkat" class="prog-logo" width="140" height="113">
+      <h2>Ölç. Yönlendir. <span class="u">Takip et.</span></h2>
+      <p>Sihirli Dikkat, çocuğunuzun dikkat ve bilişsel becerilerini ölçen, ihtiyacına göre çalışma listesi hazırlayan ve gelişimini takip eden bir platformdur. Tarayıcıda çalışır; indirme ya da kurulum gerekmez. 1–12. sınıf öğrencilerine, kendi sınıf düzeylerine uygun etkinlikler sunar.</p>
+      <div class="chips">
+        <span>Dikkat</span><span>Çalışma belleği</span><span>İşlem hızı</span><span>Akıl yürütme</span><span>Sözel kavrama</span><span>Görsel bellek</span><span>Planlama</span><span>Bilişsel esneklik</span><span>+5 alan</span>
+      </div>
+      <ul class="feats">
+        <li><svg><use href="#i-check"/></svg><span><b>Ölç:</b> Akademik Seviye Analizi, Bilişsel Gelişim Bataryası, İşlem Bataryası</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Yönlendir:</b> En çok ihtiyaç duyulan alanlara özel etkinlik listesi</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Takip et:</b> Ödev, süre takibi ve haftalık gelişim</span></li>
+        <li><svg><use href="#i-check"/></svg>Çocuğa etiket yapıştırılmaz, ölçüm geçmişi kaybolmaz</li>
+      </ul>
+      <p class="note">Sihirli Dikkat bir eğitim ve gelişim aracıdır; tıbbi tanı koymaz, uzman değerlendirmesinin yerini almaz.</p>
+      <a href="#iletisim" data-prog="Sihirli Dikkat" class="btn btn-c">Ölçüm için randevu al <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="prog-visual reveal">
+      <div class="schulte">
+        <div class="game-head"><b>🎯 Dikkat Tablosu</b><span>Süre: <b id="sTime">0.0</b> sn</span></div>
+        <p class="game-note">1'den 16'ya kadar sırayla tıkla!</p>
+        <div class="grid" id="sGrid"></div>
+        <div class="reader-cta"><button class="btn btn-c btn-sm" id="sReset">↻ Yeniden karıştır</button><small id="sMsg">Sıradaki: <b>1</b></small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BİLSEM -->
+<section class="prog" id="bilsem" style="--c:#3B82F6;--c2:#DFEBFF">
+  <div class="container prog-in">
+    <div class="prog-text reveal">
+      <img src="assets/logo/bilsem.svg" alt="Sakarya Sihirli Bilsem" class="prog-logo" width="140" height="109">
+      <h2>Merak et. Dene. <span class="u">Keşfet.</span></h2>
+      <p>Sihirli Bilsem, 1–3. sınıf öğrencileri için hazırlanmış özgün beceri geliştirme etkinlikleri sunar. Çocuklar örüntüleri yakalamayı, şekiller arasında ilişki kurmayı ve problem çözmeyi oyun tadında öğrenir. Burada her yeni deneme, yeni bir öğrenme fırsatıdır.</p>
+      <ul class="feats">
+        <li><svg><use href="#i-check"/></svg>1–3. sınıflara özel beceri etkinlikleri</li>
+        <li><svg><use href="#i-check"/></svg>Örüntü, görsel-uzamsal düşünme ve mantık çalışmaları</li>
+        <li><svg><use href="#i-check"/></svg>Dikkat ve problem çözme becerilerini destekler</li>
+        <li><svg><use href="#i-check"/></svg>Oyunla öğrenme, hata yapmaktan korkmadan keşfetme</li>
+      </ul>
+      <p class="note">Sihirli Bilsem resmî sınav uygulaması değildir; çocukların düşünme becerilerini geliştirmeye yönelik bir etkinlik programıdır.</p>
+      <a href="#iletisim" data-prog="Sihirli Bilsem" class="btn btn-c">Bilgi al <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="prog-visual reveal">
+      <div class="puzzle">
+        <div class="game-head"><b>🧩 Sıradaki hangisi?</b><span>Puan: <b id="pScore">0</b></span></div>
+        <div class="seq" id="pSeq"></div>
+        <div class="opts" id="pOpts"></div>
+        <p class="game-note" id="pMsg">Örüntüyü bul, doğru şekli seç.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RAKAMLAR -->
+<section class="stats">
+  <div class="container stats-in">
+    <div class="stat reveal"><b data-count="5">0</b><span>program tek çatı altında</span></div>
+    <div class="stat reveal"><b data-count="158">0</b><span>Sihirli Dikkat etkinliği</span></div>
+    <div class="stat reveal"><b data-count="13">0</b><span>ölçülen bilişsel alan</span></div>
+    <div class="stat reveal"><b data-count="4">0</b><span>okuma seviyesi</span></div>
+  </div>
+</section>
+
+<!-- NASIL ÇALIŞIYORUZ -->
+<section class="section" id="surec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nasıl çalışıyoruz?</span>
+      <h2>Dört adımda <span class="hl">sihirli yolculuk</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h3>Tanışma</h3><p>Veli ve öğrenciyle ücretsiz ön görüşme yapıyor, beklentileri dinliyoruz.</p></div>
+      <div class="step reveal"><b>02</b><h3>Ölçüm</h3><p>Seviye testleri ve bilişsel ölçümlerle çocuğunuzun güçlü ve gelişime açık yönlerini görüyoruz.</p></div>
+      <div class="step reveal"><b>03</b><h3>Kişisel plan</h3><p>Sonuçlara göre programı ve çalışma planını çocuğunuza özel hazırlıyoruz.</p></div>
+      <div class="step reveal"><b>04</b><h3>Takip</h3><p>Düzenli ölçüm ve geri bildirimle gelişimi birlikte izliyor, veliyi her adımda bilgilendiriyoruz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SSS -->
+<section class="section soft" id="sss">
+  <div class="container narrow">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Sık sorulan sorular</span>
+      <h2>Aklınıza takılanlar</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Hangi yaş gruplarıyla çalışıyorsunuz?</summary><p>Programa göre değişir. Sihirli Bilsem 1–3. sınıflar, Sihirli Dikkat 1–12. sınıflar içindir. Matematik özel dersi ve öğrenci koçluğu ilkokuldan liseye kadar tüm öğrencilere açıktır.</p></details>
+      <details class="reveal"><summary>Hangi programın çocuğuma uygun olduğunu nasıl anlarım?</summary><p>Ücretsiz ön görüşmede çocuğunuzu tanıyor, gerekirse kısa bir seviye ölçümü yapıyoruz. Ardından size en uygun programı ya da program birleşimini öneriyoruz.</p></details>
+      <details class="reveal"><summary>Sihirli platformlar için program indirmek gerekiyor mu?</summary><p>Hayır. Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem tarayıcıda çalışır; kurulum gerekmez. Öğrenci hesapları kurumumuz üzerinden açılır.</p></details>
+      <details class="reveal"><summary>Sihirli Dikkat bir tanı aracı mı?</summary><p>Hayır. Sihirli Dikkat bir eğitim ve gelişim aracıdır; tıbbi tanı koymaz ve uzman değerlendirmesinin yerini almaz. Çocuğunuzun becerilerini ölçer ve gelişimine uygun etkinlikler önerir.</p></details>
+      <details class="reveal"><summary>Gelişimi nasıl takip edebilirim?</summary><p>Platformlardaki skor ve grafiklerle ölçüm geçmişi kayıt altında tutulur. Ayrıca sizi düzenli olarak çocuğunuzun gelişimi hakkında bilgilendiriyoruz.</p></details>
+      <details class="reveal"><summary>Ücretler ne kadar?</summary><p>Ücretler seçilen programa ve ders sayısına göre değişir. Güncel bilgi için bizi arayabilir ya da WhatsApp'tan yazabilirsiniz.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section class="contact" id="iletisim">
+  <div class="container contact-in">
+    <div class="contact-info reveal">
+      <span class="eyebrow light">İletişim</span>
+      <h2>Sihirli yolculuğa <span class="hl">bugün</span> başlayın.</h2>
+      <p>Ön görüşme için bize ulaşın, çocuğunuza en uygun programı birlikte belirleyelim.</p>
+      <a class="ci" href="tel:+905050147209"><svg><use href="#i-phone"/></svg><div><small>Telefon</small><b>0 505 014 72 09</b></div></a>
+      <a class="ci" href="https://wa.me/905050147209" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><div><small>WhatsApp</small><b>Hemen yazın</b></div></a>
+      <a class="ci" href="https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>Adres</small><b>Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25<br>Alya İş Merkezi, Adapazarı / Sakarya</b></div></a>
+    </div>
+    <form class="form reveal" id="form">
+      <h3>Bilgi formu</h3>
+      <p>Formu doldurun, mesajınız WhatsApp üzerinden bize ulaşsın.</p>
+      <label>Veli adı soyadı<input name="ad" required placeholder="Adınız Soyadınız"></label>
+      <label>Öğrencinin sınıfı<input name="sinif" placeholder="Örn. 4. sınıf"></label>
+      <label>İlgilendiğiniz program
+        <select name="program" id="progSel">
+          <option>Matematik Özel Dersi</option><option>Öğrenci Koçluğu</option><option>Sihirli Okuma</option><option>Sihirli Dikkat</option><option>Sihirli Bilsem</option><option>Henüz karar vermedim</option>
+        </select>
+      </label>
+      <label>Mesajınız<textarea name="mesaj" rows="3" placeholder="Sormak istedikleriniz..."></textarea></label>
+      <button class="btn btn-gold magnetic" type="submit"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp ile gönder</button>
+    </form>
+  </div>
+  <div class="container">
+    <div class="map reveal">
+      <iframe title="Sihirli Akademi konum" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alya%20%C4%B0%C5%9F%20Merkezi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container foot-in">
+    <div>
+      <img src="assets/logo/akademi-beyaz.svg" alt="Sihirli Akademi" width="150" height="68">
+      <p>Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem programlarının Sakarya bayisi.</p>
+    </div>
+    <div class="foot-logos">
+      <img src="assets/logo/okuma-beyaz.svg" alt="Sihirli Okuma" height="60">
+      <img src="assets/logo/dikkat-beyaz.svg" alt="Sihirli Dikkat" height="60">
+      <img src="assets/logo/bilsem-beyaz.svg" alt="Sihirli Bilsem" height="60">
+    </div>
+    <div class="foot-links">
+      <a href="tel:+905050147209">0 505 014 72 09</a>
+      <a href="https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8" target="_blank" rel="noopener">Adapazarı / Sakarya</a>
+    </div>
+  </div>
+  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · Tüm hakları saklıdır.</div>
+</footer>
+
+<a href="https://wa.me/905050147209?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg><use href="#i-chat"/></svg><span>Bize yazın</span></a>
+
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,260 @@
+/* Sihirli Akademi Sakarya */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  /* Preloader */
+  const pre = $('#preloader');
+  const hidePre = () => pre && pre.classList.add('done');
+  window.addEventListener('load', () => setTimeout(hidePre, reduce ? 0 : 900));
+  setTimeout(hidePre, 3000);
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* Nav + progress */
+  const nav = $('#nav'), prog = $('#progress');
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 60);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const burger = $('#burger'), menu = $('#menu');
+  burger.addEventListener('click', () => { burger.classList.toggle('open'); menu.classList.toggle('open'); });
+  $$('#menu a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+
+  /* Reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => {
+    const sib = $$('.reveal', el.parentElement).indexOf(el);
+    el.style.transitionDelay = Math.min(sib, 6) * 90 + 'ms';
+    io.observe(el);
+  });
+
+  /* Rotator */
+  const words = ['okuma hızını', 'dikkatini', 'matematik başarısını', 'özgüvenini', 'düşünme gücünü'];
+  const rot = $('#rotator'); let wi = 0;
+  if (!reduce) setInterval(() => {
+    const cur = rot.firstElementChild; cur.className = 'out';
+    setTimeout(() => {
+      wi = (wi + 1) % words.length;
+      rot.innerHTML = `<span class="in">${words[wi]}</span>`;
+    }, 420);
+  }, 2800);
+
+  /* Stars canvas */
+  const cv = $('#stars'), ctx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const mouse = { x: -999, y: -999 };
+  function size() {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(160, Math.floor(W * H / 9000));
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .3, t: Math.random() * 6.28, s: Math.random() * .02 + .005, vy: Math.random() * .15 + .03, gold: Math.random() < .25 }));
+  }
+  size(); addEventListener('resize', size);
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  let heroVisible = true;
+  new IntersectionObserver(e => heroVisible = e[0].isIntersecting).observe(cv);
+  (function draw() {
+    if (heroVisible) {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        s.t += s.s; s.y -= reduce ? 0 : s.vy; if (s.y < -5) { s.y = H + 5; s.x = Math.random() * W; }
+        const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy);
+        let ox = 0, oy = 0; if (d < 120) { ox = dx / d * (120 - d) * .25; oy = dy / d * (120 - d) * .25; }
+        const a = .35 + Math.sin(s.t) * .35 + .3;
+        ctx.beginPath(); ctx.arc(s.x + ox, s.y + oy, s.r, 0, 6.28);
+        ctx.fillStyle = s.gold ? `rgba(242,210,122,${a})` : `rgba(255,255,255,${a * .8})`; ctx.fill();
+        if (s.r > 1.5) { ctx.fillStyle = `rgba(242,210,122,${a * .15})`; ctx.beginPath(); ctx.arc(s.x + ox, s.y + oy, s.r * 4, 0, 6.28); ctx.fill(); }
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  /* Magic dust cursor (hero only) */
+  if (fine && !reduce) {
+    let last = 0;
+    $('.hero').addEventListener('mousemove', e => {
+      const now = performance.now(); if (now - last < 35) return; last = now;
+      const p = document.createElement('i'); p.className = 'spark';
+      p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+      p.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); p.style.setProperty('--dy', (Math.random() * 30 + 10) + 'px');
+      document.body.appendChild(p); setTimeout(() => p.remove(), 900);
+    });
+  }
+
+  /* Card tilt + glow */
+  if (fine && !reduce) $$('.tilt').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateY(-6px)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+
+  /* Magnetic buttons */
+  if (fine && !reduce) $$('.magnetic').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('mouseleave', () => b.style.transform = '');
+  });
+
+  /* Counters */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    (function tick(t) { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+  }), { threshold: .5 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* Program CTA -> preselect form */
+  $$('[data-prog]').forEach(a => a.addEventListener('click', () => { $('#progSel').value = a.dataset.prog; }));
+
+  /* Form -> WhatsApp */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const msg = `Merhaba, Sihirli Akademi web sitesinden yazıyorum.\n\nVeli: ${f.get('ad')}\nSınıf: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`;
+    window.open('https://wa.me/905050147209?text=' + encodeURIComponent(msg.trim()), '_blank');
+  });
+
+  /* ===== Hızlı Matematik ===== */
+  (function () {
+    const q = $('#mQ'), opts = $('#mOpts'), bar = $('#mTime'), st = $('#mStreak'), best = $('#mBest');
+    let ans, streak = 0, hi = 0, timer, t0, LIMIT = 8000, locked = false;
+    function next() {
+      locked = false;
+      const type = Math.random();
+      let a, b, txt;
+      if (type < .45) { a = 2 + Math.floor(Math.random() * 8); b = 2 + Math.floor(Math.random() * 8); ans = a * b; txt = `${a} × ${b}`; }
+      else if (type < .75) { a = 10 + Math.floor(Math.random() * 60); b = 5 + Math.floor(Math.random() * 40); ans = a + b; txt = `${a} + ${b}`; }
+      else { b = 2 + Math.floor(Math.random() * 8); ans = 2 + Math.floor(Math.random() * 9); a = ans * b; txt = `${a} ÷ ${b}`; }
+      q.textContent = txt + ' = ?'; q.classList.remove('pop'); void q.offsetWidth; q.classList.add('pop');
+      const set = new Set([ans]);
+      while (set.size < 4) { const d = ans + (Math.floor(Math.random() * 11) - 5) || ans + 7; if (d > 0) set.add(d); }
+      opts.innerHTML = '';
+      [...set].sort(() => Math.random() - .5).forEach(v => {
+        const btn = document.createElement('button'); btn.textContent = v;
+        btn.onclick = () => pick(btn, v); opts.appendChild(btn);
+      });
+      t0 = performance.now(); cancelAnimationFrame(timer); run();
+    }
+    function run() {
+      const p = 1 - (performance.now() - t0) / LIMIT;
+      bar.style.transform = `scaleX(${Math.max(p, 0)})`;
+      if (p <= 0) { fail(); return; }
+      timer = requestAnimationFrame(run);
+    }
+    function pick(btn, v) {
+      if (locked) return; locked = true; cancelAnimationFrame(timer);
+      if (v === ans) { btn.classList.add('ok'); streak++; hi = Math.max(hi, streak); LIMIT = Math.max(3500, 8000 - streak * 300); }
+      else { btn.classList.add('no'); $$('button', opts).find(b => +b.textContent === ans).classList.add('ok'); streak = 0; LIMIT = 8000; }
+      st.textContent = streak; best.textContent = hi; setTimeout(next, 750);
+    }
+    function fail() { locked = true; $$('button', opts).find(b => +b.textContent === ans).classList.add('ok'); streak = 0; LIMIT = 8000; st.textContent = 0; setTimeout(next, 900); }
+    let started = false;
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !started) { started = true; next(); } }, { threshold: .4 }).observe($('#mathGame'));
+  })();
+
+  /* ===== Koçluk planner ===== */
+  (function () {
+    const lis = $$('#tasks li'), fg = $('#ringFg'), txt = $('#ringTxt');
+    const upd = () => { const d = lis.filter(l => l.classList.contains('done')).length, p = d / lis.length; fg.style.strokeDashoffset = 100.5 * (1 - p); txt.textContent = Math.round(p * 100) + '%'; };
+    lis.forEach(l => l.addEventListener('click', () => { l.classList.toggle('done'); upd(); }));
+    let ran = false;
+    new IntersectionObserver(e => {
+      if (!e[0].isIntersecting || ran) return; ran = true;
+      lis.slice(0, 4).forEach((l, i) => setTimeout(() => { l.classList.add('done'); upd(); }, 600 + i * 650));
+    }, { threshold: .5 }).observe($('#planner'));
+  })();
+
+  /* ===== Hızını dene (okuma) ===== */
+  (function () {
+    const text = 'Okumak zihnin en güzel yolculuğudur. Gözlerin kelimeleri yakaladıkça hayal gücün kanatlanır. Düzenli çalışan her çocuk her gün biraz daha hızlı okur ve okuduğunu daha iyi anlar. Şimdi hızını biraz daha artırmaya ne dersin?';
+    const words = text.split(' '), el = $('#rWord'), r = $('#wpm'), v = $('#wpmVal'), btn = $('#rStart');
+    let t = null, i = 0;
+    r.addEventListener('input', () => v.textContent = r.value);
+    function stop(done) { clearTimeout(t); t = null; btn.textContent = done ? '↻ Tekrar' : '▶ Başlat'; }
+    function step() {
+      if (i >= words.length) { el.textContent = '🎉 Harika!'; stop(true); return; }
+      el.textContent = words[i++]; t = setTimeout(step, 60000 / r.value);
+    }
+    btn.addEventListener('click', () => {
+      if (t) { stop(); return; }
+      i = 0; btn.textContent = '■ Durdur'; let c = 3;
+      (function cd() { if (c) { el.textContent = c--; t = setTimeout(cd, 500); } else step(); })();
+    });
+  })();
+
+  /* ===== Schulte tablosu (dikkat) ===== */
+  (function () {
+    const g = $('#sGrid'), tm = $('#sTime'), msg = $('#sMsg');
+    let nextN = 1, t0 = 0, raf;
+    function build() {
+      nextN = 1; t0 = 0; cancelAnimationFrame(raf); tm.textContent = '0.0'; msg.innerHTML = 'Sıradaki: <b>1</b>';
+      const nums = Array.from({ length: 16 }, (_, i) => i + 1).sort(() => Math.random() - .5);
+      g.innerHTML = '';
+      nums.forEach(n => {
+        const b = document.createElement('button'); b.textContent = n;
+        b.onclick = () => {
+          if (n !== nextN) { b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss'); return; }
+          if (n === 1) { t0 = performance.now(); tick(); }
+          b.classList.add('hit'); nextN++;
+          if (nextN > 16) { cancelAnimationFrame(raf); msg.innerHTML = `🎉 Süper! <b>${tm.textContent} sn</b>`; }
+          else msg.innerHTML = `Sıradaki: <b>${nextN}</b>`;
+        };
+        g.appendChild(b);
+      });
+    }
+    function tick() { tm.textContent = ((performance.now() - t0) / 1000).toFixed(1); raf = requestAnimationFrame(tick); }
+    $('#sReset').onclick = build; build();
+  })();
+
+  /* ===== Örüntü bulmacası (bilsem) ===== */
+  (function () {
+    const C = ['#3B82F6', '#E4572E', '#2BB3A3', '#D4A73A', '#7C3AED'];
+    const S = {
+      circle: c => `<circle cx="20" cy="20" r="15" fill="${c}"/>`,
+      square: c => `<rect x="6" y="6" width="28" height="28" rx="5" fill="${c}"/>`,
+      tri: c => `<path d="M20 5 36 34H4z" fill="${c}"/>`,
+      star: c => `<path d="M20 3l4.9 10.5 11.1 1.2-8.3 7.6 2.3 11.2L20 28l-10 5.5 2.3-11.2L4 14.7l11.1-1.2z" fill="${c}"/>`,
+      arrow: (c, rot) => `<g transform="rotate(${rot} 20 20)"><path d="M20 5 33 20H24V35H16V20H7z" fill="${c}"/></g>`
+    };
+    const svg = (inner) => `<svg class="sh" viewBox="0 0 40 40" style="stroke:none">${inner}</svg>`;
+    const seqEl = $('#pSeq'), optEl = $('#pOpts'), msg = $('#pMsg'), sc = $('#pScore'); let score = 0;
+    const rnd = a => a[Math.floor(Math.random() * a.length)];
+    function make() {
+      const kind = Math.floor(Math.random() * 3); let seq, ans, wrong;
+      if (kind === 0) { // AB AB A?
+        const a = rnd(['circle', 'square', 'tri', 'star']); let b; do b = rnd(['circle', 'square', 'tri', 'star']); while (b === a);
+        const ca = rnd(C), cb = rnd(C);
+        seq = [S[a](ca), S[b](cb), S[a](ca), S[b](cb), S[a](ca)]; ans = S[b](cb);
+        wrong = [S[a](ca), S[b](ca === cb ? C[(C.indexOf(cb) + 1) % 5] : ca)];
+      } else if (kind === 1) { // rotating arrow
+        const c = rnd(C), st = rnd([45, 90]);
+        seq = [0, 1, 2, 3].map(i => S.arrow(c, i * st)); ans = S.arrow(c, 4 * st);
+        wrong = [S.arrow(c, 3 * st), S.arrow(c, 4 * st + 90)];
+      } else { // color cycle
+        const sh = rnd(['circle', 'square', 'star']), cs = [...C].sort(() => Math.random() - .5).slice(0, 3);
+        seq = [0, 1, 2, 3, 4].map(i => S[sh](cs[i % 3])); ans = S[sh](cs[5 % 3]);
+        wrong = [S[sh](cs[0]), S[sh](cs[1])];
+      }
+      seqEl.innerHTML = seq.map((s, i) => svg(s).replace('class="sh"', `class="sh" style="animation-delay:${i * 90}ms;stroke:none"`)).join('') + '<span class="q">?</span>';
+      const all = [{ h: ans, ok: true }, ...wrong.map(h => ({ h, ok: false }))].sort(() => Math.random() - .5);
+      optEl.innerHTML = '';
+      all.forEach(o => {
+        const b = document.createElement('button'); b.innerHTML = svg(o.h);
+        b.onclick = () => {
+          if (o.ok) { b.classList.add('ok'); score++; sc.textContent = score; msg.textContent = rnd(['Harika! 🌟', 'Süpersin! 🚀', 'Tam isabet! 🎯']); setTimeout(make, 900); }
+          else { b.classList.add('no'); msg.textContent = 'Bir daha dene, sen yaparsın! 💪'; setTimeout(() => b.classList.remove('no'), 500); }
+        };
+        optEl.appendChild(b);
+      });
+    }
+    make();
+  })();
+})();
