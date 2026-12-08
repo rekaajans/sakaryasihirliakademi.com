@@ -609,25 +609,19 @@ body{transition:background .4s,color .4s}
 
 /* ================= Üst şerit ================= */
 .topbar{background:rgba(5,10,26,.72);border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:.84rem;backdrop-filter:blur(10px)}
-.tb-in{display:flex;align-items:center;gap:22px;min-height:46px}
-.tb-call{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#fff;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.3s var(--ease)}
-.tb-call:hover{background:#16A34A;border-color:#16A34A}
-.tb-call b{font-weight:800;color:var(--gold2)}
-.tb-call:hover b{color:#fff}
-.tb-ring{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;animation:ring 2.4s ease-in-out infinite}
-.tb-ring svg{width:15px;height:15px}
-@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-16deg)}72%{transform:rotate(14deg)}79%{transform:rotate(-10deg)}86%{transform:rotate(6deg)}}
-.tb-addr{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);transition:color .2s}
-.tb-addr:hover{color:var(--gold2)}
-.tb-addr svg{color:var(--gold)}
+.tb-in{display:flex;align-items:center;gap:22px;min-height:40px}
+.tb-call{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:rgba(255,255,255,.7);transition:color .25s}
+.tb-call svg{width:14px;height:14px;color:var(--gold)}
+.tb-call .tb-lbl{font-weight:500}
+.tb-call .tb-num{font-weight:700;color:#fff;letter-spacing:.02em}
+.tb-call:hover,.tb-call:hover .tb-num{color:var(--gold2)}
 .topbar .tools{margin-left:auto}
 .topbar .lang{padding:2px}
 .topbar .lang a{padding:4px 9px}
 .topbar .theme-btn{width:34px;height:34px;border-radius:10px}
 .topbar .theme-btn svg{width:17px;height:17px}
-@media (max-width:920px){.tb-addr{display:none}}
 @media (max-width:480px){
-  .tb-num{display:none}
+  .tb-lbl{display:none}
   .tb-in{gap:10px}
 }
 

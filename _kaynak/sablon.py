@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "6"  # css/js önbellek sürümü
+V = "7"  # css/js önbellek sürümü
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
 LANG = "tr"
@@ -43,9 +43,9 @@ EN = {
     "iletisim": ("contact", "Contact", "Contact"),
     "matematik-ozel-dersi": ("math-tutoring", "Math", "Math Tutoring"),
     "ogrenci-koclugu": ("student-coaching", "Coaching", "Student Coaching"),
-    "sihirli-okuma": ("sihirli-okuma", "Sihirli Okuma", "Sihirli Okuma"),
-    "sihirli-dikkat": ("sihirli-dikkat", "Sihirli Dikkat", "Sihirli Dikkat"),
-    "sihirli-bilsem": ("sihirli-bilsem", "Sihirli Bilsem", "Sihirli Bilsem"),
+    "sihirli-okuma": ("sihirli-okuma", "Reading", "Speed Reading"),
+    "sihirli-dikkat": ("sihirli-dikkat", "Attention", "Attention Training"),
+    "sihirli-bilsem": ("sihirli-bilsem", "Bilsem", "Bilsem Skills"),
 }
 TR_URL = {"home": "/", "iletisim": "/iletisim/"}
 
@@ -119,8 +119,7 @@ def header(active):
     return f"""<header class="nav" id="nav">
   <div class="topbar">
     <div class="container tb-in">
-      <a href="{TEL_LINK}" class="tb-call"><span class="tb-ring">{ic('i-phone')}</span><b>{T('Hemen Ara', 'Call Now')}</b><span class="tb-num">{TEL}</span></a>
-      <a href="{MAPS}" target="_blank" rel="noopener" class="tb-addr">{ic('i-pin')} Alya İş Merkezi, Adapazarı / Sakarya</a>
+      <a href="{TEL_LINK}" class="tb-call">{ic('i-phone')}<span class="tb-lbl">{T('Hemen Ara', 'Call Now')}</span><span class="tb-num">{TEL}</span></a>
       <div class="tools">
         <div class="lang" role="group" aria-label="{T('Dil', 'Language')}">
           <a href="{url(active, 'tr')}" hreflang="tr" lang="tr"{tr_on}>TR</a>

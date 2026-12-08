@@ -7,14 +7,14 @@ HL = 'class="hl"'
 
 def ana_sayfa():
     planets = "".join(
-        f'<a href="{url(p[0])}" class="planet" style="--a:{i*72}deg;--c:{p[3]}"><span>{ic(p[5])}<em>{short(p).replace("Sihirli ","")}</em></span></a>'
+        f'<a href="{url(p[0])}" class="planet" style="--a:{i*72}deg;--c:{p[3]}"><span>{ic(p[5])}<em>{short(p)}</em></span></a>'
         for i, p in enumerate(PROGS))
     cards_txt = {
         "matematik-ozel-dersi": "One-to-one and small-group lessons with our math teacher. Understanding, not memorising.",
         "ogrenci-koclugu": "A personal study plan, weekly follow-up and effective study habits.",
-        "sihirli-okuma": "A speed-reading program that measures reading speed and comprehension and improves them level by level.",
-        "sihirli-dikkat": "A system that measures 13 cognitive areas and builds a personal list from 158 activities.",
-        "sihirli-bilsem": "Original skill activities for grades 1–3 that spark curiosity and get children thinking.",
+        "sihirli-okuma": "Sihirli Okuma: a speed-reading program that measures reading speed and comprehension and improves them level by level.",
+        "sihirli-dikkat": "Sihirli Dikkat: a system that measures 13 cognitive areas and builds a personal list from 158 activities.",
+        "sihirli-bilsem": "Sihirli Bilsem: original skill activities for grades 1–3 that spark curiosity and get children thinking.",
     }
     cards = "".join(
         f'''<a href="{url(p[0])}" class="card tilt reveal" style="--c:{p[3]}">
@@ -23,7 +23,7 @@ def ana_sayfa():
     show = [
         ("matematik-ozel-dersi", 'Math is not something to fear, but a world to <span class="u">discover.</span>',
          "Our tutor is a math teacher. We first find the missing links, then fill them step by step in a language the student understands.",
-         ["A personal lesson plan that starts with a level check", "Support for school math from primary to high school", "LGS and YKS exam preparation"]),
+         ["A personal lesson plan that starts with a level check", "Support for school math from primary to high school", "Preparation for the national LGS and YKS exams"]),
         ("ogrenci-koclugu", 'The right plan, regular follow-up, <span class="u">lasting success.</span>',
          "Working hard is not always enough; you need to work smart. We set goals, build the weekly plan together and stay by the student's side at every step.",
          ["A personal weekly study schedule", "Effective study techniques and time management", "Exam analysis and working together with parents"]),
@@ -34,7 +34,7 @@ def ana_sayfa():
          "Assessment batteries covering 13 cognitive areas show your child's strengths and areas to develop, and we prepare a personal activity list based on their needs.",
          ["3 assessment batteries, 158 activities", "Grades 1–12, content matched to grade level", "No labels, no made-up scores"]),
         ("sihirli-bilsem", 'Wonder. Try. <span class="u">Discover.</span>',
-         "Original activities for grades 1–3 that build pattern recognition, visual thinking and problem solving in a playful way.",
+         "Original activities for grades 1–3 that build pattern recognition, visual thinking and problem solving in a playful way, for children curious about BİLSEM, Turkey's Science and Art Centres for gifted students.",
          ["Skill activities designed for grades 1–3", "Patterns, logic and visual-spatial thinking", "Exploring without fear of mistakes"]),
     ]
     rows = ""
@@ -71,7 +71,7 @@ def ana_sayfa():
   <div class="container hero-in">
     <div class="hero-text">
       <h1 class="reveal">We grow your child's<br><span class="rotator" id="rotator"><span>reading speed</span></span><br>with a magic touch.</h1>
-      <p class="lead reveal">Math tutoring, student coaching, Sihirli Okuma, Sihirli Dikkat and Sihirli Bilsem, all under one roof. We measure, we plan, we grow together.</p>
+      <p class="lead reveal">Math tutoring, student coaching, speed reading, attention training and Bilsem skills, all under one roof. We measure, we plan, we grow together.</p>
       <div class="hero-cta reveal">
         <a href="#programlar" class="btn btn-gold magnetic">Explore Programs {ic('i-arrow','ic')}</a>
         <a href="{wa_link('Hello, I would like to get information about Sihirli Akademi.')}" target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic">{ic('i-wa','ic')} Message on WhatsApp</a>
@@ -107,7 +107,7 @@ def ana_sayfa():
 <section class="stats">
   <div class="container stats-in">
     <div class="stat reveal"><b data-count="5">0</b><span>programs under one roof</span></div>
-    <div class="stat reveal"><b data-count="158">0</b><span>Sihirli Dikkat activities</span></div>
+    <div class="stat reveal"><b data-count="158">0</b><span>attention-training activities</span></div>
     <div class="stat reveal"><b data-count="13">0</b><span>cognitive areas measured</span></div>
     <div class="stat reveal"><b data-count="4">0</b><span>reading levels</span></div>
   </div>
@@ -151,7 +151,7 @@ def matematik():
     s = "matematik-ozel-dersi"
     body = phero(s, 'Math Tutoring<br><span class="grad">Discovery, not fear.</span>',
                  "One-to-one and small-group lessons with our math teacher, planned around each student's level, learning pace and goals.",
-                 ["One-to-one & small group", "Primary to high school", "LGS / YKS preparation", "Regular updates for parents"],
+                 ["One-to-one & small group", "Primary to high school", "National exam preparation", "Regular updates for parents"],
                  "<span>Math Tutoring</span>")
     body += intro(
         f'Struggling with math is usually caused by <span {HL}>one small missing link.</span>',
@@ -164,8 +164,8 @@ def matematik():
          "<b>Measured progress:</b> Regular check tests make progress concrete."])
     body += grid_cards("Who is it for?", f'The right support for <span {HL}>every grade</span>', None, [
         ("i-shapes", "Primary (grades 1–4)", "Number sense, the four operations, times tables and reading word problems. A solid foundation makes every following year easier."),
-        ("i-layers", "Middle school (grades 5–8)", "Fractions, decimals, ratio and proportion, algebra and geometry. LGS math preparation in grade 8."),
-        ("i-award", "High school (grades 9–12)", "Support with school math, preparation for written exams and YKS (TYT-AYT) math."),
+        ("i-layers", "Middle school (grades 5–8)", "Fractions, decimals, ratio and proportion, algebra and geometry. In grade 8, math preparation for the LGS (the national high-school entrance exam)."),
+        ("i-award", "High school (grades 9–12)", "Support with school math, preparation for school exams and math for the YKS (the national university entrance exam, TYT and AYT sessions)."),
         ("i-trend", "Catching up & moving ahead", "Students who want to close gaps, as well as curious students who want to go beyond their level."),
     ], cls="who4")
     body += grid_cards("What it brings", f'Students who make <span {HL}>peace with math</span>', None, [
@@ -234,7 +234,7 @@ def kocluk():
     body += grid_cards("Who is it for?", f'Do these sound <span {HL}>familiar?</span>', None, [
         ("i-clock", "“They just can't get started”", "We break procrastination by splitting work into small, doable steps."),
         ("i-refresh", "“They study a lot but see no results”", "We review their study method and replace unproductive habits with effective techniques."),
-        ("i-target", "“It's exam year and there's no plan”", "For LGS and YKS we plan topic coverage, the practice-exam calendar and review."),
+        ("i-target", "“It's exam year and there's no plan”", "For the national LGS and YKS exams we plan topic coverage, the practice-exam calendar and review."),
         ("i-phone", "“The phone always comes first”", "We set rules and routines together to manage distractions."),
         ("i-heart", "“Nerves stop them in exams”", "We work on ways to cope with exam anxiety and on an exam-day routine."),
         ("i-smile", "“Their motivation has dropped”", "By making small wins visible, we rebuild the student's belief in themselves."),
@@ -276,7 +276,7 @@ def kocluk():
     ])
     body += faq([
         ("What is the difference between coaching and tutoring?", "Tutoring teaches the topics of a particular subject. Coaching organises how the student plans and studies all subjects and how they stay motivated. The two complement each other."),
-        ("Which grades do you coach?", "We coach middle and high school students, especially those preparing for LGS and YKS. We also offer support for building study habits in the last years of primary school."),
+        ("Which grades do you coach?", "We coach middle and high school students, especially those preparing for the national LGS (high-school entrance) and YKS (university entrance) exams. We also offer support for building study habits in the last years of primary school."),
         ("How often are the meetings?", "Follow-up meetings take place at regular intervals. We decide on the frequency together in the first meeting, based on the student's needs."),
         ("What is my role as a parent?", "Parents are an important part of the process. We keep you informed and plan together how you can support your child at home."),
         ("When will we see results?", "Every student is different. Changes in study habits are usually noticeable within the first weeks; academic results follow over time with regular practice."),
@@ -290,10 +290,10 @@ def kocluk():
 
 def okuma():
     s = "sihirli-okuma"
-    body = phero(s, 'Sihirli Okuma<br><span class="grad">Read faster, understand better.</span>',
-                 "A speed-reading platform that measures reading speed and comprehension and improves them step by step with eye exercises, games and timed practice.",
+    body = phero(s, 'Speed Reading<br><span class="grad">Read faster, understand better.</span>',
+                 "Sihirli Okuma is a speed-reading platform that measures reading speed and comprehension and improves them step by step with eye exercises, games and timed practice.",
                  ["4 levels", "Words-per-minute tracking", "Comprehension score", "Weekly progress chart"],
-                 "<span>Sihirli Okuma</span>")
+                 "<span>Speed Reading</span>")
     body += intro(
         f'Speed reading is not just speed; it is <span {HL}>smart reading.</span>',
         ["Reading is the key to every subject. A math problem, a science question and a Turkish paragraph all have to be read and understood first. A student who reads slowly or struggles to understand can run out of time in an exam even when they know the material.",
@@ -323,8 +323,8 @@ def okuma():
     ])
     body += grid_cards("Who is it for?", f'For every student <span {HL}>who reads</span>', None, [
         ("i-book", "Primary school students", "Children who have learned to read and want to read fluently, accurately and with understanding."),
-        ("i-layers", "Middle school students", "Students preparing for LGS who lose time on long paragraph questions."),
-        ("i-award", "High school students", "Students looking for a speed and comprehension edge in TYT Turkish and long-text questions."),
+        ("i-layers", "Middle school students", "Students preparing for the LGS high-school entrance exam who lose time on long paragraph questions."),
+        ("i-award", "High school students", "Students looking for a speed and comprehension edge in the Turkish section of the university entrance exam and in long-text questions."),
         ("i-heart", "Reluctant readers", "Children who have drifted away from books because reading feels slow and tiring."),
     ], cls="who4", soft=True)
     body += f"""<section class="section exam">
@@ -377,10 +377,10 @@ def okuma():
 
 def dikkat():
     s = "sihirli-dikkat"
-    body = phero(s, 'Sihirli Dikkat<br><span class="grad">Measure. Guide. Track.</span>',
-                 "An educational platform that measures attention and cognitive skills, prepares a personal activity list based on each child's needs and tracks their progress.",
+    body = phero(s, 'Attention Training<br><span class="grad">Measure. Guide. Track.</span>',
+                 "Sihirli Dikkat is an educational platform that measures attention and cognitive skills, prepares a personal activity list based on each child's needs and tracks their progress.",
                  ["13 cognitive areas", "158 activities", "3 assessment batteries", "Grades 1–12"],
-                 "<span>Sihirli Dikkat</span>")
+                 "<span>Attention Training</span>")
     body += intro(
         f'Not random activities, but a personal plan <span {HL}>based on assessment.</span>',
         ["Every child's attention, memory and thinking skills develop differently. One child may be very quick at processing but struggle with working memory; another may excel at verbal skills but need to develop planning.",
@@ -453,10 +453,10 @@ def dikkat():
 
 def bilsem():
     s = "sihirli-bilsem"
-    body = phero(s, 'Sihirli Bilsem<br><span class="grad">Wonder. Try. Discover.</span>',
-                 "Original skill activities for grades 1–3 that build pattern recognition, visual thinking, logic and problem solving in a playful way.",
+    body = phero(s, 'Bilsem Skills<br><span class="grad">Wonder. Try. Discover.</span>',
+                 "Sihirli Bilsem offers original skill activities for grades 1–3 that build pattern recognition, visual thinking, logic and problem solving in a playful way. BİLSEM is the name of Turkey's state Science and Art Centres for gifted children.",
                  ["Grades 1–3", "Original skill activities", "Learning through play", "Every attempt is a chance to learn"],
-                 "<span>Sihirli Bilsem</span>")
+                 "<span>Bilsem Skills</span>")
     body += intro(
         f'Activities that feed curiosity and <span {HL}>get children thinking.</span>',
         ["The first years of primary school are when children's thinking skills grow fastest. At this age, seeing relationships between shapes, noticing patterns, breaking a whole into parts and trying different approaches are core skills that will help in every subject later on.",
