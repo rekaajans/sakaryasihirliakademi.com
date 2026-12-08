@@ -40,7 +40,7 @@
   /* Rotator */
   const words = ['okuma hızını', 'dikkatini', 'matematik başarısını', 'özgüvenini', 'düşünme gücünü'];
   const rot = $('#rotator'); let wi = 0;
-  if (!reduce) setInterval(() => {
+  if (rot && !reduce) setInterval(() => {
     const cur = rot.firstElementChild; cur.className = 'out';
     setTimeout(() => {
       wi = (wi + 1) % words.length;
@@ -49,7 +49,9 @@
   }, 2800);
 
   /* Stars canvas */
-  const cv = $('#stars'), ctx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const cv = $('#stars');
+  if (cv) {
+  const ctx = cv.getContext('2d'); let W, H, stars = [], dpr = Math.min(devicePixelRatio || 1, 2);
   const mouse = { x: -999, y: -999 };
   function size() {
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -75,11 +77,12 @@
     }
     requestAnimationFrame(draw);
   })();
+  }
 
   /* Magic dust cursor (hero only) */
   if (fine && !reduce) {
     let last = 0;
-    $('.hero').addEventListener('mousemove', e => {
+    const hero = $('.hero'); if (hero) hero.addEventListener('mousemove', e => {
       const now = performance.now(); if (now - last < 35) return; last = now;
       const p = document.createElement('i'); p.className = 'spark';
       p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
@@ -112,18 +115,15 @@
   }), { threshold: .5 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* Program CTA -> preselect form */
-  $$('[data-prog]').forEach(a => a.addEventListener('click', () => { $('#progSel').value = a.dataset.prog; }));
-
   /* Form -> WhatsApp */
-  $('#form').addEventListener('submit', e => {
+  $$('.wa-form').forEach(form => form.addEventListener('submit', e => {
     e.preventDefault(); const f = new FormData(e.target);
     const msg = `Merhaba, Sihirli Akademi web sitesinden yazıyorum.\n\nVeli: ${f.get('ad')}\nSınıf: ${f.get('sinif') || '-'}\nProgram: ${f.get('program')}\n\n${f.get('mesaj') || ''}`;
-    window.open('https://wa.me/905050147209?text=' + encodeURIComponent(msg.trim()), '_blank');
-  });
+    window.open('https://wa.me/905050147208?text=' + encodeURIComponent(msg.trim()), '_blank');
+  }));
 
   /* ===== Hızlı Matematik ===== */
-  (function () {
+  if ($('#mathGame')) (function () {
     const q = $('#mQ'), opts = $('#mOpts'), bar = $('#mTime'), st = $('#mStreak'), best = $('#mBest');
     let ans, streak = 0, hi = 0, timer, t0, LIMIT = 8000, locked = false;
     function next() {
@@ -161,7 +161,7 @@
   })();
 
   /* ===== Koçluk planner ===== */
-  (function () {
+  if ($('#planner')) (function () {
     const lis = $$('#tasks li'), fg = $('#ringFg'), txt = $('#ringTxt');
     const upd = () => { const d = lis.filter(l => l.classList.contains('done')).length, p = d / lis.length; fg.style.strokeDashoffset = 100.5 * (1 - p); txt.textContent = Math.round(p * 100) + '%'; };
     lis.forEach(l => l.addEventListener('click', () => { l.classList.toggle('done'); upd(); }));
@@ -173,7 +173,7 @@
   })();
 
   /* ===== Hızını dene (okuma) ===== */
-  (function () {
+  if ($('#rStart')) (function () {
     const text = 'Okumak zihnin en güzel yolculuğudur. Gözlerin kelimeleri yakaladıkça hayal gücün kanatlanır. Düzenli çalışan her çocuk her gün biraz daha hızlı okur ve okuduğunu daha iyi anlar. Şimdi hızını biraz daha artırmaya ne dersin?';
     const words = text.split(' '), el = $('#rWord'), r = $('#wpm'), v = $('#wpmVal'), btn = $('#rStart');
     let t = null, i = 0;
@@ -191,7 +191,7 @@
   })();
 
   /* ===== Schulte tablosu (dikkat) ===== */
-  (function () {
+  if ($('#sGrid')) (function () {
     const g = $('#sGrid'), tm = $('#sTime'), msg = $('#sMsg');
     let nextN = 1, t0 = 0, raf;
     function build() {
@@ -215,7 +215,7 @@
   })();
 
   /* ===== Örüntü bulmacası (bilsem) ===== */
-  (function () {
+  if ($('#pSeq')) (function () {
     const C = ['#3B82F6', '#E4572E', '#2BB3A3', '#D4A73A', '#7C3AED'];
     const S = {
       circle: c => `<circle cx="20" cy="20" r="15" fill="${c}"/>`,
