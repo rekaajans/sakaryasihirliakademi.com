@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "20"  # css/js önbellek sürümü
+V = "21"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -267,7 +267,7 @@ def page(key, title, desc, body):
     full = SITE + path
     pr = PROG.get(key)
     mstyle = f' style="--c:{pr[3]};--c2:{pr[4]}"' if pr else ''
-    return f"""<!DOCTYPE html>
+    return img_duzenle(f"""<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
 <!-- Google Tag Manager -->
@@ -296,10 +296,8 @@ def page(key, title, desc, body):
 <meta property="og:image:height" content="675">
 <meta property="og:site_name" content="Sihirli Akademi Sakarya">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v={V}">
+<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.min.css?v={V}">
 {yapisal_veri(key)}
 </head>
 <body>
@@ -314,10 +312,48 @@ def page(key, title, desc, body):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v={V}"></script>
+<script src="/assets/js/main.min.js?v={V}" defer></script>
 </body>
 </html>
-"""
+""")
+
+
+SVG_BOYUT = {}
+
+
+def img_duzenle(html):
+    """Görsellere boyut ipucu ve tembel yükleme ekler (PageSpeed)."""
+    import re, os
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def boyut(src):
+        if src not in SVG_BOYUT:
+            w = h = None
+            try:
+                t = open(os.path.join(kok, src.lstrip("/").split("?")[0]), encoding="utf-8").read(4000)
+                m = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"', t)
+                if m:
+                    w, h = round(float(m.group(1))), round(float(m.group(2)))
+            except OSError:
+                pass
+            SVG_BOYUT[src] = (w, h)
+        return SVG_BOYUT[src]
+
+    def duzelt(m):
+        tag = m.group(0)
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        ust = 'logo-w' in tag or 'logo-d' in tag or 'pv-logo' in tag or 'data-ust' in tag
+        ek = ""
+        if "width=" not in tag and src.endswith(".svg"):
+            w, h = boyut(src)
+            if w:
+                ek += f' width="{w}" height="{h}"'
+                tag = re.sub(r'\sheight="\d+"', '', tag)
+        if "loading=" not in tag:
+            ek += ' fetchpriority="high"' if 'logo-w' in tag else ('' if ust else ' loading="lazy" decoding="async"')
+        return tag[:-1] + ek + ">"
+    html = re.sub(r'<div class="orbit-core"><img ', '<div class="orbit-core"><img data-ust ', html)
+    return re.sub(r'<img\b[^>]*>', duzelt, html)
 
 
 # ---------- Bölüm yardımcıları ----------

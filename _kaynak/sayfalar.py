@@ -714,8 +714,54 @@ def hata_sayfasi():
     with open(os.path.join(KOK, "404.html"), "w", encoding="utf-8") as f:
         f.write(html)
     with open(os.path.join(KOK, ".htaccess"), "w", encoding="utf-8") as f:
-        f.write("ErrorDocument 404 /404.html\n")
+        f.write(HTACCESS)
     print("yazıldı: /404.html, /.htaccess")
+
+
+HTACCESS = """ErrorDocument 404 /404.html
+
+# --- Sıkıştırma ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# --- Tarayıcı önbelleği (css/js ?v= sürümüyle yenilenir) ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.(svg|png|jpe?g|webp|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+AddType font/woff2 .woff2
+"""
+
+
+def kucult():
+    """style.css ve main.js'in küçültülmüş kopyalarını üretir."""
+    import rcssmin, rjsmin
+    for kaynak, hedef, fn in [("assets/css/style.css", "assets/css/style.min.css", rcssmin.cssmin),
+                              ("assets/js/main.js", "assets/js/main.min.js", rjsmin.jsmin)]:
+        with open(os.path.join(KOK, kaynak), encoding="utf-8") as f:
+            veri = fn(f.read())
+        with open(os.path.join(KOK, hedef), "w", encoding="utf-8") as f:
+            f.write(veri)
+        print("küçültüldü:", hedef, len(veri), "bayt")
 
 
 def blog_sablonu():
@@ -733,6 +779,7 @@ def blog_sablonu():
 
 
 def hepsi():
+    kucult()
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
     yaz("ogrenci-koclugu", kocluk())

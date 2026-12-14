@@ -28,10 +28,8 @@
 <meta property="og:image:height" content="675">
 <meta property="og:site_name" content="Sihirli Akademi Sakarya">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20">
+<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.min.css?v=21">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://sakaryasihirliakademi.com/#kurum", "name": "Sihirli Akademi Sakarya", "url": "https://sakaryasihirliakademi.com/", "logo": "https://sakaryasihirliakademi.com/assets/img/logo-kare.png", "image": "https://sakaryasihirliakademi.com/assets/img/paylasim.jpg", "telephone": "+905050147208", "email": "info@sakaryasihirliakademi.com", "address": {"@type": "PostalAddress", "streetAddress": "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25 Alya İş Merkezi", "addressLocality": "Adapazarı", "addressRegion": "Sakarya", "addressCountry": "TR"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Sakarya"}, {"@type": "City", "name": "Adapazarı", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Serdivan", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Erenler", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Arifiye", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Sapanca", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Akyazı", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Hendek", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Karasu", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Kocaali", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Ferizli", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Söğütlü", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Karapürçek", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Geyve", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Pamukova", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Taraklı", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}, {"@type": "City", "name": "Kaynarca", "containedInPlace": {"@type": "AdministrativeArea", "name": "Sakarya"}}], "founder": {"@type": "Person", "name": "Tuğçe Kasa"}, "hasMap": "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://sakaryasihirliakademi.com/"}, {"@type": "ListItem", "position": 2, "name": "Teşekkürler", "item": "https://sakaryasihirliakademi.com/tesekkurler/"}]}]}</script>
 </head>
 <body>
@@ -88,7 +86,7 @@
   </div>
   <div class="container nav-in">
     <a href="/" class="brand" aria-label="Sihirli Akademi">
-      <img src="/assets/logo/akademi-beyaz.svg" class="logo-w" alt="Sihirli Akademi" width="140" height="63">
+      <img src="/assets/logo/akademi-beyaz.svg" class="logo-w" alt="Sihirli Akademi" width="140" height="63" fetchpriority="high">
       <img src="/assets/logo/akademi-koyu.svg" class="logo-d" alt="" width="140" height="63">
     </a>
     <nav class="menu" id="menu">
@@ -141,12 +139,12 @@
 <footer class="footer">
   <div class="container foot-in">
     <div>
-      <img src="/assets/logo/akademi-beyaz.svg" alt="Sihirli Akademi" width="150" height="68">
+      <img src="/assets/logo/akademi-beyaz.svg" alt="Sihirli Akademi" width="150" height="68" loading="lazy" decoding="async">
       <p>Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem programlarının Sakarya bayisi. Matematik özel dersi ve öğrenci koçluğu.</p>
       <div class="foot-logos">
-        <img src="/assets/logo/okuma-beyaz.svg" alt="Sihirli Okuma" height="52">
-        <img src="/assets/logo/dikkat-beyaz.svg" alt="Sihirli Dikkat" height="52">
-        <img src="/assets/logo/bilsem-beyaz.svg" alt="Sihirli Bilsem" height="52">
+        <img src="/assets/logo/okuma-beyaz.svg" alt="Sihirli Okuma" width="602" height="428" loading="lazy" decoding="async">
+        <img src="/assets/logo/dikkat-beyaz.svg" alt="Sihirli Dikkat" width="532" height="428" loading="lazy" decoding="async">
+        <img src="/assets/logo/bilsem-beyaz.svg" alt="Sihirli Bilsem" width="550" height="428" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="foot-col">
@@ -169,6 +167,6 @@
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · Tüm hakları saklıdır. · <a href="/gizlilik/">Gizlilik Politikası ve KVKK</a></div>
 </footer>
 <a href="https://wa.me/905050147208?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>Bize yazın</span></a>
-<script src="/assets/js/main.js?v=20"></script>
+<script src="/assets/js/main.min.js?v=21" defer></script>
 </body>
 </html>
