@@ -17,6 +17,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/"/>
   </url>
   <url>
+    <loc>https://sakaryasihirliakademi.com/hakkimizda/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sakaryasihirliakademi.com/hakkimizda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/hakkimizda/"/>
+  </url>
+  <url>
+    <loc>https://sakaryasihirliakademi.com/en/about/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sakaryasihirliakademi.com/hakkimizda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/hakkimizda/"/>
+  </url>
+  <url>
     <loc>https://sakaryasihirliakademi.com/matematik-ozel-dersi/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>

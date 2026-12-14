@@ -581,11 +581,55 @@ def iletisim():
                 f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
+# =====================================================================
+# HAKKIMIZDA
+# =====================================================================
+def hakkimizda():
+    return hakkimizda_sayfasi({
+        "title": "Hakkımızda | Tuğçe Kasa | Sihirli Akademi Sakarya",
+        "desc": "Sihirli Akademi kurucusu Tuğçe Kasa: Sakarya Üniversitesi Matematik Bölümü mezunu matematik öğretmeni, hızlı okuma ve anlama eğitmeni. Adapazarı'nda matematik, hızlı okuma, dikkat ve Bilsem eğitimi.",
+        "h1": 'Hakkımızda<br><span class="grad">Her çocukta bir sihir var.</span>',
+        "lead": "Sihirli Akademi; matematik öğretmenliğini hızlı okuma ve anlama eğitmenliğiyle buluşturan, Adapazarı'nda öğrencilerin öğrenme yolculuğuna eşlik eden bir eğitim merkezidir.",
+        "facts": ["Matematik öğretmenliği", "Hızlı okuma ve anlama eğitmenliği", "Sihirli Okuma · Dikkat · Bilsem Sakarya bayisi"],
+        "crumb": "Hakkımızda",
+        "role": "Kurucu · Matematik Öğretmeni · Hızlı Okuma ve Anlama Eğitmeni",
+        "jobtitle": "Matematik Öğretmeni, Hızlı Okuma ve Anlama Eğitmeni",
+        "creds": [("i-award", "Sakarya Üniversitesi, Fen Edebiyat Fakültesi, Matematik Bölümü (2013)"),
+                  ("i-sigma", "Matematik öğretmeni"),
+                  ("i-book", "Hızlı okuma ve anlama eğitmeni")],
+        "f_eyebrow": "Kurucumuzdan",
+        "f_title": 'Ders anlatmanın ötesinde: <span class="hl">potansiyeli keşfetmek</span>',
+        "paras": ["2013 yılında Sakarya Üniversitesi Fen Edebiyat Fakültesi Matematik Bölümü'nden mezun oldum. Uzun yıllardır edindiğim eğitim deneyimini matematik öğretmenliği ile hızlı okuma ve anlama eğitmenliği alanlarında birleştirerek öğrencilerin öğrenme yolculuğuna eşlik ediyorum.",
+                  "Amacım yalnızca ders anlatmak veya sayfaları daha hızlı çevirtmek değil; her öğrencinin kendi potansiyelini keşfetmesini, okuduğunu derinlemesine anlayabilmesini ve özgüvenle adım atabilmesini sağlamak.",
+                  "Analitik düşünme alışkanlığını güçlü odaklanma ve etkili okuma teknikleriyle buluşturarak, hem okul başarısına hem de sınav süreçlerine sağlam bir temel oluşturuyorum."],
+        "sign": "Kurucu",
+        "p_eyebrow": "Yaklaşımımız",
+        "p_title": 'Üç beceri, <span class="hl">tek sonuç</span>',
+        "p_sub": "Başarı tek bir dersten gelmez. Düşünmeyi, odaklanmayı ve okumayı birlikte güçlendirdiğimizde öğrenci kendine güvenmeye başlar.",
+        "pillars": [("i-sigma", "#7C3AED", "Analitik düşünme", "Matematikle gelişen; problemi parçalara ayırma, ilişki kurma ve mantıkla sonuca ulaşma alışkanlığı."),
+                    ("i-eye", "#2BB3A3", "Güçlü odaklanma", "Dikkati toplayıp sürdürebilmek; öğrenilen her şeyin kalıcı olmasının ön koşulu."),
+                    ("i-book", "#E4572E", "Etkili okuma", "Hızlı ama derinlemesine okumak; soruyu doğru anlamak ve zamanı verimli kullanmak.")],
+        "result": ("Özgüven", "Okulda ve sınavlarda sağlam bir temel, kendi potansiyelini keşfeden bir öğrenci."),
+        "w_eyebrow": "Değerlerimiz",
+        "w_title": 'Nasıl <span class="hl">çalışıyoruz?</span>',
+        "why": [("i-target", "Önce ölçüyoruz", "Tahminle değil; seviye testleri ve bilişsel ölçümlerle başlıyoruz."),
+                ("i-user", "Kişiye özel plan", "Her çocuğun hızı farklı. Planı çocuğa göre kuruyoruz."),
+                ("i-heart", "Etiket yok, baskı yok", "Her denemeyi bir öğrenme fırsatı sayıyoruz."),
+                ("i-trend", "Görünür gelişim", "Skorlar, grafikler ve düzenli geri bildirimle gelişimi birlikte izliyoruz."),
+                ("i-users", "Veliyle iş birliği", "Veliyi her adımda bilgilendiriyor, evde yapılabilecekleri birlikte planlıyoruz."),
+                ("i-smile", "Keyifle öğrenme", "Oyunlar ve etkinliklerle öğrenmeyi bir yük değil, bir keşif haline getiriyoruz.")],
+        "o_eyebrow": "Ne yapıyoruz?",
+        "o_title": 'Beş program, <span class="hl">tek çatı</span>',
+        "o_sub": "Matematik özel dersi ve öğrenci koçluğunun yanında, üç eğitim platformunun Sakarya'daki temsilcisiyiz.",
+        "dealer": "Sihirli Akademi; <b>Sihirli Okuma</b>, <b>Sihirli Dikkat</b> ve <b>Sihirli Bilsem</b> programlarının Sakarya bayisidir.",
+        "contact_h": 'Tanışmak için <span class="hl">bize yazın.</span>',
+    })
+
 def site_haritasi():
     """sitemap.xml ve robots.txt üretir (her iki dil, hreflang eşleriyle)."""
     import datetime
     bugun = datetime.date.today().isoformat()
-    anahtarlar = ["home"] + [p[0] for p in PROGS] + ["iletisim"]
+    anahtarlar = ["home", "hakkimizda"] + [p[0] for p in PROGS] + ["iletisim"]
     satir = []
     for k in anahtarlar:
         for dil in ("tr", "en"):
@@ -617,6 +661,7 @@ def hepsi():
     yaz("sihirli-dikkat", dikkat())
     yaz("sihirli-bilsem", bilsem())
     yaz("iletisim", iletisim())
+    yaz("hakkimizda", hakkimizda())
 
 
 if __name__ == "__main__":

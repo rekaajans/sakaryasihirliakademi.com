@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "13"  # css/js önbellek sürümü
+V = "15"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -42,13 +42,14 @@ PROG = {p[0]: p for p in PROGS}
 EN = {
     "home": ("", "Home", "Home"),
     "iletisim": ("contact", "Contact", "Contact"),
+    "hakkimizda": ("about", "About", "About Us"),
     "matematik-ozel-dersi": ("math-tutoring", "Math", "Math Tutoring"),
     "ogrenci-koclugu": ("student-coaching", "Coaching", "Student Coaching"),
     "sihirli-okuma": ("sihirli-okuma", "Reading", "Speed Reading"),
     "sihirli-dikkat": ("sihirli-dikkat", "Attention", "Attention Training"),
     "sihirli-bilsem": ("sihirli-bilsem", "Bilsem", "Bilsem Skills"),
 }
-TR_URL = {"home": "/", "iletisim": "/iletisim/"}
+TR_URL = {"home": "/", "iletisim": "/iletisim/", "hakkimizda": "/hakkimizda/"}
 
 
 def url(key, lang=None):
@@ -112,7 +113,7 @@ def wa_link(msg):
 
 
 def header(active):
-    items = [("home", T("Ana Sayfa", "Home"))] + [(p[0], short(p)) for p in PROGS]
+    items = [("home", T("Ana Sayfa", "Home")), ("hakkimizda", T("Hakkımızda", "About"))] + [(p[0], short(p)) for p in PROGS]
     links = "\n".join(
         f'      <a href="{url(k)}"{" class=\"active\"" if k == active else ""}>{t}</a>' for k, t in items)
     tr_on = ' class="on"' if LANG == "tr" else ""
@@ -164,6 +165,7 @@ def footer():
     </div>
     <div class="foot-col">
       <h4>{T('İletişim', 'Contact')}</h4>
+      <a href="{url('hakkimizda')}">{ic('i-user')} {T('Hakkımızda', 'About us')}</a>
       <a href="{TEL_LINK}">{ic('i-phone')} {TEL}</a>
       <a href="{WA}" target="_blank" rel="noopener">{ic('i-wa')} WhatsApp</a>
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
@@ -460,3 +462,73 @@ def game_puzzle():
   <div class="opts" id="pOpts"></div>
   <p class="game-note" id="pMsg">{T('Örüntüyü bul, doğru şekli seç.', 'Find the pattern and pick the right shape.')}</p>
 </div>"""
+
+
+# ---------- Hakkımızda sayfası (iki dil ortak düzen) ----------
+
+def hakkimizda_sayfasi(m):
+    """m: dile göre metinler sözlüğü."""
+    import json
+    paras = "".join(f"<p>{x}</p>" for x in m["paras"])
+    creds = "".join(f"<li>{ic(i)}<span>{t}</span></li>" for i, t in m["creds"])
+    pillars = ""
+    for n, (i, c, t, d) in enumerate(m["pillars"]):
+        if n:
+            pillars += '<span class="pl-op reveal">+</span>'
+        pillars += f'<div class="pillar reveal" style="--c:{c}"><div class="card-ic">{ic(i)}</div><h3>{t}</h3><p>{d}</p></div>'
+    pillars += f'<span class="pl-op reveal">=</span><div class="pillar result reveal"><div class="card-ic">{ic("i-star")}</div><h3>{m["result"][0]}</h3><p>{m["result"][1]}</p></div>'
+    why = "".join(f'<div class="icard tilt reveal"><div class="card-ic">{ic(i)}</div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in m["why"])
+    person = {
+        "@context": "https://schema.org", "@type": "Person", "name": "Tuğçe Kasa",
+        "jobTitle": m["jobtitle"],
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sakarya Üniversitesi"},
+        "worksFor": {"@type": "EducationalOrganization", "name": "Sihirli Akademi Sakarya", "url": SITE + "/"},
+        "url": SITE + url("hakkimizda"),
+    }
+    body = phero(None, m["h1"], m["lead"], m["facts"], f"<span>{m['crumb']}</span>")
+    body += f"""<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
+<section class="section">
+  <div class="container founder">
+    <aside class="f-card reveal">
+      <div class="f-mono"><span>TK</span></div>
+      <h3>Tuğçe Kasa</h3>
+      <p class="f-role">{m['role']}</p>
+      <ul class="f-creds">{creds}</ul>
+    </aside>
+    <div class="f-text reveal">
+      <span class="eyebrow">{m['f_eyebrow']}</span>
+      <h2>{m['f_title']}</h2>
+      <blockquote>{paras}</blockquote>
+      <p class="f-sign">— Tuğçe Kasa, <span>{m['sign']}</span></p>
+    </div>
+  </div>
+</section>
+<section class="section soft">
+  <div class="container">
+    {sec_head(m['p_eyebrow'], m['p_title'], m['p_sub'])}
+    <div class="pillars">{pillars}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    {sec_head(m['w_eyebrow'], m['w_title'])}
+    <div class="igrid">{why}</div>
+  </div>
+</section>
+<section class="section soft">
+  <div class="container">
+    {sec_head(m['o_eyebrow'], m['o_title'], m['o_sub'])}
+    <div class="ogrid">{prog_links()}</div>
+    <div class="dealer reveal">
+      <div class="dealer-logos">
+        <img src="/assets/logo/okuma.svg" alt="Sihirli Okuma" class="lg-d"><img src="/assets/logo/okuma-beyaz.svg" alt="" class="lg-l">
+        <img src="/assets/logo/dikkat.svg" alt="Sihirli Dikkat" class="lg-d"><img src="/assets/logo/dikkat-beyaz.svg" alt="" class="lg-l">
+        <img src="/assets/logo/bilsem.svg" alt="Sihirli Bilsem" class="lg-d"><img src="/assets/logo/bilsem-beyaz.svg" alt="" class="lg-l">
+      </div>
+      <p>{m['dealer']}</p>
+    </div>
+  </div>
+</section>
+"""
+    body += contact_block(None, m["contact_h"])
+    return page("hakkimizda", m["title"], m["desc"], body)

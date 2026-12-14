@@ -547,6 +547,48 @@ def iletisim():
                 f"Contact Sihirli Akademi Sakarya: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
+def hakkimizda():
+    return hakkimizda_sayfasi({
+        "title": "About Us | Tuğçe Kasa | Sihirli Akademi Sakarya",
+        "desc": "Tuğçe Kasa, founder of Sihirli Akademi: a Sakarya University mathematics graduate, math teacher and speed reading and comprehension trainer in Adapazarı.",
+        "h1": 'About Us<br><span class="grad">There is magic in every child.</span>',
+        "lead": "Sihirli Akademi is an education centre in Adapazarı that brings math teaching together with speed reading and comprehension training to accompany students on their learning journey.",
+        "facts": ["Math teaching", "Speed reading & comprehension training", "Sihirli Okuma · Dikkat · Bilsem Sakarya franchise"],
+        "crumb": "About Us",
+        "role": "Founder · Math Teacher · Speed Reading and Comprehension Trainer",
+        "jobtitle": "Math Teacher, Speed Reading and Comprehension Trainer",
+        "creds": [("i-award", "Sakarya University, Faculty of Arts and Sciences, Department of Mathematics (2013)"),
+                  ("i-sigma", "Math teacher"),
+                  ("i-book", "Speed reading and comprehension trainer")],
+        "f_eyebrow": "From our founder",
+        "f_title": 'Beyond teaching lessons: <span class="hl">discovering potential</span>',
+        "paras": ["I graduated from the Department of Mathematics at Sakarya University's Faculty of Arts and Sciences in 2013. For many years I have combined my teaching experience as a math teacher and as a speed reading and comprehension trainer to accompany students on their learning journey.",
+                  "My aim is not just to teach lessons or to help students turn pages faster; it is for every student to discover their own potential, understand what they read in depth and move forward with confidence.",
+                  "By bringing analytical thinking together with strong focus and effective reading techniques, I help build a solid foundation for both school success and exam preparation."],
+        "sign": "Founder",
+        "p_eyebrow": "Our approach",
+        "p_title": 'Three skills, <span class="hl">one result</span>',
+        "p_sub": "Success doesn't come from a single subject. When we strengthen thinking, focus and reading together, students start to believe in themselves.",
+        "pillars": [("i-sigma", "#7C3AED", "Analytical thinking", "Built through math: the habit of breaking a problem down, seeing connections and reasoning to a conclusion."),
+                    ("i-eye", "#2BB3A3", "Strong focus", "Being able to gather and sustain attention, the precondition for learning that lasts."),
+                    ("i-book", "#E4572E", "Effective reading", "Reading fast but deeply; understanding the question correctly and using time well.")],
+        "result": ("Confidence", "A solid foundation at school and in exams, and a student who discovers their own potential."),
+        "w_eyebrow": "Our values",
+        "w_title": 'How <span class="hl">we work</span>',
+        "why": [("i-target", "We measure first", "We start with level tests and cognitive assessments, not guesswork."),
+                ("i-user", "A personal plan", "Every child learns at their own pace. We fit the plan to the child."),
+                ("i-heart", "No labels, no pressure", "Every attempt is a chance to learn."),
+                ("i-trend", "Visible progress", "Scores, charts and regular feedback let us follow progress together."),
+                ("i-users", "Working with parents", "We keep parents informed at every step and plan together what can be done at home."),
+                ("i-smile", "Learning with joy", "Games and activities turn learning into discovery, not a burden.")],
+        "o_eyebrow": "What we do",
+        "o_title": 'Five programs, <span class="hl">one roof</span>',
+        "o_sub": "Alongside math tutoring and student coaching, we represent three education platforms in Sakarya.",
+        "dealer": "Sihirli Akademi is the Sakarya franchise of the <b>Sihirli Okuma</b>, <b>Sihirli Dikkat</b> and <b>Sihirli Bilsem</b> programs.",
+        "contact_h": 'Get in touch to <span class="hl">meet us.</span>',
+    })
+
+
 def hepsi(yaz):
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
@@ -555,3 +597,4 @@ def hepsi(yaz):
     yaz("sihirli-dikkat", dikkat())
     yaz("sihirli-bilsem", bilsem())
     yaz("iletisim", iletisim())
+    yaz("hakkimizda", hakkimizda())
