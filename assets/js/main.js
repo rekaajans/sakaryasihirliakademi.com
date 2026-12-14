@@ -130,14 +130,16 @@
   }), { threshold: .5 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* Analitik: telefon ve WhatsApp tıklamaları (Tag Manager için) */
+  /* Analitik: olaylar Google etiketiyle doğrudan Analytics'e gider */
+  const olay = (ad, bilgi) => { try { if (typeof gtag === 'function') gtag('event', ad, bilgi || {}); } catch (e) {} };
+
   document.addEventListener('click', e => {
     const l = e.target.closest('a[href]'); if (!l) return;
     const h = l.getAttribute('href');
     let ev = null;
     if (h.startsWith('tel:')) ev = 'telefon_tiklama';
     else if (h.includes('wa.me/')) ev = 'whatsapp_tiklama';
-    if (ev) (window.dataLayer = window.dataLayer || []).push({ event: ev, tiklama_yeri: (l.className || 'link').toString().split(' ')[0] });
+    if (ev) olay(ev, { tiklama_yeri: (l.className || 'link').toString().split(' ')[0], sayfa_dili: EN ? 'en' : 'tr' });
   });
 
   /* Bilgi formu -> e-posta (form-gonder.php) */
@@ -154,7 +156,7 @@
       const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
       const d = await r.json().catch(() => ({}));
       if (d.ok) {
-        (window.dataLayer = window.dataLayer || []).push({ event: 'form_gonderildi', form_program: form.program.value, sayfa_dili: EN ? 'en' : 'tr' });
+        olay('form_gonderildi', { form_program: form.program.value, sayfa_dili: EN ? 'en' : 'tr' });
         form.reset();
         say(t('Teşekkürler! Mesajınız bize ulaştı, en kısa sürede sizi arayacağız.', "Thank you! We've received your message and will call you soon."), 'ok');
       } else if (d.kod === 'sinir') {
