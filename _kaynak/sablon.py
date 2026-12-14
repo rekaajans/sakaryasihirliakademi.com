@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "17"  # css/js önbellek sürümü
+V = "19"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -45,13 +45,14 @@ EN = {
     "hakkimizda": ("about", "About", "About Us"),
     "tesekkurler": ("thank-you", "Thank you", "Thank you"),
     "gizlilik": ("privacy", "Privacy", "Privacy Policy"),
+    "blog": ("", "Blog", "Blog"),
     "matematik-ozel-dersi": ("math-tutoring", "Math", "Math Tutoring"),
     "ogrenci-koclugu": ("student-coaching", "Coaching", "Student Coaching"),
     "sihirli-okuma": ("sihirli-okuma", "Reading", "Speed Reading"),
     "sihirli-dikkat": ("sihirli-dikkat", "Attention", "Attention Training"),
     "sihirli-bilsem": ("sihirli-bilsem", "Bilsem", "Bilsem Skills"),
 }
-TR_URL = {"home": "/", "iletisim": "/iletisim/", "hakkimizda": "/hakkimizda/", "tesekkurler": "/tesekkurler/", "gizlilik": "/gizlilik/"}
+TR_URL = {"home": "/", "iletisim": "/iletisim/", "hakkimizda": "/hakkimizda/", "tesekkurler": "/tesekkurler/", "gizlilik": "/gizlilik/", "blog": "/blog/"}
 
 
 def url(key, lang=None):
@@ -168,6 +169,7 @@ def footer():
     <div class="foot-col">
       <h4>{T('İletişim', 'Contact')}</h4>
       <a href="{url('hakkimizda')}">{ic('i-user')} {T('Hakkımızda', 'About us')}</a>
+      <a href="/blog/">{ic('i-pen')} {T('Blog', 'Blog (in Turkish)')}</a>
       <a href="{TEL_LINK}">{ic('i-phone')} {TEL}</a>
       <a href="{WA}" target="_blank" rel="noopener">{ic('i-wa')} WhatsApp</a>
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
@@ -189,6 +191,8 @@ def sayfa_adi(key):
         return T("Teşekkürler", "Thank you")
     if key == "gizlilik":
         return T("Gizlilik Politikası", "Privacy Policy")
+    if key == "blog":
+        return "Blog"
     return name(PROG[key])
 
 

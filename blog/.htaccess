@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /blog/
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^([a-z0-9-]+)/?$ yazi.php?slug=$1 [L,QSA]
+<FilesMatch "^_">
+  Require all denied
+</FilesMatch>

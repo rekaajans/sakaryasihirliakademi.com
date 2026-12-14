@@ -689,8 +689,10 @@ def site_haritasi():
     robots = ("User-agent: *\n"
               "Allow: /\n"
               "Disallow: /_kaynak/\n"
-              "Disallow: /form-gonder.php\n\n"
-              f"Sitemap: {SITE}/sitemap.xml\n")
+              "Disallow: /form-gonder.php\n"
+              "Disallow: /distribb-webhook.php\n\n"
+              f"Sitemap: {SITE}/sitemap.xml\n"
+              f"Sitemap: {SITE}/blog/sitemap.xml\n")
     with open(os.path.join(KOK, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
     print("yazıldı: /sitemap.xml, /robots.txt")
@@ -716,6 +718,20 @@ def hata_sayfasi():
     print("yazıldı: /404.html, /.htaccess")
 
 
+def blog_sablonu():
+    """Blog sayfaları için PHP şablonu (blog/_sablon.php). PHP __BASLIK__ vb. alanları doldurur."""
+    import re
+    html = page("blog", "__BASLIK__", "__ACIKLAMA__", "__GOVDE__")
+    html = html.replace(f'href="{SITE}/blog/"', 'href="__KANONIK__"').replace(f'content="{SITE}/blog/"', 'content="__KANONIK__"')
+    html = html.replace(f'content="{SITE}/assets/img/paylasim.jpg"', 'content="__GORSEL__"')
+    html = re.sub(r'<link rel="alternate"[^>]*>\n', '', html)
+    html = html.replace('<a href="/en/" hreflang="en" lang="en">EN</a>', '<a href="/en/" hreflang="en" lang="en" title="English">EN</a>')
+    assert "\nHTML;" not in html
+    with open(os.path.join(KOK, "blog", "_sablon.php"), "w", encoding="utf-8") as f:
+        f.write("<?php\n// Otomatik üretilir: python3 _kaynak/sayfalar.py — elle düzenlemeyin.\nreturn <<<'HTML'\n" + html + "\nHTML;\n")
+    print("yazıldı: /blog/_sablon.php")
+
+
 def hepsi():
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
@@ -738,3 +754,4 @@ if __name__ == "__main__":
     site_haritasi()
     set_lang("tr")
     hata_sayfasi()
+    blog_sablonu()

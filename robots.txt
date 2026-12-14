@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /_kaynak/
 Disallow: /form-gonder.php
+Disallow: /distribb-webhook.php
 
 Sitemap: https://sakaryasihirliakademi.com/sitemap.xml
+Sitemap: https://sakaryasihirliakademi.com/blog/sitemap.xml
