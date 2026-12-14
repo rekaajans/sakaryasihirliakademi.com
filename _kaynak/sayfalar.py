@@ -160,7 +160,7 @@ def ana_sayfa():
 {contact_block(sid="iletisim-form")}
 """
     return page("home", "Sihirli Akademi Sakarya | Hızlı Okuma, Dikkat, Bilsem, Matematik",
-                "Sakarya / Adapazarı'nda hızlı okuma, dikkat eğitimi, Bilsem hazırlık, matematik özel ders ve eğitim koçluğu. Sihirli Okuma, Dikkat ve Bilsem Sakarya bayisi.",
+                "Sakarya'da hızlı okuma kursu, dikkat eğitimi, Bilsem hazırlık, matematik özel ders ve eğitim koçluğu. Adapazarı, Serdivan, Erenler ve tüm ilçelerden öğrencilere.",
                 body)
 
 
@@ -170,7 +170,7 @@ def ana_sayfa():
 def matematik():
     s = "matematik-ozel-dersi"
     body = phero(s, 'Sakarya Matematik Özel Ders<br><span class="grad">Korku değil, keşif.</span>',
-                 "Adapazarı'ndaki kurumumuzda matematik öğretmenimizle; öğrencinin seviyesine, öğrenme hızına ve hedefine göre planlanan birebir ve küçük grup dersler.",
+                 "Sakarya'daki kurumumuzda matematik öğretmenimizle; öğrencinin seviyesine, öğrenme hızına ve hedefine göre planlanan birebir ve küçük grup dersler.",
                  ["Birebir & küçük grup", "İlkokuldan liseye", "LGS / YKS hazırlık", "Düzenli veli bilgilendirme"],
                  "<span>Matematik Özel Dersi</span>")
     body += intro(
@@ -229,8 +229,8 @@ def matematik():
     ])
     body += others(s)
     body += contact_block("matematik-ozel-dersi", "Matematikle barışmaya <span class=\"hl\">bugün</span> başlayın.")
-    return page(s, "Sakarya Matematik Özel Ders | Adapazarı | Sihirli Akademi",
-                "Sakarya Adapazarı'nda matematik özel ders: matematik öğretmenimizle birebir ve küçük grup dersler, ilkokuldan liseye destek, LGS ve YKS matematik hazırlığı.",
+    return page(s, "Sakarya Matematik Özel Ders | LGS, YKS | Sihirli Akademi",
+                "Sakarya'da matematik özel ders: matematik öğretmenimizle birebir ve küçük grup dersler, ilkokuldan liseye destek, LGS ve YKS matematik hazırlığı.",
                 body)
 
 
@@ -578,7 +578,7 @@ def iletisim():
     <div class="ogrid">{prog_links()}</div>
   </div>
 </section>"""
-    return page("iletisim", "İletişim | Sihirli Akademi Sakarya | Adapazarı",
+    return page("iletisim", "İletişim | Sihirli Akademi Sakarya",
                 f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
@@ -588,9 +588,9 @@ def iletisim():
 def hakkimizda():
     return hakkimizda_sayfasi({
         "title": "Hakkımızda | Tuğçe Kasa | Sihirli Akademi Sakarya",
-        "desc": "Sihirli Akademi kurucusu Tuğçe Kasa: Sakarya Üniversitesi Matematik mezunu matematik öğretmeni, hızlı okuma ve anlama eğitmeni. Adapazarı / Sakarya.",
+        "desc": "Sihirli Akademi kurucusu Tuğçe Kasa: Sakarya Üniversitesi Matematik mezunu matematik öğretmeni, hızlı okuma ve anlama eğitmeni. Sakarya.",
         "h1": 'Hakkımızda<br><span class="grad">Her çocukta bir sihir var.</span>',
-        "lead": "Sihirli Akademi; matematik öğretmenliğini hızlı okuma ve anlama eğitmenliğiyle buluşturan, Adapazarı'nda öğrencilerin öğrenme yolculuğuna eşlik eden bir eğitim merkezidir.",
+        "lead": "Sihirli Akademi; matematik öğretmenliğini hızlı okuma ve anlama eğitmenliğiyle buluşturan, Sakarya'da öğrencilerin öğrenme yolculuğuna eşlik eden bir eğitim merkezidir.",
         "facts": ["Matematik öğretmenliği", "Hızlı okuma ve anlama eğitmenliği", "Sihirli Okuma · Dikkat · Bilsem Sakarya bayisi"],
         "crumb": "Hakkımızda",
         "role": "Kurucu · Matematik Öğretmeni · Hızlı Okuma ve Anlama Eğitmeni",

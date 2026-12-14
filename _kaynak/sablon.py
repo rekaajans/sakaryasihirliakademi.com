@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "19"  # css/js önbellek sürümü
+V = "20"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -196,6 +196,44 @@ def sayfa_adi(key):
     return name(PROG[key])
 
 
+ILCELER = ["Adapazarı", "Serdivan", "Erenler", "Arifiye", "Sapanca", "Akyazı", "Hendek",
+           "Karasu", "Kocaali", "Ferizli", "Söğütlü", "Karapürçek", "Geyve", "Pamukova",
+           "Taraklı", "Kaynarca"]
+
+
+def hizmet_alani():
+    sak = {"@type": "AdministrativeArea", "name": "Sakarya"}
+    return [sak] + [{"@type": "City", "name": i, "containedInPlace": sak} for i in ILCELER]
+
+
+BOLGE_KW = {
+    "sihirli-okuma": ("Hızlı okuma kursu", "Speed reading course"),
+    "sihirli-dikkat": ("Dikkat eğitimi", "Attention training"),
+    "sihirli-bilsem": ("Bilsem hazırlık", "BİLSEM preparation"),
+    "matematik-ozel-dersi": ("Matematik özel ders", "Math tutoring"),
+    "ogrenci-koclugu": ("Eğitim koçluğu", "Student coaching"),
+}
+
+
+def bolgeler(prog_key=None):
+    kw = BOLGE_KW.get(prog_key)
+    if kw:
+        h = T(f"{kw[0]}: Sakarya'nın tüm ilçelerinden öğrencilere açık",
+              f"{kw[1]} for students from every district of Sakarya")
+    else:
+        h = T("Sakarya'nın tüm ilçelerine hizmet veriyoruz", "Serving every district of Sakarya")
+    p = T("Kurumumuz Adapazarı'nda, Alya İş Merkezi'nde. Serdivan, Erenler, Arifiye ve Sapanca'dan kısa sürede ulaşılıyor; "
+          "Sakarya'nın 16 ilçesinin tamamından öğrenci kabul ediyoruz.",
+          "Our centre is in Adapazarı, at Alya İş Merkezi, a short trip from Serdivan, Erenler, Arifiye and Sapanca. "
+          "We welcome students from all 16 districts of Sakarya.")
+    chips = "".join(f"<li>{i}</li>" for i in ILCELER)
+    return f"""<div class="container"><div class="bolge reveal">
+      <h3>{ic('i-pin')} {h}</h3>
+      <p>{p}</p>
+      <ul class="ilce">{chips}</ul>
+    </div></div>"""
+
+
 def yapisal_veri(key):
     """Google için yapılandırılmış veri (JSON-LD)."""
     import json
@@ -206,7 +244,7 @@ def yapisal_veri(key):
         "telephone": "+905050147208", "email": "info@sakaryasihirliakademi.com",
         "address": {"@type": "PostalAddress", "streetAddress": ADRES1 + " Alya İş Merkezi",
                     "addressLocality": "Adapazarı", "addressRegion": "Sakarya", "addressCountry": "TR"},
-        "areaServed": {"@type": "AdministrativeArea", "name": "Sakarya"},
+        "areaServed": hizmet_alani(),
         "founder": {"@type": "Person", "name": "Tuğçe Kasa"},
         "hasMap": MAPS,
     }
@@ -218,7 +256,7 @@ def yapisal_veri(key):
     if key in PROG:
         graf.append({"@type": "Service", "name": sayfa_adi(key), "serviceType": sayfa_adi(key),
                      "url": SITE + url(key), "provider": {"@id": SITE + "/#kurum"},
-                     "areaServed": {"@type": "AdministrativeArea", "name": "Sakarya"},
+                     "areaServed": hizmet_alani(),
                      "inLanguage": LANG})
     veri = {"@context": "https://schema.org", "@graph": graf}
     return '<script type="application/ld+json">' + json.dumps(veri, ensure_ascii=False) + '</script>'
@@ -463,6 +501,7 @@ def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru"):
     </form>
   </div>
   {m}
+  {bolgeler(prog_key)}
 </section>"""
 
 

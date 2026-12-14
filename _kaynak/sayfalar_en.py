@@ -144,7 +144,7 @@ def ana_sayfa():
 {contact_block(sid="iletisim-form")}
 """
     return page("home", "Sihirli Akademi Sakarya | Speed Reading, Attention, Bilsem, Math",
-                "Sihirli Akademi in Adapazarı, Sakarya: math tutoring, student coaching, Sihirli Okuma (speed reading), Sihirli Dikkat and Sihirli Bilsem programs.",
+                "Sihirli Akademi in Sakarya: math tutoring, student coaching, Sihirli Okuma (speed reading), Sihirli Dikkat and Sihirli Bilsem programs.",
                 body)
 
 
@@ -210,8 +210,8 @@ def matematik():
     ])
     body += others(s)
     body += contact_block(s, f'Make peace with math, <span {HL}>starting today.</span>')
-    return page(s, "Math Tutoring in Sakarya | Adapazarı | Sihirli Akademi",
-                "Math tutoring in Adapazarı: one-to-one and small-group lessons with our math teacher, support from primary to high school, LGS and YKS math preparation.",
+    return page(s, "Math Tutoring in Sakarya | LGS, YKS | Sihirli Akademi",
+                "Math tutoring in Sakarya: one-to-one and small-group lessons with our math teacher, support from primary to high school, LGS and YKS math preparation.",
                 body)
 
 
@@ -285,7 +285,7 @@ def kocluk():
     body += others(s)
     body += contact_block(s, f'For a well-planned start, <span {HL}>message us.</span>')
     return page(s, "Student Coaching in Sakarya | Sihirli Akademi",
-                "Student coaching in Adapazarı: a personal weekly study schedule, effective study techniques, exam analysis and LGS / YKS preparation coaching.",
+                "Student coaching in Sakarya: a personal weekly study schedule, effective study techniques, exam analysis and LGS / YKS preparation coaching.",
                 body)
 
 
@@ -544,16 +544,16 @@ def iletisim():
     <div class="ogrid">{prog_links()}</div>
   </div>
 </section>"""
-    return page("iletisim", "Contact | Sihirli Akademi Sakarya | Adapazarı",
+    return page("iletisim", "Contact | Sihirli Akademi Sakarya",
                 f"Contact Sihirli Akademi Sakarya: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
 def hakkimizda():
     return hakkimizda_sayfasi({
         "title": "About Us | Tuğçe Kasa | Sihirli Akademi Sakarya",
-        "desc": "Tuğçe Kasa, founder of Sihirli Akademi: a Sakarya University mathematics graduate, math teacher and speed reading and comprehension trainer in Adapazarı.",
+        "desc": "Tuğçe Kasa, founder of Sihirli Akademi: a Sakarya University mathematics graduate, math teacher and speed reading and comprehension trainer in Sakarya.",
         "h1": 'About Us<br><span class="grad">There is magic in every child.</span>',
-        "lead": "Sihirli Akademi is an education centre in Adapazarı that brings math teaching together with speed reading and comprehension training to accompany students on their learning journey.",
+        "lead": "Sihirli Akademi is an education centre in Sakarya that brings math teaching together with speed reading and comprehension training to accompany students on their learning journey.",
         "facts": ["Math teaching", "Speed reading & comprehension training", "Sihirli Okuma · Dikkat · Bilsem Sakarya franchise"],
         "crumb": "About Us",
         "role": "Founder · Math Teacher · Speed Reading and Comprehension Trainer",

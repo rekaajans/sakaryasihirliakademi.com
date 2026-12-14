@@ -766,3 +766,12 @@ body{transition:background .4s,color .4s}
 .crumb{flex-wrap:wrap;row-gap:4px}
 .crumb a,.crumb span{white-space:nowrap}
 .crumb span:last-child{white-space:normal}
+/* Hizmet bölgeleri */
+.bolge{position:relative;margin-top:40px;padding:28px 30px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.bolge h3{display:flex;align-items:center;gap:10px;font-size:1.15rem;color:#fff;margin:0 0 8px}
+.bolge h3 svg{width:22px;height:22px;flex:none;color:var(--gold,#D4A73A)}
+.bolge p{color:rgba(255,255,255,.75);margin:0 0 16px;font-size:.97rem}
+.ilce{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ilce li{padding:5px 13px;border-radius:99px;font-size:.84rem;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:.25s}
+.ilce li:hover{background:rgba(212,167,58,.25);border-color:rgba(212,167,58,.6)}
+@media (max-width:600px){.bolge{padding:22px 20px}}
