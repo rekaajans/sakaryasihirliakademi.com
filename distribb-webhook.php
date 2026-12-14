@@ -104,8 +104,12 @@ if ($yontem === 'DELETE' || in_array($eylem, ['delete', 'deleted', 'unpublish'],
 
 $taslakMi = in_array($durum, ['draft', 'taslak', 'pending', 'private'], true) || stripos($baslik, 'connection-test') !== false || stripos($slug, 'connection-test') !== false || in_array($eylem, ['test', 'ping'], true);
 if ($baslik === '' || $html === '') {
-    if ($taslakMi || $baslik !== '' || $eylem !== '') {
-        // Bağlantı testi ya da içeriksiz taslak: kaydetmeden kabul et
+    if ($taslakMi) {
+        // Bağlantı testi ya da içeriksiz taslak: yayınlamadan, gelen alan adlarıyla birlikte not et
+        if ($baslik !== '' && $slug !== 'connection-test') {
+            @file_put_contents(yazi_yolu($slug), json_encode(['slug' => $slug, 'baslik' => $baslik, 'yayinda' => false,
+                'eksik_icerik' => true, 'gelen_alanlar' => array_keys($veri), 'guncelleme' => date('c')], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+        }
         yanit(200, ['success' => true, 'id' => $slug, 'status' => 'draft', 'message' => 'received']);
     }
     yanit(422, ['success' => false, 'error' => 'title and content are required', 'received_keys' => array_slice(array_keys($veri), 0, 40)]);
