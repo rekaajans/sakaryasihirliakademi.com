@@ -128,4 +128,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/iletisim/"/>
   </url>
+  <url>
+    <loc>https://sakaryasihirliakademi.com/gizlilik/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sakaryasihirliakademi.com/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/gizlilik/"/>
+  </url>
+  <url>
+    <loc>https://sakaryasihirliakademi.com/en/privacy/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://sakaryasihirliakademi.com/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sakaryasihirliakademi.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sakaryasihirliakademi.com/gizlilik/"/>
+  </url>
 </urlset>

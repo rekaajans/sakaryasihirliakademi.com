@@ -703,3 +703,20 @@ body{transition:background .4s,color .4s}
 .e404{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:160px 0 80px}
 .e404 b{display:block;font-size:clamp(5rem,16vw,9rem);font-weight:900;line-height:1;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .e404 p{color:var(--muted);margin:14px 0 28px}
+
+/* Teşekkür ve yasal sayfalar */
+.ty-check{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(22,163,74,.2),0 20px 50px -10px rgba(22,163,74,.8);animation:tyPop .7s var(--ease) both}
+.ty-check svg{width:50px;height:50px;color:#fff;stroke-width:3}
+@keyframes tyPop{from{transform:scale(0) rotate(-30deg)}}
+.ty-steps{--c:#16A34A}
+.legal{background:var(--surface);border-radius:24px;padding:44px;box-shadow:var(--shadow)}
+.legal h2{font-size:1.25rem;margin:30px 0 10px}
+.legal h2:first-of-type{margin-top:6px}
+.legal p,.legal li{color:var(--muted);font-size:.98rem;margin-bottom:10px}
+.legal ul{padding-left:22px;margin-bottom:10px}
+.legal a{color:var(--gold);text-decoration:underline}
+.legal-date{font-size:.85rem!important;font-weight:600}
+.copy a{color:var(--gold2)}
+.copy a:hover{text-decoration:underline}
+.form-note a{text-decoration:underline}
+@media (max-width:640px){.legal{padding:26px}}

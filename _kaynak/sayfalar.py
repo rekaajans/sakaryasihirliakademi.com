@@ -210,7 +210,7 @@ def matematik():
         ("i-target", "Sınav dönemi programı", "LGS ve YKS öncesinde yoğun tekrar, deneme çözümü ve eksik kapatma odaklı çalışma."),
     ], cls="who3")
     body += demo("Zihnini ısıt: <span class=\"hl\">Hızlı Matematik</span>",
-                 "İşlem hızı, matematik başarısının görünmeyen kahramanıdır. Bu küçük oyunla kaç soruyu üst üste doğru yapabildiğini dene. Çocuğunuzla birlikte oynayın, kim daha uzun seri yapacak?<br><br>Merkezimizde işlem hızını ve doğruluğunu ayrıca Sihirli Dikkat'in <b>İşlem Bataryası</b> ile ölçebiliyoruz.",
+                 "İşlem hızı, matematik başarısının görünmeyen kahramanıdır. Bu küçük oyunla kaç soruyu üst üste doğru yapabildiğini dene. Çocuğunuzla birlikte oynayın, kim daha uzun seri yapacak?<br><br>Merkezimizde işlem hızını ve doğruluğunu ayrıca <a href='/sihirli-dikkat/'>Sihirli Dikkat</a>'in <b>İşlem Bataryası</b> ile ölçebiliyoruz.",
                  game_math())
     body += tips("Matematiği evde <span class=\"hl\">sevdirmenin</span> yolları", [
         ("i-shapes", "Günlük hayatta matematik", "Alışverişte para üstünü, mutfakta ölçüleri, yolculukta kalan süreyi birlikte hesaplayın."),
@@ -626,11 +626,53 @@ def hakkimizda():
         "contact_h": 'Tanışmak için <span class="hl">bize yazın.</span>',
     })
 
+# =====================================================================
+# TEŞEKKÜR ve GİZLİLİK
+# =====================================================================
+def tesekkurler():
+    return tesekkur_sayfasi({
+        "title": "Teşekkürler | Sihirli Akademi Sakarya",
+        "desc": "Mesajınız bize ulaştı.",
+        "h1": 'Teşekkürler!<br><span class="grad">Mesajınız bize ulaştı.</span>',
+        "lead": "En kısa sürede sizi arayacağız. Beklemek istemezseniz hemen arayabilir ya da WhatsApp'tan yazabilirsiniz.",
+        "s_eyebrow": "Bundan sonra", "s_title": 'Sizi neler <span class="hl">bekliyor?</span>',
+        "adimlar": [("Sizi arıyoruz", "Mesajınızı inceleyip verdiğiniz telefon numarasından size dönüş yapıyoruz."),
+                    ("Tanışma görüşmesi", "Çocuğunuzu ve beklentilerinizi dinliyor, sorularınızı yanıtlıyoruz."),
+                    ("Seviye ölçümü", "Gerekirse kısa bir seviye ölçümüyle çocuğunuzun güçlü ve gelişime açık yönlerini görüyoruz."),
+                    ("Kişisel plan", "Size en uygun programı ve çalışma planını birlikte belirliyoruz.")],
+        "p_eyebrow": "Bu arada", "p_title": 'Programlarımızı <span class="hl">yakından tanıyın</span>',
+    })
+
+
+def gizlilik():
+    return gizlilik_sayfasi({
+        "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni | Sihirli Akademi Sakarya",
+        "desc": "Sihirli Akademi Sakarya gizlilik politikası ve 6698 sayılı KVKK kapsamında aydınlatma metni.",
+        "h1": 'Gizlilik Politikası<br><span class="grad">ve KVKK Aydınlatma Metni</span>',
+        "lead": "Kişisel verilerinizi nasıl topladığımızı, hangi amaçla kullandığımızı ve haklarınızı açıkça anlatıyoruz.",
+        "facts": ["6698 sayılı KVKK", "Veri sorumlusu: Sihirli Akademi Sakarya", "info@sakaryasihirliakademi.com"],
+        "crumb": "Gizlilik Politikası",
+        "tarih": "Son güncelleme: 14 Aralık 2026",
+        "bolumler": [
+            ("1. Veri sorumlusu", f"<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu sıfatıyla <b>Sihirli Akademi Sakarya</b> tarafından hazırlanmıştır.</p><p>Adres: {ADRES1}, {ADRES2}<br>Telefon: {TEL}<br>E-posta: <a href=\"mailto:info@sakaryasihirliakademi.com\">info@sakaryasihirliakademi.com</a></p>"),
+            ("2. Hangi verileri topluyoruz?", "<ul><li><b>Bilgi formu:</b> Veli adı soyadı, telefon numarası, öğrencinin sınıfı, ilgilenilen program ve mesajınız.</li><li><b>Site kullanım verileri:</b> Google Analytics aracılığıyla görüntülenen sayfalar, ziyaret süresi, cihaz ve tarayıcı bilgisi, yaklaşık konum ve site içindeki tıklamalar (telefon, WhatsApp, form gönderimi).</li><li><b>Teknik kayıtlar:</b> Güvenlik amacıyla sunucu tarafından tutulan IP adresi ve erişim zamanı.</li></ul><p>Sitemiz üzerinden öğrencilere ait kimlik bilgisi, sağlık verisi veya başka bir özel nitelikli kişisel veri toplamıyoruz.</p>"),
+            ("3. Verilerinizi hangi amaçlarla işliyoruz?", "<ul><li>Bilgi talebinize dönüş yapmak ve ön görüşme planlamak,</li><li>Size uygun programı önerebilmek,</li><li>Sitemizin kullanımını ölçerek içeriğimizi ve hizmetlerimizi geliştirmek,</li><li>Sitemizin güvenliğini sağlamak ve kötüye kullanımı önlemek.</li></ul>"),
+            ("4. Hukuki sebepler", "<p>Kişisel verileriniz KVKK'nın 5. maddesinde yer alan; bir sözleşmenin kurulmasıyla doğrudan ilgili olması, veri sorumlusunun meşru menfaati ve gerektiğinde açık rızanız hukuki sebeplerine dayanılarak, otomatik veya kısmen otomatik yollarla işlenmektedir.</p>"),
+            ("5. Verilerin aktarılması", "<p>Bilgi formu aracılığıyla ilettiğiniz bilgiler, barındırma ve e-posta hizmeti aldığımız sunucular üzerinden tarafımıza ulaştırılır. Site kullanım verileri, Google Analytics hizmeti kapsamında Google LLC'ye aktarılır ve yurt dışındaki sunucularda işlenebilir. Verileriniz bunların dışında üçüncü kişilerle paylaşılmaz, satılmaz; yalnızca yasal bir zorunluluk halinde yetkili kamu kurumlarıyla paylaşılabilir.</p>"),
+            ("6. Çerezler", "<p>Sitemizde, ziyaret istatistiklerini ölçmek için Google Analytics çerezleri ve tercihlerinizi (örneğin koyu/açık tema) hatırlamak için tarayıcı depolaması kullanılır. Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz; bu durumda sitenin temel işlevleri çalışmaya devam eder.</p>"),
+            ("7. Saklama süresi", "<p>Kişisel verileriniz, işlenme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır; bu sürelerin sonunda silinir, yok edilir veya anonim hale getirilir.</p>"),
+            ("8. Haklarınız", "<p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK'da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>"),
+            ("9. Başvuru", "<p>Haklarınıza ilişkin taleplerinizi <a href=\"mailto:info@sakaryasihirliakademi.com\">info@sakaryasihirliakademi.com</a> adresine e-posta göndererek ya da yukarıdaki adrese yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>"),
+            ("10. Değişiklikler", "<p>Bu metin gerektiğinde güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.</p>"),
+        ],
+    })
+
+
 def site_haritasi():
     """sitemap.xml ve robots.txt üretir (her iki dil, hreflang eşleriyle)."""
     import datetime
     bugun = datetime.date.today().isoformat()
-    anahtarlar = ["home", "hakkimizda"] + [p[0] for p in PROGS] + ["iletisim"]
+    anahtarlar = ["home", "hakkimizda"] + [p[0] for p in PROGS] + ["iletisim", "gizlilik"]
     satir = []
     for k in anahtarlar:
         for dil in ("tr", "en"):
@@ -683,6 +725,8 @@ def hepsi():
     yaz("sihirli-bilsem", bilsem())
     yaz("iletisim", iletisim())
     yaz("hakkimizda", hakkimizda())
+    yaz("tesekkurler", tesekkurler())
+    yaz("gizlilik", gizlilik())
 
 
 if __name__ == "__main__":

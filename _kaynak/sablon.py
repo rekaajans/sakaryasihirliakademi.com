@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "16"  # css/js önbellek sürümü
+V = "17"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -43,13 +43,15 @@ EN = {
     "home": ("", "Home", "Home"),
     "iletisim": ("contact", "Contact", "Contact"),
     "hakkimizda": ("about", "About", "About Us"),
+    "tesekkurler": ("thank-you", "Thank you", "Thank you"),
+    "gizlilik": ("privacy", "Privacy", "Privacy Policy"),
     "matematik-ozel-dersi": ("math-tutoring", "Math", "Math Tutoring"),
     "ogrenci-koclugu": ("student-coaching", "Coaching", "Student Coaching"),
     "sihirli-okuma": ("sihirli-okuma", "Reading", "Speed Reading"),
     "sihirli-dikkat": ("sihirli-dikkat", "Attention", "Attention Training"),
     "sihirli-bilsem": ("sihirli-bilsem", "Bilsem", "Bilsem Skills"),
 }
-TR_URL = {"home": "/", "iletisim": "/iletisim/", "hakkimizda": "/hakkimizda/"}
+TR_URL = {"home": "/", "iletisim": "/iletisim/", "hakkimizda": "/hakkimizda/", "tesekkurler": "/tesekkurler/", "gizlilik": "/gizlilik/"}
 
 
 def url(key, lang=None):
@@ -171,7 +173,7 @@ def footer():
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
     </div>
   </div>
-  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')}</div>
+  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a></div>
 </footer>
 <a href="{wa_link(T('Merhaba, bilgi almak istiyorum.', 'Hello, I would like to get some information.'))}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">{ic('i-wa')}<span>{T('Bize yazın', 'Message us')}</span></a>"""
 
@@ -183,6 +185,10 @@ def sayfa_adi(key):
         return T("İletişim", "Contact")
     if key == "hakkimizda":
         return T("Hakkımızda", "About Us")
+    if key == "tesekkurler":
+        return T("Teşekkürler", "Thank you")
+    if key == "gizlilik":
+        return T("Gizlilik Politikası", "Privacy Policy")
     return name(PROG[key])
 
 
@@ -448,7 +454,8 @@ def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru"):
       <input type="hidden" name="dil" value="{LANG}">
       <p class="form-msg" role="status" aria-live="polite"></p>
       <button class="btn btn-gold magnetic" type="submit"><span class="bt">{T('Gönder', 'Send')}</span> {ic('i-arrow','ic')}</button>
-      <small class="form-note">{T("Bilgileriniz yalnızca size dönüş yapmak için kullanılır. Dilerseniz WhatsApp'tan da yazabilirsiniz.", 'Your details are used only to get back to you. You can also message us on WhatsApp.')}</small>
+      <small class="form-note">{T("Bilgileriniz yalnızca size dönüş yapmak için kullanılır", 'Your details are used only to get back to you')} (<a href="{url('gizlilik')}">{T('Gizlilik ve KVKK', 'Privacy')}</a>). {T("Dilerseniz WhatsApp'tan da yazabilirsiniz.", 'You can also message us on WhatsApp.')}</small>
+      <input type="hidden" name="sonra" value="{url('tesekkurler')}">
     </form>
   </div>
   {m}
@@ -579,3 +586,48 @@ def hakkimizda_sayfasi(m):
 """
     body += contact_block(None, m["contact_h"])
     return page("hakkimizda", m["title"], m["desc"], body)
+
+
+# ---------- Teşekkür ve Gizlilik sayfaları ----------
+
+def tesekkur_sayfasi(m):
+    adim = "".join(f'<li class="reveal"><b>{n}</b><div><h3>{t}</h3><p>{d}</p></div></li>' for n, (t, d) in enumerate(m["adimlar"], 1))
+    body = f"""<section class="hero phero" style="--c:#16A34A">
+  <canvas id="stars"></canvas><div class="blob b1" style="background:#16A34A"></div><div class="blob b3"></div>
+  <div class="container" style="position:relative;text-align:center;max-width:760px">
+    <div class="ty-check reveal">{ic('i-check')}</div>
+    <h1 class="reveal">{m['h1']}</h1>
+    <p class="lead reveal" style="margin:0 auto">{m['lead']}</p>
+    <div class="hero-cta reveal" style="justify-content:center">
+      <a href="{TEL_LINK}" class="btn btn-gold magnetic">{ic('i-phone','ic')} {TEL}</a>
+      <a href="{WA}" target="_blank" rel="noopener" class="btn btn-ghost btn-wa magnetic">{ic('i-wa','ic')} WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    {sec_head(m['s_eyebrow'], m['s_title'])}
+    <ol class="mini-steps ty-steps">{adim}</ol>
+  </div>
+</section>
+<section class="section soft">
+  <div class="container">
+    {sec_head(m['p_eyebrow'], m['p_title'])}
+    <div class="ogrid">{prog_links()}</div>
+  </div>
+</section>"""
+    html = page("tesekkurler", m["title"], m["desc"], body)
+    return html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+
+
+def gizlilik_sayfasi(m):
+    bolumler = "".join(f'<h2>{b}</h2>{icerik}' for b, icerik in m["bolumler"])
+    body = phero(None, m["h1"], m["lead"], m["facts"], f"<span>{m['crumb']}</span>")
+    body = body.replace('href="#basvuru"', f'href="{url("iletisim")}"')
+    body += f"""<section class="section">
+  <div class="container narrow legal reveal">
+    <p class="legal-date">{m['tarih']}</p>
+    {bolumler}
+  </div>
+</section>"""
+    return page("gizlilik", m["title"], m["desc"], body)

@@ -157,6 +157,8 @@
       const d = await r.json().catch(() => ({}));
       if (d.ok) {
         olay('form_gonderildi', { form_program: form.program.value, sayfa_dili: EN ? 'en' : 'tr' });
+        const sonra = form.sonra && form.sonra.value;
+        if (sonra) { setTimeout(() => { location.href = sonra; }, 400); }
         form.reset();
         say(t('Teşekkürler! Mesajınız bize ulaştı, en kısa sürede sizi arayacağız.', "Thank you! We've received your message and will call you soon."), 'ok');
       } else if (d.kod === 'sinir') {

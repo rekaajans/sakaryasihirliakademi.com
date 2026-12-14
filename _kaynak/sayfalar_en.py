@@ -191,7 +191,7 @@ def matematik():
         ("i-target", "Exam-season program", "Intensive review, practice exams and gap-closing before LGS and YKS."),
     ], cls="who3")
     body += demo(f'Warm up your brain: <span {HL}>Quick Math</span>',
-                 "Calculation speed is the hidden hero of success in math. See how many questions you can answer correctly in a row. Play with your child: who can get the longest streak?<br><br>At our centre we can also measure calculation speed and accuracy with the <b>Calculation Battery</b> of Sihirli Dikkat.",
+                 "Calculation speed is the hidden hero of success in math. See how many questions you can answer correctly in a row. Play with your child: who can get the longest streak?<br><br>At our centre we can also measure calculation speed and accuracy with the <b>Calculation Battery</b> of <a href='/en/sihirli-dikkat/'>Sihirli Dikkat</a>.",
                  game_math())
     body += tips(f'Ways to make math <span {HL}>fun at home</span>', [
         ("i-shapes", "Math in daily life", "Work out the change when shopping, measurements in the kitchen and time left on a journey together."),
@@ -590,6 +590,45 @@ def hakkimizda():
     })
 
 
+def tesekkurler():
+    return tesekkur_sayfasi({
+        "title": "Thank you | Sihirli Akademi Sakarya",
+        "desc": "We've received your message.",
+        "h1": 'Thank you!<br><span class="grad">We\'ve received your message.</span>',
+        "lead": "We'll call you back as soon as possible. If you'd rather not wait, call us now or message us on WhatsApp.",
+        "s_eyebrow": "What happens next", "s_title": 'What to <span class="hl">expect</span>',
+        "adimlar": [("We call you", "We review your message and call you back on the number you gave."),
+                    ("First meeting", "We listen to your child's needs and your expectations and answer your questions."),
+                    ("Level check", "If needed, a short level check shows your child's strengths and areas to develop."),
+                    ("Personal plan", "Together we choose the best program and study plan for your child.")],
+        "p_eyebrow": "Meanwhile", "p_title": 'Get to know <span class="hl">our programs</span>',
+    })
+
+
+def gizlilik():
+    return gizlilik_sayfasi({
+        "title": "Privacy Policy | Sihirli Akademi Sakarya",
+        "desc": "Privacy policy of Sihirli Akademi Sakarya and information notice under the Turkish Personal Data Protection Law (KVKK).",
+        "h1": 'Privacy Policy<br><span class="grad">and data protection notice</span>',
+        "lead": "How we collect your personal data, why we use it and what your rights are.",
+        "facts": ["Turkish data protection law (KVKK)", "Data controller: Sihirli Akademi Sakarya", "info@sakaryasihirliakademi.com"],
+        "crumb": "Privacy Policy",
+        "tarih": "Last updated: 14 December 2026. The Turkish version of this notice prevails.",
+        "bolumler": [
+            ("1. Data controller", f"<p>This notice is issued by <b>Sihirli Akademi Sakarya</b> as data controller under Turkish Law No. 6698 on the Protection of Personal Data (KVKK).</p><p>Address: {ADRES1}, {ADRES2}<br>Phone: {TEL}<br>Email: <a href=\"mailto:info@sakaryasihirliakademi.com\">info@sakaryasihirliakademi.com</a></p>"),
+            ("2. What we collect", "<ul><li><b>Information form:</b> parent's full name, phone number, student's grade, program of interest and your message.</li><li><b>Site usage data:</b> via Google Analytics: pages viewed, visit duration, device and browser, approximate location and clicks on the site (phone, WhatsApp, form submission).</li><li><b>Technical logs:</b> IP address and access time kept by the server for security.</li></ul><p>We do not collect students' identity details, health data or any other special category of personal data through this site.</p>"),
+            ("3. Why we use it", "<ul><li>To respond to your request and arrange a first meeting,</li><li>To recommend a suitable program,</li><li>To measure site usage and improve our content and services,</li><li>To keep the site secure and prevent misuse.</li></ul>"),
+            ("4. Legal grounds", "<p>Your data is processed on the legal grounds set out in Article 5 of the KVKK: necessity for entering into a contract, our legitimate interest and, where required, your explicit consent.</p>"),
+            ("5. Transfers", "<p>Form submissions reach us through the servers that provide our hosting and email. Site usage data is transferred to Google LLC as part of the Google Analytics service and may be processed on servers abroad. Otherwise your data is not shared with or sold to third parties; it may only be disclosed to competent authorities where required by law.</p>"),
+            ("6. Cookies", "<p>We use Google Analytics cookies to measure visits and browser storage to remember your preferences (such as dark/light theme). You can delete or block cookies in your browser settings; the site's basic functions will keep working.</p>"),
+            ("7. Retention", "<p>Your data is kept for as long as the purpose requires and for the periods set by law, after which it is deleted, destroyed or anonymised.</p>"),
+            ("8. Your rights", "<p>Under Article 11 of the KVKK you have the right to learn whether your data is processed, to request information about it, to learn the purpose of processing, to know the third parties it is transferred to, to request correction, deletion or destruction, to request that third parties be notified of these, to object to a result against you arising solely from automated analysis, and to claim compensation for damage caused by unlawful processing.</p>"),
+            ("9. Contact", "<p>Send your requests to <a href=\"mailto:info@sakaryasihirliakademi.com\">info@sakaryasihirliakademi.com</a> or in writing to the address above. Requests are answered free of charge within 30 days at the latest.</p>"),
+            ("10. Changes", "<p>This notice may be updated when needed. The current version is always published on this page.</p>"),
+        ],
+    })
+
+
 def hepsi(yaz):
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
@@ -599,3 +638,5 @@ def hepsi(yaz):
     yaz("sihirli-bilsem", bilsem())
     yaz("iletisim", iletisim())
     yaz("hakkimizda", hakkimizda())
+    yaz("tesekkurler", tesekkurler())
+    yaz("gizlilik", gizlilik())
