@@ -782,3 +782,14 @@ body{transition:background .4s,color .4s}
 :where(img){width:auto;height:auto}
 .copy a{text-decoration:underline;text-underline-offset:3px}
 .copy .imza{display:block;margin-top:8px;font-size:.78rem;opacity:.75}
+/* Blog yazı bileşenleri (Distribb içerikleri) */
+.yazi h2,.yazi h3{scroll-margin-top:130px}
+.yazi .table-of-contents{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:18px;padding:20px 24px;margin:6px 0 30px}
+.yazi .table-of-contents h3{margin:0 0 10px;font-size:1.05rem}
+.yazi .table-of-contents ul{margin:0 0 0 18px}
+.yazi .table-of-contents li{margin-bottom:4px;font-size:.98rem}
+.yazi .table-of-contents a{text-decoration:none;font-weight:600}
+.yazi .table-of-contents a:hover{text-decoration:underline}
+.yazi .pro-tip,.yazi .key-takeaway{border-radius:16px;padding:16px 20px;margin:8px 0 24px;border-left:5px solid}
+.yazi .pro-tip{background:color-mix(in srgb,#2BB3A3 10%,var(--surface));border-color:#2BB3A3}
+.yazi .key-takeaway{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border-color:var(--gold)}
