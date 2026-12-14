@@ -12,7 +12,7 @@ MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
 V = "12"  # css/js önbellek sürümü
-GTM = "GTM-TD334Q27"  # Google etiketi (Analytics'e bağlı)
+GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
 LANG = "tr"
