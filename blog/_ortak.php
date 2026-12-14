@@ -31,7 +31,24 @@ function yazi_oku(string $slug): ?array {
     $f = yazi_yolu($slug);
     if (!is_file($f)) { return null; }
     $y = json_decode((string)file_get_contents($f), true);
-    return is_array($y) ? $y : null;
+    return is_array($y) ? gorsel_duzenle($y) : null;
+}
+
+/**
+ * Görsel kuralı: assets/img/blog/<slug>.jpg varsa kapak odur.
+ * Distribb'in yapay zekâ görselleri (insan figürlü olabildiği için) yazı içinde gösterilmez.
+ */
+function gorsel_duzenle(array $y): array {
+    $slug = (string)($y['slug'] ?? '');
+    $yerel = dirname(__DIR__) . '/assets/img/blog/' . $slug . '.jpg';
+    if ($slug !== '' && is_file($yerel)) {
+        $y['gorsel'] = SITE_URL . '/assets/img/blog/' . $slug . '.jpg?v=' . filemtime($yerel);
+        $y['gorsel_alt'] = $y['baslik'] ?? '';
+    } elseif (str_contains((string)($y['gorsel'] ?? ''), 'rebelgrowth.s3')) {
+        $y['gorsel'] = '';
+    }
+    $y['html'] = preg_replace('#<p>\s*<img[^>]*rebelgrowth\.s3[^>]*>\s*</p>|<img[^>]*rebelgrowth\.s3[^>]*>#i', '', (string)($y['html'] ?? '')) ?? ($y['html'] ?? '');
+    return $y;
 }
 
 /** Yayındaki yazılar, en yeni önce. */
@@ -39,7 +56,7 @@ function yazilar(): array {
     $liste = [];
     foreach (glob(veri_klasoru() . '/*.json') ?: [] as $f) {
         $y = json_decode((string)file_get_contents($f), true);
-        if (is_array($y) && !empty($y['yayinda'])) { $liste[] = $y; }
+        if (is_array($y) && !empty($y['yayinda'])) { $liste[] = gorsel_duzenle($y); }
     }
     usort($liste, fn($a, $b) => strcmp($b['tarih'] ?? '', $a['tarih'] ?? ''));
     return $liste;
