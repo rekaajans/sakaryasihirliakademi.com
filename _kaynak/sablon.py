@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "21"  # css/js önbellek sürümü
+V = "22"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -175,7 +175,8 @@ def footer():
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
     </div>
   </div>
-  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a></div>
+  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a>
+    <span class="imza">{T('Web tasarım', 'Web design')}: <a href="https://rekaajans.com" target="_blank" rel="noopener" title="{T('Sakarya reklam ajansı', 'Advertising agency in Sakarya')}">Reka Ajans</a> · {T('Sakarya reklam ajansı', 'advertising agency in Sakarya')}</span></div>
 </footer>
 <a href="{wa_link(T('Merhaba, bilgi almak istiyorum.', 'Hello, I would like to get some information.'))}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">{ic('i-wa')}<span>{T('Bize yazın', 'Message us')}</span></a>"""
 

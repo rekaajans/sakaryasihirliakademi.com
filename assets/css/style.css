@@ -781,3 +781,4 @@ body{transition:background .4s,color .4s}
 /* Performans: img boyut ipuçları mevcut CSS boyutlandırmayı bozmasın */
 :where(img){width:auto;height:auto}
 .copy a{text-decoration:underline;text-underline-offset:3px}
+.copy .imza{display:block;margin-top:8px;font-size:.78rem;opacity:.75}
