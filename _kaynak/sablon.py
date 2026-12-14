@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "15"  # css/js önbellek sürümü
+V = "16"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -176,6 +176,44 @@ def footer():
 <a href="{wa_link(T('Merhaba, bilgi almak istiyorum.', 'Hello, I would like to get some information.'))}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">{ic('i-wa')}<span>{T('Bize yazın', 'Message us')}</span></a>"""
 
 
+def sayfa_adi(key):
+    if key == "home":
+        return T("Ana Sayfa", "Home")
+    if key == "iletisim":
+        return T("İletişim", "Contact")
+    if key == "hakkimizda":
+        return T("Hakkımızda", "About Us")
+    return name(PROG[key])
+
+
+def yapisal_veri(key):
+    """Google için yapılandırılmış veri (JSON-LD)."""
+    import json
+    org = {
+        "@type": "EducationalOrganization", "@id": SITE + "/#kurum",
+        "name": "Sihirli Akademi Sakarya", "url": SITE + "/",
+        "logo": SITE + "/assets/img/logo-kare.png", "image": SITE + "/assets/img/paylasim.jpg",
+        "telephone": "+905050147208", "email": "info@sakaryasihirliakademi.com",
+        "address": {"@type": "PostalAddress", "streetAddress": ADRES1 + " Alya İş Merkezi",
+                    "addressLocality": "Adapazarı", "addressRegion": "Sakarya", "addressCountry": "TR"},
+        "areaServed": {"@type": "AdministrativeArea", "name": "Sakarya"},
+        "founder": {"@type": "Person", "name": "Tuğçe Kasa"},
+        "hasMap": MAPS,
+    }
+    graf = [org]
+    if key != "home":
+        graf.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": sayfa_adi("home"), "item": SITE + url("home")},
+            {"@type": "ListItem", "position": 2, "name": sayfa_adi(key), "item": SITE + url(key)}]})
+    if key in PROG:
+        graf.append({"@type": "Service", "name": sayfa_adi(key), "serviceType": sayfa_adi(key),
+                     "url": SITE + url(key), "provider": {"@id": SITE + "/#kurum"},
+                     "areaServed": {"@type": "AdministrativeArea", "name": "Sakarya"},
+                     "inLanguage": LANG})
+    veri = {"@context": "https://schema.org", "@graph": graf}
+    return '<script type="application/ld+json">' + json.dumps(veri, ensure_ascii=False) + '</script>'
+
+
 def page(key, title, desc, body):
     path = url(key)
     full = SITE + path
@@ -204,13 +242,17 @@ def page(key, title, desc, body):
 <meta property="og:url" content="{full}">
 <meta property="og:locale" content="{T('tr_TR', 'en_US')}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="{SITE}/assets/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:site_name" content="Sihirli Akademi Sakarya">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v={V}">
-<script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Sihirli Akademi Sakarya","url":"{SITE}/","telephone":"+905050147208","address":{{"@type":"PostalAddress","streetAddress":"{ADRES1} Alya İş Merkezi","addressLocality":"Adapazarı","addressRegion":"Sakarya","addressCountry":"TR"}}}}
-</script>
+{yapisal_veri(key)}
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -347,6 +389,11 @@ def faq(items, title=None, eyebrow=None):
     title = title or T("Sık sorulan sorular", "Frequently asked questions")
     eyebrow = eyebrow or T("SSS", "FAQ")
     d = "".join(f'<details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
+    import json, re
+    sss = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": re.sub("<[^>]+>", "", q),
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in items]}
+    d += '<script type="application/ld+json">' + json.dumps(sss, ensure_ascii=False) + '</script>'
     return f"""<section class="section" id="sss">
   <div class="container narrow">
     {sec_head(eyebrow, title)}

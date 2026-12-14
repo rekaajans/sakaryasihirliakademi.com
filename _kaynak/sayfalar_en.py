@@ -70,7 +70,8 @@ def ana_sayfa():
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="container hero-in">
     <div class="hero-text">
-      <h1 class="reveal">We grow your child's<br><span class="rotator" id="rotator"><span>reading speed</span></span><br>with a magic touch.</h1>
+      <h1 class="kicker reveal">Sihirli Akademi Sakarya · Speed Reading, Attention Training, Bilsem and Math</h1>
+      <p class="h1 reveal">We grow your child's<br><span class="rotator" id="rotator"><span>reading speed</span></span><br>with a magic touch.</p>
       <p class="lead reveal">Math tutoring, student coaching, speed reading, attention training and Bilsem skills, all under one roof. We measure, we plan, we grow together.</p>
       <div class="hero-cta reveal">
         <a href="#programlar" class="btn btn-gold magnetic">Explore Programs {ic('i-arrow','ic')}</a>
@@ -142,14 +143,14 @@ def ana_sayfa():
 
 {contact_block(sid="iletisim-form")}
 """
-    return page("home", "Sihirli Akademi Sakarya | Math, Student Coaching, Speed Reading, Attention and Bilsem",
+    return page("home", "Sihirli Akademi Sakarya | Speed Reading, Attention, Bilsem, Math",
                 "Sihirli Akademi in Adapazarı, Sakarya: math tutoring, student coaching, Sihirli Okuma (speed reading), Sihirli Dikkat and Sihirli Bilsem programs.",
                 body)
 
 
 def matematik():
     s = "matematik-ozel-dersi"
-    body = phero(s, 'Math Tutoring<br><span class="grad">Discovery, not fear.</span>',
+    body = phero(s, 'Math Tutoring in Sakarya<br><span class="grad">Discovery, not fear.</span>',
                  "One-to-one and small-group lessons with our math teacher, planned around each student's level, learning pace and goals.",
                  ["One-to-one & small group", "Primary to high school", "National exam preparation", "Regular updates for parents"],
                  "<span>Math Tutoring</span>")
@@ -209,14 +210,14 @@ def matematik():
     ])
     body += others(s)
     body += contact_block(s, f'Make peace with math, <span {HL}>starting today.</span>')
-    return page(s, "Math Tutoring in Adapazarı | Sihirli Akademi Sakarya",
+    return page(s, "Math Tutoring in Sakarya | Adapazarı | Sihirli Akademi",
                 "Math tutoring in Adapazarı: one-to-one and small-group lessons with our math teacher, support from primary to high school, LGS and YKS math preparation.",
                 body)
 
 
 def kocluk():
     s = "ogrenci-koclugu"
-    body = phero(s, 'Student Coaching<br><span class="grad">The right plan, lasting success.</span>',
+    body = phero(s, 'Student Coaching in Sakarya<br><span class="grad">The right plan, lasting success.</span>',
                  "A partnership that teaches students not what to study but how to study: setting goals, planning and being by their side every week.",
                  ["Personal weekly plan", "One-to-one meetings", "Exam analysis", "Working with parents"],
                  "<span>Student Coaching</span>")
@@ -283,14 +284,14 @@ def kocluk():
     ])
     body += others(s)
     body += contact_block(s, f'For a well-planned start, <span {HL}>message us.</span>')
-    return page(s, "Student Coaching in Adapazarı | Sihirli Akademi Sakarya",
+    return page(s, "Student Coaching in Sakarya | Sihirli Akademi",
                 "Student coaching in Adapazarı: a personal weekly study schedule, effective study techniques, exam analysis and LGS / YKS preparation coaching.",
                 body)
 
 
 def okuma():
     s = "sihirli-okuma"
-    body = phero(s, 'Speed Reading<br><span class="grad">Read faster, understand better.</span>',
+    body = phero(s, 'Speed Reading in Sakarya<br><span class="grad">Read faster, understand better.</span>',
                  "Sihirli Okuma is a speed-reading platform that measures reading speed and comprehension and improves them step by step with eye exercises, games and timed practice.",
                  ["4 levels", "Words-per-minute tracking", "Comprehension score", "Weekly progress chart"],
                  "<span>Speed Reading</span>")
@@ -370,14 +371,14 @@ def okuma():
     ])
     body += others(s)
     body += contact_block(s, f'Sign up for the placement test <span {HL}>today.</span>')
-    return page(s, "Sihirli Okuma Sakarya | Speed Reading Program | Sihirli Akademi",
+    return page(s, "Speed Reading Course in Sakarya | Sihirli Okuma | Sihirli Akademi",
                 "Sihirli Okuma, Sakarya franchise: a 4-level speed-reading program that measures reading speed (words per minute) and comprehension, with eye exercises, reading games and weekly progress charts.",
                 body)
 
 
 def dikkat():
     s = "sihirli-dikkat"
-    body = phero(s, 'Attention Training<br><span class="grad">Measure. Guide. Track.</span>',
+    body = phero(s, 'Attention Training in Sakarya<br><span class="grad">Measure. Guide. Track.</span>',
                  "Sihirli Dikkat is an educational platform that measures attention and cognitive skills, prepares a personal activity list based on each child's needs and tracks their progress.",
                  ["13 cognitive areas", "158 activities", "3 assessment batteries", "Grades 1–12"],
                  "<span>Attention Training</span>")
@@ -446,14 +447,14 @@ def dikkat():
     ])
     body += others(s)
     body += contact_block(s, f'Book an <span {HL}>assessment.</span>')
-    return page(s, "Sihirli Dikkat Sakarya | Attention and Cognitive Development | Sihirli Akademi",
+    return page(s, "Attention Training in Sakarya | Sihirli Dikkat | Sihirli Akademi",
                 "Sihirli Dikkat, Sakarya franchise: 3 batteries measuring 13 cognitive areas, 158 activities and a personal study list. Grades 1–12, runs in the browser, no installation.",
                 body)
 
 
 def bilsem():
     s = "sihirli-bilsem"
-    body = phero(s, 'Bilsem Skills<br><span class="grad">Wonder. Try. Discover.</span>',
+    body = phero(s, 'Bilsem Skills in Sakarya<br><span class="grad">Wonder. Try. Discover.</span>',
                  "Sihirli Bilsem offers original skill activities for grades 1–3 that build pattern recognition, visual thinking, logic and problem solving in a playful way. BİLSEM is the name of Turkey's state Science and Art Centres for gifted children.",
                  ["Grades 1–3", "Original skill activities", "Learning through play", "Every attempt is a chance to learn"],
                  "<span>Bilsem Skills</span>")
@@ -525,7 +526,7 @@ def bilsem():
     ])
     body += others(s)
     body += contact_block(s, f'Start the journey of discovery <span {HL}>today.</span>')
-    return page(s, "Sihirli Bilsem Sakarya | Skill Activities for Grades 1–3 | Sihirli Akademi",
+    return page(s, "Bilsem Preparation in Sakarya | Sihirli Bilsem | Sihirli Akademi",
                 "Sihirli Bilsem, Sakarya franchise: original activities for grades 1–3 that develop pattern recognition, visual-spatial thinking, logic and problem solving.",
                 body)
 
@@ -543,7 +544,7 @@ def iletisim():
     <div class="ogrid">{prog_links()}</div>
   </div>
 </section>"""
-    return page("iletisim", "Contact | Sihirli Akademi Sakarya",
+    return page("iletisim", "Contact | Sihirli Akademi Sakarya | Adapazarı",
                 f"Contact Sihirli Akademi Sakarya: {TEL}, {ADRES1} {ADRES2}.", body)
 
 

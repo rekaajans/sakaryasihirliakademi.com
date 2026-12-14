@@ -695,3 +695,11 @@ body{transition:background .4s,color .4s}
   .burger{display:block;z-index:2}
 }
 .menu a{white-space:nowrap}
+
+/* SEO: ana sayfada H1 küçük üst başlık, büyük slogan paragraf */
+.hero h1.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0;line-height:1.6;max-width:560px}
+.hero p.h1{font-size:clamp(2.2rem,4.4vw,3.7rem);font-weight:800;margin:16px 0 22px;line-height:1.1;letter-spacing:-.02em}
+@media (max-width:640px){.hero p.h1{font-size:clamp(1.8rem,8.4vw,2.4rem)}.hero h1.kicker{font-size:.7rem}}
+.e404{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:160px 0 80px}
+.e404 b{display:block;font-size:clamp(5rem,16vw,9rem);font-weight:900;line-height:1;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.e404 p{color:var(--muted);margin:14px 0 28px}

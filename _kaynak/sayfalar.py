@@ -86,7 +86,8 @@ def ana_sayfa():
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="container hero-in">
     <div class="hero-text">
-      <h1 class="reveal">Çocuğunuzun<br><span class="rotator" id="rotator"><span>okuma hızını</span></span><br>sihirli bir dokunuşla geliştiriyoruz.</h1>
+      <h1 class="kicker reveal">Sihirli Akademi Sakarya · Hızlı Okuma, Dikkat Eğitimi, Bilsem ve Matematik</h1>
+      <p class="h1 reveal">Çocuğunuzun<br><span class="rotator" id="rotator"><span>okuma hızını</span></span><br>sihirli bir dokunuşla geliştiriyoruz.</p>
       <p class="lead reveal">Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma, Sihirli Dikkat ve Sihirli Bilsem programları tek çatı altında. Ölçüyoruz, planlıyoruz, birlikte büyüyoruz.</p>
       <div class="hero-cta reveal">
         <a href="#programlar" class="btn btn-gold magnetic">Programları Keşfet {ic('i-arrow','ic')}</a>
@@ -158,8 +159,8 @@ def ana_sayfa():
 
 {contact_block(sid="iletisim-form")}
 """
-    return page("home", "Sihirli Akademi Sakarya | Matematik, Öğrenci Koçluğu, Sihirli Okuma, Dikkat ve Bilsem",
-                "Sihirli Akademi Adapazarı / Sakarya: Matematik özel dersi, öğrenci koçluğu, Sihirli Okuma (hızlı okuma), Sihirli Dikkat ve Sihirli Bilsem programları.",
+    return page("home", "Sihirli Akademi Sakarya | Hızlı Okuma, Dikkat, Bilsem, Matematik",
+                "Sakarya / Adapazarı'nda hızlı okuma, dikkat eğitimi, Bilsem hazırlık, matematik özel ders ve eğitim koçluğu. Sihirli Okuma, Dikkat ve Bilsem Sakarya bayisi.",
                 body)
 
 
@@ -168,8 +169,8 @@ def ana_sayfa():
 # =====================================================================
 def matematik():
     s = "matematik-ozel-dersi"
-    body = phero(s, 'Matematik Özel Dersi<br><span class="grad">Korku değil, keşif.</span>',
-                 "Matematik öğretmenimizle; öğrencinin seviyesine, öğrenme hızına ve hedefine göre planlanan birebir ve küçük grup dersler.",
+    body = phero(s, 'Sakarya Matematik Özel Ders<br><span class="grad">Korku değil, keşif.</span>',
+                 "Adapazarı'ndaki kurumumuzda matematik öğretmenimizle; öğrencinin seviyesine, öğrenme hızına ve hedefine göre planlanan birebir ve küçük grup dersler.",
                  ["Birebir & küçük grup", "İlkokuldan liseye", "LGS / YKS hazırlık", "Düzenli veli bilgilendirme"],
                  "<span>Matematik Özel Dersi</span>")
     body += intro(
@@ -228,8 +229,8 @@ def matematik():
     ])
     body += others(s)
     body += contact_block("matematik-ozel-dersi", "Matematikle barışmaya <span class=\"hl\">bugün</span> başlayın.")
-    return page(s, "Matematik Özel Dersi Adapazarı | Sihirli Akademi Sakarya",
-                "Adapazarı'nda matematik özel dersi: matematik öğretmenimizle birebir ve küçük grup dersler, ilkokuldan liseye destek, LGS ve YKS matematik hazırlığı.",
+    return page(s, "Sakarya Matematik Özel Ders | Adapazarı | Sihirli Akademi",
+                "Sakarya Adapazarı'nda matematik özel ders: matematik öğretmenimizle birebir ve küçük grup dersler, ilkokuldan liseye destek, LGS ve YKS matematik hazırlığı.",
                 body)
 
 
@@ -238,8 +239,8 @@ def matematik():
 # =====================================================================
 def kocluk():
     s = "ogrenci-koclugu"
-    body = phero(s, 'Öğrenci Koçluğu<br><span class="grad">Doğru plan, kalıcı başarı.</span>',
-                 "Öğrenciye ne çalışacağını değil, nasıl çalışacağını öğreten; hedef koyan, planlayan ve her hafta yanında olan bir yol arkadaşlığı.",
+    body = phero(s, 'Sakarya Eğitim Koçluğu<br><span class="grad">Doğru plan, kalıcı başarı.</span>',
+                 "Sakarya'da öğrenci ve eğitim koçluğu: öğrenciye ne çalışacağını değil, nasıl çalışacağını öğreten; hedef koyan, planlayan ve her hafta yanında olan bir yol arkadaşlığı.",
                  ["Kişisel haftalık plan", "Birebir görüşmeler", "Deneme analizi", "Veli iş birliği"],
                  "<span>Öğrenci Koçluğu</span>")
     body += intro(
@@ -305,8 +306,8 @@ def kocluk():
     ])
     body += others(s)
     body += contact_block("ogrenci-koclugu", "Planlı bir başlangıç için <span class=\"hl\">bize yazın.</span>")
-    return page(s, "Öğrenci Koçluğu Adapazarı | Sihirli Akademi Sakarya",
-                "Adapazarı'nda öğrenci koçluğu: kişiye özel haftalık çalışma programı, verimli çalışma teknikleri, deneme analizi, LGS ve YKS hazırlık koçluğu.",
+    return page(s, "Sakarya Eğitim Koçluğu | Öğrenci Koçluğu | Sihirli Akademi",
+                "Sakarya'da eğitim koçluğu ve öğrenci koçluğu: kişiye özel çalışma programı, verimli ders çalışma teknikleri, deneme analizi, LGS ve YKS koçluğu.",
                 body)
 
 
@@ -315,8 +316,8 @@ def kocluk():
 # =====================================================================
 def okuma():
     s = "sihirli-okuma"
-    body = phero(s, 'Sihirli Okuma<br><span class="grad">Daha hızlı oku, daha iyi anla.</span>',
-                 "Okuma hızını ve anlama seviyesini ölçen, göz egzersizleri, oyunlar ve zamanlı alıştırmalarla adım adım geliştiren hızlı okuma platformu.",
+    body = phero(s, 'Sihirli Okuma Sakarya<br><span class="grad">Hızlı Okuma Kursu</span>',
+                 "Daha hızlı oku, daha iyi anla. Sihirli Okuma'nın Sakarya bayisi olarak; okuma hızını ve okuduğunu anlama seviyesini ölçen, göz egzersizleri, oyunlar ve zamanlı alıştırmalarla adım adım geliştiren hızlı okuma eğitimi veriyoruz.",
                  ["4 seviye", "Kelime/dakika ölçümü", "Anlama yüzdesi", "Haftalık gelişim grafiği"],
                  "<span>Sihirli Okuma</span>")
     body += intro(
@@ -395,8 +396,8 @@ def okuma():
     ])
     body += others(s)
     body += contact_block("sihirli-okuma", "Seviye testine <span class=\"hl\">bugün</span> kayıt olun.")
-    return page(s, "Sihirli Okuma Sakarya | Hızlı Okuma Programı | Sihirli Akademi",
-                "Sihirli Okuma Sakarya bayisi: okuma hızını (kelime/dk) ve anlama oranını ölçen, 4 seviyeli hızlı okuma programı. Göz egzersizleri, okuma oyunları, haftalık gelişim grafiği.",
+    return page(s, "Sakarya Hızlı Okuma Kursu | Sihirli Okuma | Sihirli Akademi",
+                "Sakarya hızlı okuma kursu: Sihirli Okuma Sakarya bayisi. Okuma hızı ve okuduğunu anlama eğitimi, 4 seviye, göz egzersizleri ve haftalık gelişim takibi.",
                 body)
 
 
@@ -405,8 +406,8 @@ def okuma():
 # =====================================================================
 def dikkat():
     s = "sihirli-dikkat"
-    body = phero(s, 'Sihirli Dikkat<br><span class="grad">Ölç. Yönlendir. Takip et.</span>',
-                 "Dikkat ve bilişsel becerileri ölçen, çocuğun ihtiyacına göre kişisel etkinlik listesi hazırlayan ve gelişimi takip eden eğitim platformu.",
+    body = phero(s, 'Sihirli Dikkat Sakarya<br><span class="grad">Dikkat Eğitimi</span>',
+                 "Ölç. Yönlendir. Takip et. Sihirli Dikkat'in Sakarya bayisi olarak; dikkat ve bilişsel becerileri ölçen, çocuğun ihtiyacına göre kişisel etkinlik listesi hazırlayan ve gelişimi takip eden eğitim platformu.",
                  ["13 bilişsel alan", "158 etkinlik", "3 ölçme bataryası", "1–12. sınıf"],
                  "<span>Sihirli Dikkat</span>")
     body += intro(
@@ -474,8 +475,8 @@ def dikkat():
     ])
     body += others(s)
     body += contact_block("sihirli-dikkat", "Ölçüm için <span class=\"hl\">randevu alın.</span>")
-    return page(s, "Sihirli Dikkat Sakarya | Dikkat ve Bilişsel Gelişim | Sihirli Akademi",
-                "Sihirli Dikkat Sakarya bayisi: 13 bilişsel alanı ölçen 3 batarya, 158 etkinlik ve kişisel çalışma listesi. 1–12. sınıf, tarayıcıda çalışır, kurulum gerektirmez.",
+    return page(s, "Sakarya Dikkat Eğitimi | Sihirli Dikkat | Sihirli Akademi",
+                "Sakarya dikkat eğitimi: Sihirli Dikkat Sakarya bayisi. 13 bilişsel alanı ölçen bataryalar, 158 etkinlik ve kişiye özel çalışma listesi. 1–12. sınıf.",
                 body)
 
 
@@ -484,8 +485,8 @@ def dikkat():
 # =====================================================================
 def bilsem():
     s = "sihirli-bilsem"
-    body = phero(s, 'Sihirli Bilsem<br><span class="grad">Merak et. Dene. Keşfet.</span>',
-                 "1–3. sınıf öğrencileri için örüntü, görsel düşünme, mantık ve problem çözme becerilerini oyun tadında geliştiren özgün beceri etkinlikleri.",
+    body = phero(s, 'Sihirli Bilsem Sakarya<br><span class="grad">Bilsem Hazırlık</span>',
+                 "Merak et. Dene. Keşfet. Sihirli Bilsem'in Sakarya bayisi olarak 1–3. sınıf öğrencileri için örüntü, görsel düşünme, mantık ve problem çözme becerilerini oyun tadında geliştiren özgün beceri etkinlikleri.",
                  ["1–3. sınıf", "Özgün beceri etkinlikleri", "Oyunla öğrenme", "Her deneme bir öğrenme fırsatı"],
                  "<span>Sihirli Bilsem</span>")
     body += intro(
@@ -556,8 +557,8 @@ def bilsem():
     ])
     body += others(s)
     body += contact_block("sihirli-bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
-    return page(s, "Sihirli Bilsem Sakarya | 1–3. Sınıf Beceri Etkinlikleri | Sihirli Akademi",
-                "Sihirli Bilsem Sakarya bayisi: 1–3. sınıf öğrencileri için örüntü, görsel-uzamsal düşünme, mantık ve problem çözme becerilerini geliştiren özgün etkinlikler.",
+    return page(s, "Sakarya Bilsem Hazırlık Kursu | Sihirli Bilsem | Sihirli Akademi",
+                "Sakarya Bilsem hazırlık: Sihirli Bilsem Sakarya bayisi. 1–3. sınıflar için örüntü, görsel düşünme, mantık ve problem çözme becerilerini geliştiren etkinlikler.",
                 body)
 
 
@@ -577,7 +578,7 @@ def iletisim():
     <div class="ogrid">{prog_links()}</div>
   </div>
 </section>"""
-    return page("iletisim", "İletişim | Sihirli Akademi Sakarya",
+    return page("iletisim", "İletişim | Sihirli Akademi Sakarya | Adapazarı",
                 f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
@@ -587,7 +588,7 @@ def iletisim():
 def hakkimizda():
     return hakkimizda_sayfasi({
         "title": "Hakkımızda | Tuğçe Kasa | Sihirli Akademi Sakarya",
-        "desc": "Sihirli Akademi kurucusu Tuğçe Kasa: Sakarya Üniversitesi Matematik Bölümü mezunu matematik öğretmeni, hızlı okuma ve anlama eğitmeni. Adapazarı'nda matematik, hızlı okuma, dikkat ve Bilsem eğitimi.",
+        "desc": "Sihirli Akademi kurucusu Tuğçe Kasa: Sakarya Üniversitesi Matematik mezunu matematik öğretmeni, hızlı okuma ve anlama eğitmeni. Adapazarı / Sakarya.",
         "h1": 'Hakkımızda<br><span class="grad">Her çocukta bir sihir var.</span>',
         "lead": "Sihirli Akademi; matematik öğretmenliğini hızlı okuma ve anlama eğitmenliğiyle buluşturan, Adapazarı'nda öğrencilerin öğrenme yolculuğuna eşlik eden bir eğitim merkezidir.",
         "facts": ["Matematik öğretmenliği", "Hızlı okuma ve anlama eğitmenliği", "Sihirli Okuma · Dikkat · Bilsem Sakarya bayisi"],
@@ -653,6 +654,26 @@ def site_haritasi():
     print("yazıldı: /sitemap.xml, /robots.txt")
 
 
+def hata_sayfasi():
+    """404 sayfası (iki dilli, arama motorlarına kapalı)."""
+    body = f"""<section class="hero" style="min-height:auto"><canvas id="stars"></canvas><div class="blob b1"></div>
+  <div class="container e404"><div>
+    <b>404</b>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Bu sayfa sihirle kaybolmuş!</h1>
+    <p>Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. / The page you are looking for could not be found.</p>
+    <div class="hero-cta" style="justify-content:center"><a href="/" class="btn btn-gold">Ana Sayfa {ic('i-arrow','ic')}</a><a href="/en/" class="btn btn-ghost">English</a></div>
+  </div></div></section>"""
+    html = page("home", "Sayfa bulunamadı | Sihirli Akademi Sakarya", "Aradığınız sayfa bulunamadı.", body)
+    html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
+    import re
+    html = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', html)
+    with open(os.path.join(KOK, "404.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    with open(os.path.join(KOK, ".htaccess"), "w", encoding="utf-8") as f:
+        f.write("ErrorDocument 404 /404.html\n")
+    print("yazıldı: /404.html, /.htaccess")
+
+
 def hepsi():
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
@@ -671,3 +692,5 @@ if __name__ == "__main__":
     set_lang("en")
     sayfalar_en.hepsi(yaz)
     site_haritasi()
+    set_lang("tr")
+    hata_sayfasi()
