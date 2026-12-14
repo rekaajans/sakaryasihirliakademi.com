@@ -103,9 +103,9 @@ def ana_sayfa():
   <a href="#programlar" class="scroll-hint" aria-label="Aşağı kaydır"><span></span></a>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<div class="mq-kap"><div class="marquee" aria-hidden="true"><div class="marquee-track">
   {''.join('<span>' + w + '</span><i>✦</i>' for w in ['Matematik','Öğrenci Koçluğu','Hızlı Okuma','Dikkat','Bilsem','Özgüven','Merak et. Dene. Keşfet.']*2)}
-</div></div>
+</div></div></div>
 
 <section class="section" id="programlar">
   <div class="container">
