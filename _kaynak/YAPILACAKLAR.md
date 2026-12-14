@@ -8,11 +8,34 @@ SEO 20 madde listesinden kalan 3 madde. Hepsi gerçek malzeme gerektiriyor, uydu
       Google İşletme Profili doğrulanınca yorum isteme mesajı ve QR kod hazırlanacak; Distribb ile yorum takibi.
 - [ ] **20. Takım fotoğrafları:** Tuğçe Kasa portresi (Hakkımızda'daki "TK" rozetinin yerine) ve ders ortamı fotoğrafları.
 
+## Görseller (gerçek fotoğraf gerekiyor)
+
+Gerekli fotoğraflar:
+- Tuğçe Kasa portresi
+- Kurum girişi ya da tabelası
+- Sınıf ve ders ortamı
+- Çalışma masası, materyaller
+
+Kullanılacakları yerler:
+- [ ] **Site / Hakkımızda:** "TK" rozetinin yerine Tuğçe Kasa portresi.
+- [ ] **Site / ana sayfa ve program sayfaları:** Ders ortamı fotoğrafları.
+- [ ] **Google İşletme Profili:** Onay gelince iç mekân, dış cephe ve ekip fotoğrafları.
+- [ ] **Yandex Haritalar:** Logo ve kapak yüklendi; "sahibi onayladı" işareti için en az 1 gerçek kurum fotoğrafı daha.
+- [ ] **Apple Haritalar:** Kapak ve logo, ardından gerçek fotoğraflar.
+
+Kurallar:
+- Blog görsellerinde insan figürü kullanılmayacak: marka kapakları `_kaynak/kapak/kapak.py` ile üretilir, Distribb görselleri gizlenir.
+- Çocuk fotoğrafı ancak velinin yazılı izniyle ve yüz görünmeden kullanılır.
+
 ## Diğer açık konular
 
 - [ ] Gizlilik/KVKK metnindeki veri sorumlusu ünvanının teyidi ve hukukçu kontrolü.
 - [ ] Facebook sayfa adı ("Serdivan" kaldırılacak) ve sosyal medya bağlantılarının siteye eklenmesi.
 - [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
-- [ ] Distribb: Search Console bağlantısı (proje 3105), ardından raporlar.
+- [x] Distribb: Search Console bağlantısı (proje 3105).
+- [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek; kalan 6 taslak kontrol edilip kapak hazırlanacak.
 - [ ] Çerez onay çubuğu (KVKK).
-- [ ] PageSpeed ölçümü.
+- [x] PageSpeed ölçümü: mobil 90/97/100/100.
+- [ ] Plesk'te HTTP/2'yi açmak.
+- [ ] Apple Haritalar kaydı; Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
+- [ ] Yandex onayı sonrası kontrol ve harita bağlantısını sitenin koduna (sameAs) eklemek.
