@@ -11,7 +11,8 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "11"  # css/js önbellek sürümü
+V = "12"  # css/js önbellek sürümü
+GTM = "GTM-5XNXSCZ3"  # Google Tag Manager kapsayıcısı
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
 LANG = "tr"
@@ -181,6 +182,10 @@ def page(key, title, desc, body):
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
@@ -206,6 +211,9 @@ def page(key, title, desc, body):
 </script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{ICONS}</defs></svg>
 <div class="preloader" id="preloader"><div class="pl-bar"></div><div class="pl-text"><b>Sihirli</b> Akademi</div></div>
 <div class="progress" id="progress"></div>
