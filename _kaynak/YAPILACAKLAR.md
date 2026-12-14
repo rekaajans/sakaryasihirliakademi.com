@@ -23,6 +23,14 @@ Kullanılacakları yerler:
 - [ ] **Yandex Haritalar:** Logo ve kapak yüklendi; "sahibi onayladı" işareti için en az 1 gerçek kurum fotoğrafı daha.
 - [ ] **Apple Haritalar:** Kapak ve logo, ardından gerçek fotoğraflar.
 
+- [ ] **Sayfaya özel paylaşım görselleri (20 madde / 13'ün geliştirmesi):** Her program sayfası için kendi rengi ve simgesiyle ayrı og:image üretilecek.
+      Örnek: Sihirli Okuma turuncu, kitap simgeli. Üretimde `_kaynak/kapak/kapak.py` kullanılacak; şu an tüm sayfalarda ortak `paylasim.jpg` var.
+
+20 madde listesindeki görsel maddelerinin durumu:
+- [x] **13. Sosyal medya paylaşım resimleri:** Ortak kapak ve blog yazılarının kendi kapakları hazır.
+- [x] **16. Resim alt etiketi:** Tüm görsellerde var; süs amaçlı görsellerde bilerek boş (alt="").
+- [ ] **20. Takım fotoğrafları:** Yukarıdaki fotoğraf listesi.
+
 Kurallar:
 - Blog görsellerinde insan figürü kullanılmayacak: marka kapakları `_kaynak/kapak/kapak.py` ile üretilir, Distribb görselleri gizlenir.
 - Çocuk fotoğrafı ancak velinin yazılı izniyle ve yüz görünmeden kullanılır.
