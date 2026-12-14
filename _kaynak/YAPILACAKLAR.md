@@ -17,7 +17,7 @@ Gerekli fotoğraflar:
 - Çalışma masası, materyaller
 
 Kullanılacakları yerler:
-- [ ] **Site / Hakkımızda:** "TK" rozetinin yerine Tuğçe Kasa portresi.
+- [x] **Site / Hakkımızda:** "TK" rozetinin yerine Tuğçe Kasa illüstrasyonu konuldu (tahtadaki hatalı işlemler düzeltildi).
 - [ ] **Site / ana sayfa ve program sayfaları:** Ders ortamı fotoğrafları.
 - [ ] **Google İşletme Profili:** Onay gelince iç mekân, dış cephe ve ekip fotoğrafları.
 - [ ] **Yandex Haritalar:** Logo ve kapak yüklendi; "sahibi onayladı" işareti için en az 1 gerçek kurum fotoğrafı daha.

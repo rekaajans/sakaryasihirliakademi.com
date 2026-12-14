@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "23"  # css/js önbellek sürümü
+V = "24"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -618,13 +618,14 @@ def hakkimizda_sayfasi(m):
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sakarya Üniversitesi"},
         "worksFor": {"@type": "EducationalOrganization", "name": "Sihirli Akademi Sakarya", "url": SITE + "/"},
         "url": SITE + url("hakkimizda"),
+        "image": SITE + "/assets/img/tugce-kasa.jpg",
     }
     body = phero(None, m["h1"], m["lead"], m["facts"], f"<span>{m['crumb']}</span>")
     body += f"""<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>
 <section class="section">
   <div class="container founder">
     <aside class="f-card reveal">
-      <div class="f-mono"><span>TK</span></div>
+      <figure class="f-foto"><picture><source srcset="/assets/img/tugce-kasa.webp" type="image/webp"><img src="/assets/img/tugce-kasa.jpg" width="720" height="720" alt="{T('Tuğçe Kasa illüstrasyonu: sınıfta, matematik kitabıyla', 'Illustration of Tuğçe Kasa in a classroom with a math book')}" loading="lazy" decoding="async"></picture></figure>
       <h3>Tuğçe Kasa</h3>
       <p class="f-role">{m['role']}</p>
       <ul class="f-creds">{creds}</ul>
