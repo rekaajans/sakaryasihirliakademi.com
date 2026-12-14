@@ -581,6 +581,34 @@ def iletisim():
                 f"Sihirli Akademi Sakarya iletişim: {TEL}, {ADRES1} {ADRES2}.", body)
 
 
+def site_haritasi():
+    """sitemap.xml ve robots.txt üretir (her iki dil, hreflang eşleriyle)."""
+    import datetime
+    bugun = datetime.date.today().isoformat()
+    anahtarlar = ["home"] + [p[0] for p in PROGS] + ["iletisim"]
+    satir = []
+    for k in anahtarlar:
+        for dil in ("tr", "en"):
+            alt = "".join(
+                f'\n    <xhtml:link rel="alternate" hreflang="{d}" href="{SITE}{url(k, d)}"/>' for d in ("tr", "en"))
+            alt += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url(k, "tr")}"/>'
+            oncelik = "1.0" if k == "home" and dil == "tr" else ("0.8" if dil == "tr" else "0.6")
+            satir.append(f"  <url>\n    <loc>{SITE}{url(k, dil)}</loc>\n    <lastmod>{bugun}</lastmod>\n    <priority>{oncelik}</priority>{alt}\n  </url>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+           + "\n".join(satir) + "\n</urlset>\n")
+    with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    robots = ("User-agent: *\n"
+              "Allow: /\n"
+              "Disallow: /_kaynak/\n"
+              "Disallow: /form-gonder.php\n\n"
+              f"Sitemap: {SITE}/sitemap.xml\n")
+    with open(os.path.join(KOK, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(robots)
+    print("yazıldı: /sitemap.xml, /robots.txt")
+
+
 def hepsi():
     yaz("home", ana_sayfa())
     yaz("matematik-ozel-dersi", matematik())
@@ -597,3 +625,4 @@ if __name__ == "__main__":
     import sayfalar_en
     set_lang("en")
     sayfalar_en.hepsi(yaz)
+    site_haritasi()

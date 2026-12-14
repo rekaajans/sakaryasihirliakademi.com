@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_kaynak/
+Disallow: /form-gonder.php
+
+Sitemap: https://sakaryasihirliakademi.com/sitemap.xml
