@@ -45,5 +45,6 @@ Kurallar:
 - [ ] Çerez onay çubuğu (KVKK).
 - [x] PageSpeed ölçümü: mobil 90/97/100/100.
 - [ ] Plesk'te HTTP/2'yi açmak.
-- [ ] Apple Haritalar kaydı; Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
+- [x] Apple Haritalar kaydı yapıldı (onay sonrası bağlantı sitenin koduna eklenecek).
+- [ ] Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
 - [x] Yandex Haritalar yayında; sitenin koduna (sameAs) eklendi: https://yandex.com.tr/maps/org/65440781465/
