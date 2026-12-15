@@ -1,5 +1,8 @@
 RewriteEngine On
 RewriteBase /blog/
+# www'li adresleri www'siz adrese yönlendir
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 RewriteRule ^([a-z0-9-]+)/?$ yazi.php?slug=$1 [L,QSA]
 <FilesMatch "^_">

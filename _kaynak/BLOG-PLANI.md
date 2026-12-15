@@ -1,0 +1,90 @@
+# Blog ve sıralama planı: Sihirli Akademi Sakarya
+
+Son güncelleme: 15 Aralık 2026
+
+## Hedef kelimeler ve bunları taşıyan ana sayfalar
+
+Kural: Her hedef kelime **tek bir ana sayfaya** aittir. Blog yazıları bu kelimeyi başlıkta birebir hedeflemez. Uzun kuyruk konuları işler ve ana sayfaya bu kelimeyle bağlantı verir. Aynı kelimeyi iki sayfada hedeflemek (kannibalizasyon) iki sayfayı da zayıflatır.
+
+| Hedef kelime | Ana sayfa | Blogdan bağlantı metni |
+|---|---|---|
+| sakarya hızlı okuma / sakarya hızlı okuma kursu | /sihirli-okuma/ | "Sakarya hızlı okuma kursu" |
+| sakarya dikkat eğitimi | /sihirli-dikkat/ | "Sakarya dikkat eğitimi" |
+| sakarya bilsem (kursu / hazırlık) | /sihirli-bilsem/ | "Sakarya Bilsem hazırlık" |
+| sakarya matematik özel ders | /matematik-ozel-dersi/ | "Sakarya matematik özel ders" |
+| sakarya eğitim koçluğu | /ogrenci-koclugu/ | "Sakarya eğitim koçluğu" |
+
+## Yayındaki yazılar
+
+1. Sakarya'da Özel Ders Merkezi Nasıl Seçilir? (/blog/sakarya-ozel-ders/)
+2. TYT Matematik Nasıl Çalışılır? Adım Adım Plan
+3. Sakarya'da Dikkat Eğitimi: Aile Rehberi
+4. Anlayarak Hızlı Okuma Teknikleri: Çocuk Rehberi
+
+## Distribb'in planladığı ve yazılmadan kalan konular (kopya)
+
+| Distribb ID | Anahtar kelime | Tür | Arama niyeti | Konu kümesi | Distribb tarihi |
+|---|---|---|---|---|---|
+| 149853 | dikkat geliştirme oyunları | Liste | Karşılaştırma | Dikkat geliştirme ve bilişsel beceriler | 22.12.2026 |
+| 149857 | bilsem deneme sınavı | Kaynak rehberi | - | - | 24.12.2026 |
+| 149855 | ders çalışma programı nasıl hazırlanır | Nasıl yapılır | - | - | 29.12.2026 |
+| 149854 | çarpım tablosu oyunları | Liste | - | - | 31.12.2026 |
+| 150106 | sakarya hızlı okuma kursu | Liste (Satın alma niyeti) | Satın alma | - | 05.01.2027 |
+| 150209 | eğitim koçluğu | Liste | - | - | 07.01.2027 |
+| 150237 | zeka oyunları | Liste | - | - | 12.01.2027 |
+
+Not: 150106 "sakarya hızlı okuma kursu" yazısı **yazılmayacak**. Bu kelime /sihirli-okuma/ sayfasının; blogda aynı kelimeyi hedeflemek sayfayla yarışır. Ayrıca liste türü rakip kurumları tanıtmayı gerektirir.
+
+## Distribb yazım kuralları (kendi yazılarımızda da geçerli)
+
+- Uzunluk: yaklaşık 2.400–3.500 kelime. Gerekmiyorsa daha kısa da olabilir; konu tam işlensin.
+- Her H2'nin benzersiz bir id'si olacak, başta `<nav class="table-of-contents">`, sonda 4–6 soruluk SSS (h3 + p).
+- En az 2 güvenilir kaynağa bağlantı (MEB, ÖSYM, üniversite). Rakip, pazar yeri ya da alakasız siteye bağlantı yok.
+- İlk kurum adı ve sondaki çağrı /iletisim/ adresine bağlanacak. 3 iç bağlantı.
+- Uydurma istatistik, öğrenci hikâyesi, veli yorumu ya da MEB onayı yok. Garanti dili yok. Dikkat eğitimi teşhis ya da tedavi değildir.
+- Kapak: `_kaynak/kapak/kapak.py`, insan figürü yok.
+
+## Günlük yazı takvimi (yerel kelimelere destek)
+
+Sıra konu kümelerine göre dönüşümlü. Her yazı ilgili ana sayfaya hedef kelimeyle bağlanır.
+
+| # | Konu | Küme / ana sayfa |
+|---|---|---|
+| 1 | Dikkat geliştirme oyunları: evde 10 dakikalık etkinlikler | Dikkat |
+| 2 | Hızlı okumaya kaç yaşında başlanır? İlkokul velisi için rehber | Hızlı okuma |
+| 3 | Bilsem sınavı nedir, süreç nasıl işler? (güncel MEB kılavuzuna göre) | Bilsem |
+| 4 | Çarpım tablosu oyunları: ezber yerine kavrayarak | Matematik |
+| 5 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
+| 6 | Okuduğunu anlamayan çocuk: nedenleri ve evde yapılabilecekler | Hızlı okuma |
+| 7 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat |
+| 8 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem |
+| 9 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
+| 10 | Eğitim koçluğu nedir, kimlere uygundur? | Koçluk |
+| 11 | LGS paragraf soruları ve okuma hızı | Hızlı okuma |
+| 12 | Ekran süresi ve dikkat: aile için dengeli düzen | Dikkat |
+| 13 | Bilsem'e hazırlık evde nasıl desteklenir? | Bilsem |
+| 14 | Matematik korkusu: çocuğun özgüvenini geri kazanmak | Matematik |
+| 15 | LGS'ye kalan sürede çalışma planı | Koçluk |
+| 16 | Sınıf düzeyine göre okuma akıcılığı: evde nasıl ölçülür? | Hızlı okuma |
+| 17 | Zeka oyunları ve dikkat: hangi oyun hangi beceriyi çalıştırır? | Dikkat |
+| 18 | Öğretmen gözlemi ve Bilsem'e aday gösterilme süreci | Bilsem |
+| 19 | Kesirler neden zor gelir? Evde somut örneklerle | Matematik |
+| 20 | Sınav kaygısı: veliler için öneriler | Koçluk |
+| 21 | 4. sınıf öğrencisi için okuma çalışması | Hızlı okuma |
+| 22 | Dikkat eksikliği mi, dikkat dağınıklığı mı? (uzmana yönlendirme) | Dikkat |
+| 23 | Bilsem hazırlığında yapılan 7 hata | Bilsem |
+| 24 | Birebir özel ders mi, grup dersi mi? | Matematik |
+| 25 | YKS'ye hazırlanan lise öğrencisine haftalık plan | Koçluk |
+| 26 | Sihirli Okuma, Dikkat ve Bilsem: hangi program kime uygun? | Ana sayfa |
+| 27 | Yarıyıl tatilinde evde okuma ve matematik rutini | Hızlı okuma / Matematik |
+| 28 | 5. sınıfa geçişte matematikte temel konular | Matematik |
+| 29 | Odaklanma için ders çalışma ortamı nasıl düzenlenir? | Dikkat / Koçluk |
+| 30 | Bilsem sonrası: tanılanan öğrencide süreç nasıl ilerler? | Bilsem |
+
+## İlk 3 sıra için blog dışı işler (etki sırasıyla)
+
+1. **Google İşletme Profili:** Onay, 16 ilçe hizmet bölgesi, hizmetler, fotoğraflar, düzenli gerçek veli yorumları. "sakarya X" aramalarında harita kutusu en üstte çıkar.
+2. **Sihirli genel merkezinin bayi sayfalarından bağlantı:** sihirliokuma.com, sihirlidikkat.com, sihirlibilsem.com.tr.
+3. **Tutarlı ad, adres, telefon:** Yandex, Apple, Bing, ÖğretmenBulun, Superprof, Facebook, Instagram.
+4. **Yerel bahsetmeler:** Yerel basın bülteni, okul ve veli semineri.
+5. **Search Console:** Ayda bir sorgu ve sıralama kontrolü; 4–15. sıradaki sayfalar için içerik güçlendirme.
