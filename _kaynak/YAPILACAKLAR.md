@@ -46,4 +46,4 @@ Kurallar:
 - [x] PageSpeed ölçümü: mobil 90/97/100/100.
 - [ ] Plesk'te HTTP/2'yi açmak.
 - [ ] Apple Haritalar kaydı; Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
-- [ ] Yandex onayı sonrası kontrol ve harita bağlantısını sitenin koduna (sameAs) eklemek.
+- [x] Yandex Haritalar yayında; sitenin koduna (sameAs) eklendi: https://yandex.com.tr/maps/org/65440781465/

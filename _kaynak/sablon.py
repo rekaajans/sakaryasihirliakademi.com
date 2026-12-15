@@ -248,6 +248,7 @@ def yapisal_veri(key):
         "areaServed": hizmet_alani(),
         "founder": {"@type": "Person", "name": "Tuğçe Kasa"},
         "hasMap": MAPS,
+        "sameAs": ["https://yandex.com.tr/maps/org/65440781465/"],
     }
     graf = [org]
     if key != "home":
