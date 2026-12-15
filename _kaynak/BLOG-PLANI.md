@@ -46,10 +46,12 @@ Not: 150106 "sakarya hızlı okuma kursu" yazısı **yazılmayacak**. Bu kelime 
 
 ## Günlük yazı takvimi (yerel kelimelere destek)
 
+Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile yayınlanır. Araç, satırın Durum sütununu otomatik doldurur. Kurallar: `_kaynak/YAZI-REHBERI.md`.
+
 Sıra konu kümelerine göre dönüşümlü. Her yazı ilgili ana sayfaya hedef kelimeyle bağlanır.
 
-| # | Konu | Küme / ana sayfa |
-|---|---|---|
+| # | Konu | Küme / ana sayfa | Durum |
+|---|---|---|---|
 | 1 | Dikkat geliştirme oyunları: evde 10 dakikalık etkinlikler | Dikkat |
 | 2 | Hızlı okumaya kaç yaşında başlanır? İlkokul velisi için rehber | Hızlı okuma |
 | 3 | Bilsem sınavı nedir, süreç nasıl işler? (güncel MEB kılavuzuna göre) | Bilsem |
