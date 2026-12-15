@@ -16,11 +16,6 @@
     try { localStorage.setItem('tema', next); } catch (e) {}
   });
 
-  /* Preloader */
-  const pre = $('#preloader');
-  const hidePre = () => pre && pre.classList.add('done');
-  window.addEventListener('load', () => setTimeout(hidePre, reduce ? 0 : 900));
-  setTimeout(hidePre, 3000);
 
   $('#yr').textContent = new Date().getFullYear();
 

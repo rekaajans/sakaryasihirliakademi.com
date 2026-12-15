@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "25"  # css/js önbellek sürümü
+V = "27"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -274,7 +274,7 @@ def page(key, title, desc, body):
 <meta charset="UTF-8">
 <!-- Google Tag Manager -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());
-(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
+(function(w,d,i){{var ok=0;function y(){{if(ok)return;ok=1;w.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){{w.addEventListener(e,y,{{once:true,passive:true}});}});w.addEventListener('load',function(){{setTimeout(y,3500);}});}})(window,document,'{GTM}');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
@@ -297,8 +297,9 @@ def page(key, title, desc, body):
 <meta property="og:image:height" content="675">
 <meta property="og:site_name" content="Sihirli Akademi Sakarya">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/montserrat-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.min.css?v={V}">
+<style>{satir_ici_css()}</style>
 {yapisal_veri(key)}
 </head>
 <body>
@@ -306,7 +307,6 @@ def page(key, title, desc, body):
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{ICONS}</defs></svg>
-<div class="preloader" id="preloader"><div class="pl-bar"></div><div class="pl-text"><b>Sihirli</b> Akademi</div></div>
 <div class="progress" id="progress"></div>
 {header(key)}
 <main{mstyle}>
@@ -320,6 +320,14 @@ def page(key, title, desc, body):
 
 
 SVG_BOYUT = {}
+
+
+def satir_ici_css():
+    """Küçültülmüş CSS'i sayfaya gömer: ayrı CSS isteği yok, ilk görüntü daha hızlı."""
+    import os
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(kok, "assets/css/style.min.css"), encoding="utf-8") as f:
+        return f.read().replace("</style", "<\\/style")
 
 
 def img_duzenle(html):
