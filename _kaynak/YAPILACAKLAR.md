@@ -6,7 +6,7 @@ SEO 20 madde listesinden kalan 3 madde. Hepsi gerçek malzeme gerektiriyor, uydu
       Örn. "5. sınıf, 8 hafta, 110 → 190 kelime/dk". Program sayfalarına ve ana sayfaya eklenecek.
 - [ ] **15. Müşteri yorumları:** Velilerden izinli 3–5 kısa yorum ("Ayşe H., 3. sınıf velisi" gibi).
       Google İşletme Profili doğrulanınca yorum isteme mesajı ve QR kod hazırlanacak; Distribb ile yorum takibi.
-- [ ] **20. Takım fotoğrafları:** Tuğçe Kasa portresi (Hakkımızda'daki "TK" rozetinin yerine) ve ders ortamı fotoğrafları.
+- [ ] **20. Takım fotoğrafları:** Tuğçe Kasa illüstrasyonu ✅; ders ortamı ve kurum fotoğrafları bekleniyor.
 
 ## Görseller (gerçek fotoğraf gerekiyor)
 
@@ -29,7 +29,7 @@ Kullanılacakları yerler:
 20 madde listesindeki görsel maddelerinin durumu:
 - [x] **13. Sosyal medya paylaşım resimleri:** Ortak kapak ve blog yazılarının kendi kapakları hazır.
 - [x] **16. Resim alt etiketi:** Tüm görsellerde var; süs amaçlı görsellerde bilerek boş (alt="").
-- [ ] **20. Takım fotoğrafları:** Yukarıdaki fotoğraf listesi.
+- [ ] **20. Takım fotoğrafları:** Yukarıdaki fotoğraf listesi (portre ✅).
 
 Kurallar:
 - Blog görsellerinde insan figürü kullanılmayacak: marka kapakları `_kaynak/kapak/kapak.py` ile üretilir, Distribb görselleri gizlenir.
@@ -41,7 +41,7 @@ Kurallar:
 - [ ] Facebook sayfa adı ("Serdivan" kaldırılacak) ve sosyal medya bağlantılarının siteye eklenmesi.
 - [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
 - [x] Distribb: Search Console bağlantısı (proje 3105).
-- [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek; kalan 6 taslak kontrol edilip kapak hazırlanacak.
+- [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek. Blog artık depodan, günlük görevle yayınlanıyor (Distribb gerekmiyor).
 - [ ] Çerez onay çubuğu (KVKK).
 - [x] PageSpeed ölçümü: mobil 90/97/100/100.
 - [ ] Plesk'te HTTP/2'yi açmak.
