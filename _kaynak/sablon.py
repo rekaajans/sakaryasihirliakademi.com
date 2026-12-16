@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "27"  # css/js önbellek sürümü
+V = "28"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -175,9 +175,13 @@ def footer():
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
     </div>
   </div>
-  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a>
+  <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a> · <button type="button" class="cerez-ac" id="cerezAc">{T('Çerez tercihleri', 'Cookie settings')}</button>
     <span class="imza">{T('Web tasarım', 'Web design')}: <a href="https://rekaajans.com" target="_blank" rel="noopener" title="{T('Sakarya reklam ajansı', 'Advertising agency in Sakarya')}">Reka Ajans</a> · {T('Sakarya reklam ajansı', 'advertising agency in Sakarya')}</span></div>
 </footer>
+<div class="cerez" id="cerez" role="dialog" aria-live="polite" aria-label="{T('Çerez bildirimi', 'Cookie notice')}" hidden>
+  <p>{T('Sitemizi geliştirmek için, onay vermeniz hâlinde ziyaret istatistiklerini ölçen Google Analytics çerezlerini kullanıyoruz. Onay vermezseniz bu çerezler kullanılmaz; site normal çalışır.', 'With your consent, we use Google Analytics cookies to measure visits and improve our site. If you decline, these cookies are not used and the site works normally.')} <a href="{url('gizlilik')}">{T('Ayrıntılar', 'Details')}</a></p>
+  <div class="cerez-btn"><button type="button" class="btn btn-ghost-d" id="cerezHayir">{T('Reddet', 'Decline')}</button><button type="button" class="btn btn-gold" id="cerezEvet">{T('Kabul et', 'Accept')}</button></div>
+</div>
 <a href="{wa_link(T('Merhaba, bilgi almak istiyorum.', 'Hello, I would like to get some information.'))}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">{ic('i-wa')}<span>{T('Bize yazın', 'Message us')}</span></a>"""
 
 
@@ -274,8 +278,11 @@ def page(key, title, desc, body):
 <head>
 <meta charset="UTF-8">
 <!-- Google Tag Manager -->
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());
-(function(w,d,i){{var ok=0;function y(){{if(ok)return;ok=1;w.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){{w.addEventListener(e,y,{{once:true,passive:true}});}});w.addEventListener('load',function(){{setTimeout(y,3500);}});}})(window,document,'{GTM}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('js',new Date());
+(function(w,d,i){{var ok=0;function y(){{if(ok)return;ok=1;gtag('consent','update',{{analytics_storage:'granted'}});w.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}}
+w.gtmYukle=function(){{['pointerdown','keydown','scroll','touchstart'].forEach(function(e){{w.addEventListener(e,y,{{once:true,passive:true}});}});if(d.readyState==='complete')setTimeout(y,1500);else w.addEventListener('load',function(){{setTimeout(y,3500);}});}};
+var c=null;try{{c=localStorage.getItem('cerez')}}catch(e){{}}if(c==='evet')w.gtmYukle();}})(window,document,'{GTM}');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
@@ -305,7 +312,6 @@ def page(key, title, desc, body):
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{ICONS}</defs></svg>
 <div class="progress" id="progress"></div>

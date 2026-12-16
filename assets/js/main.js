@@ -19,6 +19,26 @@
 
   $('#yr').textContent = new Date().getFullYear();
 
+  /* Çerez onayı (KVKK): Analytics yalnızca onayla yüklenir */
+  const cz = $('#cerez');
+  if (cz) {
+    let secim = null;
+    try { secim = localStorage.getItem('cerez'); } catch (e) {}
+    const kapat = () => { cz.classList.remove('acik'); setTimeout(() => { cz.hidden = true; }, 300); };
+    const goster = () => { cz.hidden = false; requestAnimationFrame(() => cz.classList.add('acik')); };
+    const kaydet = (v) => { try { localStorage.setItem('cerez', v); } catch (e) {} };
+    if (!secim) setTimeout(goster, 600);
+    $('#cerezEvet').addEventListener('click', () => { kaydet('evet'); kapat(); if (window.gtmYukle) window.gtmYukle(); });
+    $('#cerezHayir').addEventListener('click', () => {
+      const once = secim === 'evet';
+      kaydet('hayir'); kapat();
+      if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+      if (once) location.reload();
+    });
+    const ac = $('#cerezAc');
+    if (ac) ac.addEventListener('click', () => { try { secim = localStorage.getItem('cerez'); } catch (e) {} goster(); });
+  }
+
   /* Nav + progress */
   const nav = $('#nav'), prog = $('#progress');
   const onScroll = () => {

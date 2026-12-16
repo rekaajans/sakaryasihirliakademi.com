@@ -37,14 +37,16 @@ Kurallar:
 
 ## Diğer açık konular
 
-- [ ] Gizlilik/KVKK metnindeki veri sorumlusu ünvanının teyidi ve hukukçu kontrolü.
+- [x] Gizlilik/KVKK metni hukukçu kontrolünden geçti.
 - [ ] Facebook sayfa adı ("Serdivan" kaldırılacak) ve sosyal medya bağlantılarının siteye eklenmesi.
 - [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
 - [x] Distribb: Search Console bağlantısı (proje 3105).
 - [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek. Blog artık depodan, günlük görevle yayınlanıyor (Distribb gerekmiyor).
-- [ ] Çerez onay çubuğu (KVKK).
+- [x] Çerez onay çubuğu (KVKK): Analytics yalnızca onayla yükleniyor; altta "Çerez tercihleri" bağlantısı var.
 - [x] PageSpeed ölçümü: mobil 90/97/100/100.
 - [ ] Plesk'te HTTP/2'yi açmak.
 - [x] Apple Haritalar kaydı yapıldı (onay sonrası bağlantı sitenin koduna eklenecek).
 - [ ] Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
 - [x] Yandex Haritalar yayında; sitenin koduna (sameAs) eklendi: https://yandex.com.tr/maps/org/65440781465/
+
+- [x] Sihirli merkezine bayi bağlantısı e-postası gönderildi (yanıt bekleniyor).
