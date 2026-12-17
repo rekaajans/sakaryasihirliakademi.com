@@ -53,7 +53,7 @@ Sıra konu kümelerine göre dönüşümlü. Her yazı ilgili ana sayfaya hedef 
 | # | Konu | Küme / ana sayfa | Durum |
 |---|---|---|---|
 | 1 | Dikkat geliştirme oyunları: evde 10 dakikalık etkinlikler | Dikkat | ✅ 2026-12-16 /blog/dikkat-gelistirme-oyunlari/ |
-| 2 | Hızlı okumaya kaç yaşında başlanır? İlkokul velisi için rehber | Hızlı okuma |
+| 2 | Hızlı okumaya kaç yaşında başlanır? İlkokul velisi için rehber | Hızlı okuma | ✅ 2026-12-17 /blog/hizli-okumaya-kac-yasinda-baslanir/ |
 | 3 | Bilsem sınavı nedir, süreç nasıl işler? (güncel MEB kılavuzuna göre) | Bilsem |
 | 4 | Çarpım tablosu oyunları: ezber yerine kavrayarak | Matematik |
 | 5 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
