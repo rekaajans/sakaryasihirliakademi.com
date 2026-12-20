@@ -19,6 +19,13 @@
 
   $('#yr').textContent = new Date().getFullYear();
 
+  /* Öğrenci girişi menüsü: dışarı tıklayınca / Esc ile kapanır */
+  const og = $('.ogiris');
+  if (og) {
+    document.addEventListener('click', (e) => { if (og.open && !og.contains(e.target)) og.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') og.open = false; });
+  }
+
   /* Çerez onayı (KVKK): Analytics yalnızca onayla yüklenir */
   const cz = $('#cerez');
   if (cz) {

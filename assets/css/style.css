@@ -806,3 +806,16 @@ box-shadow:0 18px 50px -12px rgba(15,27,61,.45);opacity:0;transform:translateY(2
 .cerez-ac{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (max-width:640px){.cerez{flex-direction:column;align-items:stretch;bottom:10px;left:10px;right:10px}.cerez-btn .btn{flex:1}}
 .cerez[hidden]{display:none}
+/* Öğrenci girişi (üst şerit) */
+.topbar .tools{display:flex;align-items:center;gap:10px}
+.ogiris{position:relative}
+.ogiris summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:.25s;user-select:none}
+.ogiris summary::-webkit-details-marker{display:none}
+.ogiris summary:hover,.ogiris[open] summary{color:var(--gold2);border-color:rgba(212,167,58,.55)}
+.ogiris summary svg{width:15px;height:15px;color:var(--gold)}
+.ogiris .og-kisa{display:none}
+.og-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:120;min-width:210px;background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:14px;padding:6px;box-shadow:0 18px 40px -12px rgba(15,27,61,.45)}
+.og-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.og-menu a:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.og-menu i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+@media (max-width:600px){.ogiris .og-uzun{display:none}.ogiris .og-kisa{display:inline}.ogiris summary{padding:5px 9px;font-size:.74rem}.topbar .tb-lbl{display:none}}

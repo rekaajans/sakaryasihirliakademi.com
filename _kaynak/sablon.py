@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "28"  # css/js önbellek sürümü
+V = "29"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -126,6 +126,14 @@ def header(active):
     <div class="container tb-in">
       <a href="{TEL_LINK}" class="tb-call">{ic('i-phone')}<span class="tb-lbl">{T('Hemen Ara', 'Call Now')}</span><span class="tb-num">{TEL}</span></a>
       <div class="tools">
+        <details class="ogiris">
+          <summary>{ic('i-user')}<span class="og-uzun">{T('Öğrenci girişi', 'Student login')}</span><span class="og-kisa">{T('Giriş', 'Login')}</span></summary>
+          <div class="og-menu">
+            <a href="https://sihirliokuma.com/giris-yap" target="_blank" rel="noopener nofollow"><i style="--c:#E4572E"></i>Sihirli Okuma</a>
+            <a href="https://sihirlidikkat.com/uygulama/giris" target="_blank" rel="noopener nofollow"><i style="--c:#2BB3A3"></i>Sihirli Dikkat</a>
+            <a href="https://sihirlibilsem.com.tr/" target="_blank" rel="noopener nofollow"><i style="--c:#3B82F6"></i>Sihirli Bilsem</a>
+          </div>
+        </details>
         <div class="lang" role="group" aria-label="{T('Dil', 'Language')}">
           <a href="{url(active, 'tr')}" hreflang="tr" lang="tr"{tr_on}>TR</a>
           <a href="{url(active, 'en')}" hreflang="en" lang="en"{en_on}>EN</a>
