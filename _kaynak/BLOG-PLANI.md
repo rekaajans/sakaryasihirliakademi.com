@@ -57,7 +57,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 3 | Bilsem sınavı nedir, süreç nasıl işler? (güncel MEB kılavuzuna göre) | Bilsem | ✅ 2026-12-18 /blog/bilsem-sinavi-nedir-surec-nasil-isler/ |
 | 4 | Okuduğunu anlamayan çocuk: nedenleri ve evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-19 /blog/okudugunu-anlamayan-cocuk/ |
 | 5 | Çarpım tablosu oyunları: ezber yerine kavrayarak | Matematik | ✅ 2026-12-20 /blog/carpim-tablosu-oyunlari/ |
-| 6 | Hece hece okuyan çocuk: akıcı okumaya geçiş için evde yapılabilecekler | Hızlı okuma |
+| 6 | Hece hece okuyan çocuk: akıcı okumaya geçiş için evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-21 /blog/hece-hece-okuyan-cocuk/ |
 | 7 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
 | 8 | LGS paragraf soruları ve okuma hızı | Hızlı okuma |
 | 9 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat |
