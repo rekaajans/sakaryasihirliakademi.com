@@ -58,7 +58,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 4 | Okuduğunu anlamayan çocuk: nedenleri ve evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-19 /blog/okudugunu-anlamayan-cocuk/ |
 | 5 | Çarpım tablosu oyunları: ezber yerine kavrayarak | Matematik | ✅ 2026-12-20 /blog/carpim-tablosu-oyunlari/ |
 | 6 | Hece hece okuyan çocuk: akıcı okumaya geçiş için evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-21 /blog/hece-hece-okuyan-cocuk/ |
-| 7 | Hızlı okuma eğitimi nasıl işler? Bir programın aşamaları | Hızlı okuma |
+| 7 | Hızlı okuma eğitimi nasıl işler? Bir programın aşamaları | Hızlı okuma | ✅ 2026-12-22 /blog/hizli-okuma-egitimi-nasil-isler/ |
 | 8 | Okuma hızı nasıl ölçülür? Dakikadaki kelime ve anlama oranı | Hızlı okuma |
 | 9 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
 | 10 | LGS paragraf soruları ve okuma hızı | Hızlı okuma |
