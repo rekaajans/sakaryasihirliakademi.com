@@ -1,6 +1,6 @@
 # Blog ve sıralama planı: Sihirli Akademi Sakarya
 
-Son güncelleme: 18 Aralık 2026
+Son güncelleme: 22 Aralık 2026
 
 ## Hedef kelimeler ve bunları taşıyan ana sayfalar
 
@@ -48,7 +48,7 @@ Not: 150106 "sakarya hızlı okuma kursu" yazısı **yazılmayacak**. Bu kelime 
 
 Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile yayınlanır. Araç, satırın Durum sütununu otomatik doldurur. Kurallar: `_kaynak/YAZI-REHBERI.md`.
 
-Öncelik hızlı okuma kümesinde (site sahibinin isteği, 18.12.2026): kalan takvimde yazıların yaklaşık yarısı hızlı okuma, diğerleri dönüşümlü. Hızlı okuma yazıları başlıkta "sakarya hızlı okuma kursu" kelimesini hedeflemez; /sihirli-okuma/ sayfasına bu bağlantı metniyle bağlanır. Her yazı ilgili ana sayfaya hedef kelimeyle bağlanır.
+Öncelik hızlı okuma kümesinde (site sahibinin isteği, 18.12 ve 22.12.2026): "sakarya hızlı okuma" en çok aranan ve en çok iş getiren kelime. Takvim her üç yazıdan ikisi hızlı okuma olacak şekilde dizildi. Diğer kümelerdeki yazılar da konu uygun düştüğünde /sihirli-okuma/ sayfasına bir bağlantı verir. Hızlı okuma yazıları başlıkta "sakarya hızlı okuma kursu" kelimesini hedeflemez; /sihirli-okuma/ sayfasına bu bağlantı metniyle bağlanır. Her yazı ilgili ana sayfaya hedef kelimeyle bağlanır.
 
 | # | Konu | Küme / ana sayfa | Durum |
 |---|---|---|---|
@@ -58,40 +58,56 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 4 | Okuduğunu anlamayan çocuk: nedenleri ve evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-19 /blog/okudugunu-anlamayan-cocuk/ |
 | 5 | Çarpım tablosu oyunları: ezber yerine kavrayarak | Matematik | ✅ 2026-12-20 /blog/carpim-tablosu-oyunlari/ |
 | 6 | Hece hece okuyan çocuk: akıcı okumaya geçiş için evde yapılabilecekler | Hızlı okuma | ✅ 2026-12-21 /blog/hece-hece-okuyan-cocuk/ |
-| 7 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
-| 8 | LGS paragraf soruları ve okuma hızı | Hızlı okuma |
-| 9 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat |
-| 10 | Sesli okuma mı, sessiz okuma mı? Sınıf düzeyine göre hangisi | Hızlı okuma |
-| 11 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem |
-| 12 | Sınıf düzeyine göre okuma akıcılığı: evde nasıl ölçülür? | Hızlı okuma |
-| 13 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
-| 14 | Kitap okumayı sevmeyen çocuğa okuma alışkanlığı kazandırmak | Hızlı okuma |
-| 15 | Eğitim koçluğu nedir, kimlere uygundur? | Koçluk |
-| 16 | Yarıyıl tatilinde evde okuma ve matematik rutini | Hızlı okuma / Matematik |
-| 17 | Ekran süresi ve dikkat: aile için dengeli düzen | Dikkat |
-| 18 | Kelime dağarcığı ve okuma hızı: birbirini nasıl etkiler? | Hızlı okuma |
-| 19 | Bilsem'e hazırlık evde nasıl desteklenir? | Bilsem |
-| 20 | Hızlı okuma ve göz egzersizleri: doğru bilinen yanlışlar | Hızlı okuma |
-| 21 | Matematik korkusu: çocuğun özgüvenini geri kazanmak | Matematik |
-| 22 | 4. sınıf öğrencisi için okuma çalışması | Hızlı okuma |
-| 23 | LGS'ye kalan sürede çalışma planı | Koçluk |
-| 24 | Okurken satır atlayan, parmakla takip eden çocuk (gerekirse göz muayenesine yönlendirme) | Hızlı okuma |
-| 25 | Zeka oyunları ve dikkat: hangi oyun hangi beceriyi çalıştırır? | Dikkat |
-| 26 | Ortaokulda ders kitabı okuma: 5-8. sınıfta uzun metinlerle baş etmek | Hızlı okuma |
-| 27 | Öğretmen gözlemi ve Bilsem'e aday gösterilme süreci | Bilsem |
-| 28 | TYT Türkçe paragraf soruları ve okuma hızı | Hızlı okuma |
-| 29 | Kesirler neden zor gelir? Evde somut örneklerle | Matematik |
-| 30 | Ana fikir nasıl bulunur? Okuduğunu anlama için adım adım yöntem | Hızlı okuma |
-| 31 | Sınav kaygısı: veliler için öneriler | Koçluk |
-| 32 | Okuma hızı ile anlama dengesi: hızlanırken anlamayı kaybetmemek | Hızlı okuma |
-| 33 | Dikkat eksikliği mi, dikkat dağınıklığı mı? (uzmana yönlendirme) | Dikkat |
-| 34 | Bilsem hazırlığında yapılan 7 hata | Bilsem |
-| 35 | Birebir özel ders mi, grup dersi mi? | Matematik |
-| 36 | YKS'ye hazırlanan lise öğrencisine haftalık plan | Koçluk |
-| 37 | Sihirli Okuma, Dikkat ve Bilsem: hangi program kime uygun? | Ana sayfa |
-| 38 | 5. sınıfa geçişte matematikte temel konular | Matematik |
-| 39 | Odaklanma için ders çalışma ortamı nasıl düzenlenir? | Dikkat / Koçluk |
-| 40 | Bilsem sonrası: tanılanan öğrencide süreç nasıl ilerler? | Bilsem |
+| 7 | Hızlı okuma eğitimi nasıl işler? Bir programın aşamaları | Hızlı okuma |
+| 8 | Okuma hızı nasıl ölçülür? Dakikadaki kelime ve anlama oranı | Hızlı okuma |
+| 9 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk |
+| 10 | LGS paragraf soruları ve okuma hızı | Hızlı okuma |
+| 11 | Sesli okuma mı, sessiz okuma mı? Sınıf düzeyine göre hangisi | Hızlı okuma |
+| 12 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat |
+| 13 | Okurken geri dönmek: göz sıçramaları ve geri dönüşler | Hızlı okuma |
+| 14 | İçinden seslendirerek okuma: ne kadar azaltılabilir? | Hızlı okuma |
+| 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem |
+| 16 | Kelime gruplarıyla okuma: göz açıklığı nasıl gelişir? | Hızlı okuma |
+| 17 | Sınavda süre yetmiyor: okuma hızının payı | Hızlı okuma |
+| 18 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
+| 19 | Sınıf düzeyine göre okuma akıcılığı: evde nasıl ölçülür? | Hızlı okuma |
+| 20 | Kitap okumayı sevmeyen çocuğa okuma alışkanlığı kazandırmak | Hızlı okuma |
+| 21 | Eğitim koçluğu nedir, kimlere uygundur? | Koçluk |
+| 22 | Yarıyıl tatilinde evde okuma ve matematik rutini | Hızlı okuma |
+| 23 | Kelime dağarcığı ve okuma hızı: birbirini nasıl etkiler? | Hızlı okuma |
+| 24 | Ekran süresi ve dikkat: aile için dengeli düzen | Dikkat |
+| 25 | LGS Türkçe: uzun soru köklerini hızlı ve doğru okumak | Hızlı okuma |
+| 26 | Ders çalışırken göz atma ve tarama teknikleri | Hızlı okuma |
+| 27 | Bilsem'e hazırlık evde nasıl desteklenir? | Bilsem |
+| 28 | Yetişkinler için hızlı okuma: üniversite öğrencisi ve çalışanlar | Hızlı okuma |
+| 29 | Hızlı okuma ve not alma: okuduğunu özetlemek | Hızlı okuma |
+| 30 | Matematik korkusu: çocuğun özgüvenini geri kazanmak | Matematik |
+| 31 | Hızlı okuma ve göz egzersizleri: doğru bilinen yanlışlar | Hızlı okuma |
+| 32 | 4. sınıf öğrencisi için okuma çalışması | Hızlı okuma |
+| 33 | LGS'ye kalan sürede çalışma planı | Koçluk |
+| 34 | Okurken satır atlayan, parmakla takip eden çocuk (gerekirse göz muayenesine yönlendirme) | Hızlı okuma |
+| 35 | Ortaokulda ders kitabı okuma: 5-8. sınıfta uzun metinlerle baş etmek | Hızlı okuma |
+| 36 | Zeka oyunları ve dikkat: hangi oyun hangi beceriyi çalıştırır? | Dikkat |
+| 37 | TYT Türkçe paragraf soruları ve okuma hızı | Hızlı okuma |
+| 38 | Ana fikir nasıl bulunur? Okuduğunu anlama için adım adım yöntem | Hızlı okuma |
+| 39 | Öğretmen gözlemi ve Bilsem'e aday gösterilme süreci | Bilsem |
+| 40 | Okuma hızı ile anlama dengesi: hızlanırken anlamayı kaybetmemek | Hızlı okuma |
+| 41 | Ekranda okuma ile kâğıtta okuma arasındaki fark | Hızlı okuma |
+| 42 | Kesirler neden zor gelir? Evde somut örneklerle | Matematik |
+| 43 | Odaklanarak okuma: okurken dikkat neden dağılır? | Hızlı okuma |
+| 44 | Hızlı okuma eğitiminden sonra kazanım nasıl kalıcı olur? | Hızlı okuma |
+| 45 | Sınav kaygısı: veliler için öneriler | Koçluk |
+| 46 | Hızlı okuma hakkında velilerin en çok sorduğu 10 soru | Hızlı okuma |
+| 47 | Lise öğrencisi için hızlı okuma: ders yükü ve okuma | Hızlı okuma |
+| 48 | Dikkat eksikliği mi, dikkat dağınıklığı mı? (uzmana yönlendirme) | Dikkat |
+| 49 | Okuma hızını evde artırmak için 4 haftalık plan | Hızlı okuma |
+| 50 | Bilsem hazırlığında yapılan 7 hata | Bilsem |
+| 51 | Birebir özel ders mi, grup dersi mi? | Matematik |
+| 52 | YKS'ye hazırlanan lise öğrencisine haftalık plan | Koçluk |
+| 53 | Sihirli Okuma, Dikkat ve Bilsem: hangi program kime uygun? | Ana sayfa |
+| 54 | 5. sınıfa geçişte matematikte temel konular | Matematik |
+| 55 | Odaklanma için ders çalışma ortamı nasıl düzenlenir? | Dikkat / Koçluk |
+| 56 | Bilsem sonrası: tanılanan öğrencide süreç nasıl ilerler? | Bilsem |
 
 ## İlk 3 sıra için blog dışı işler (etki sırasıyla)
 

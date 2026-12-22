@@ -36,6 +36,7 @@ Blog yazısı ana kelimeyi başlıkta birebir hedeflemez. İlgili ana sayfaya bu
 - Bağlantılar:
   - İlgili ana sayfaya hedef bağlantı metniyle 1 bağlantı.
   - Başka bir ana sayfaya ya da yayındaki bir blog yazısına 1–2 bağlantı.
+  - Hızlı okuma dışındaki yazılarda da konu uygun düşüyorsa https://sakaryasihirliakademi.com/sihirli-okuma/ sayfasına "Sakarya hızlı okuma kursu" metniyle 1 bağlantı (öncelikli kelime; site sahibinin isteği, 22.12.2026). Zorlama bağlantı verilmez.
   - Sonda https://sakaryasihirliakademi.com/iletisim/ adresine yumuşak bir çağrı.
   - Gerekiyorsa 1–2 resmi kaynak (meb.gov.tr, osym.gov.tr); bağlantının açıldığı önceden kontrol edilir.
 - İlçe adları doğal cümlelerde geçebilir (Serdivan, Erenler vb.); art arda liste hâlinde dizilmez.
