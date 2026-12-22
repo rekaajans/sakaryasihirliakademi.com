@@ -11,7 +11,7 @@ WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "29"  # css/js önbellek sürümü
+V = "30"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -102,6 +102,7 @@ ICONS = """
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></symbol>
 """
 
@@ -156,8 +157,13 @@ def header(active):
 </header>"""
 
 
+INSTAGRAM = [("sihirliakademi", "Sihirli Akademi"), ("sakaryasihirliokuma", "Sihirli Okuma"),
+             ("sakaryasihirlidikkat", "Sihirli Dikkat"), ("sakaryasihirlibilsem", "Sihirli Bilsem")]
+
+
 def footer():
     plinks = "\n".join(f'        <a href="{url(p[0])}">{name(p)}</a>' for p in PROGS)
+    ig = "".join(f'<a href="https://www.instagram.com/{h}/" target="_blank" rel="noopener" title="{ad} Instagram">{ic("i-ig")}@{h}</a>' for h, ad in INSTAGRAM)
     return f"""<footer class="footer">
   <div class="container foot-in">
     <div>
@@ -182,6 +188,10 @@ def footer():
       <a href="{WA}" target="_blank" rel="noopener">{ic('i-wa')} WhatsApp</a>
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
     </div>
+  </div>
+  <div class="container foot-ig" aria-label="Instagram">
+    <span>{ic("i-ig")} {T('Bizi Instagram’da takip edin', 'Follow us on Instagram')}</span>
+    <div>{ig}</div>
   </div>
   <div class="container copy">© <span id="yr">2026</span> Sihirli Akademi Sakarya · {T('Tüm hakları saklıdır.', 'All rights reserved.')} · <a href="{url('gizlilik')}">{T('Gizlilik Politikası ve KVKK', 'Privacy Policy')}</a> · <button type="button" class="cerez-ac" id="cerezAc">{T('Çerez tercihleri', 'Cookie settings')}</button>
     <span class="imza">{T('Web tasarım', 'Web design')}: <a href="https://rekaajans.com" target="_blank" rel="noopener" title="{T('Sakarya reklam ajansı', 'Advertising agency in Sakarya')}">Reka Ajans</a> · {T('Sakarya reklam ajansı', 'advertising agency in Sakarya')}</span></div>
@@ -260,7 +270,7 @@ def yapisal_veri(key):
         "areaServed": hizmet_alani(),
         "founder": {"@type": "Person", "name": "Tuğçe Kasa"},
         "hasMap": MAPS,
-        "sameAs": ["https://yandex.com.tr/maps/org/65440781465/"],
+        "sameAs": ["https://yandex.com.tr/maps/org/65440781465/"] + [f"https://www.instagram.com/{h}/" for h, _ in INSTAGRAM],
     }
     graf = [org]
     if key != "home":

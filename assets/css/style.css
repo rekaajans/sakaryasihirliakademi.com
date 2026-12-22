@@ -820,3 +820,12 @@ box-shadow:0 18px 50px -12px rgba(15,27,61,.45);opacity:0;transform:translateY(2
 .og-menu i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 @media (max-width:600px){.ogiris .og-uzun{display:none}.ogiris .og-kisa{display:inline}.ogiris summary{padding:5px 9px;font-size:.74rem}.topbar .tb-lbl{display:none}}
 .topbar{position:relative;z-index:5}
+/* Instagram (alt bilgi) */
+.foot-ig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+.foot-ig>span{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+.foot-ig svg{width:16px;height:16px;flex:none}
+.foot-ig>span svg{color:var(--gold)}
+.foot-ig>div{display:flex;gap:8px;flex-wrap:wrap}
+.foot-ig a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.8);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:.25s}
+.foot-ig a:hover{color:#fff;border-color:transparent;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+@media (max-width:760px){.foot-ig{justify-content:center;text-align:center}.foot-ig>div{justify-content:center}}

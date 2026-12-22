@@ -38,7 +38,8 @@ Kurallar:
 ## Diğer açık konular
 
 - [x] Gizlilik/KVKK metni hukukçu kontrolünden geçti.
-- [ ] Facebook sayfa adı ("Serdivan" kaldırılacak) ve sosyal medya bağlantılarının siteye eklenmesi.
+- [x] Instagram hesapları (4) sitenin alt bilgisine ve kurum verisine (sameAs) eklendi.
+- [ ] Facebook sayfa adı ("Serdivan" kaldırılacak); düzelince Facebook bağlantısı da siteye eklenecek.
 - [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
 - [x] Distribb: Search Console bağlantısı (proje 3105).
 - [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek. Blog artık depodan, günlük görevle yayınlanıyor (Distribb gerekmiyor).
