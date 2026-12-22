@@ -50,7 +50,7 @@ def main():
     veri = {
         "slug": a.slug, "baslik": a.baslik, "aciklama": a.aciklama[:170], "html": html,
         "gorsel": "", "gorsel_alt": a.baslik, "kelime": a.kelime, "yayinda": True,
-        "tarih": eski.get("tarih", simdi), "guncelleme": simdi, "kaynak_id": "depo",
+        "tarih": eski.get("tarih", simdi), "guncelleme": simdi, "kaynak_id": "depo", "etiket": a.etiket,
     }
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     with open(hedef, "w", encoding="utf-8") as f:
@@ -76,6 +76,17 @@ def main():
             print("plan güncellendi: sıra", a.sira)
         else:
             print("UYARI: planda sıra bulunamadı veya zaten işaretli:", a.sira)
+    # Program sayfalarındaki "rehber yazılar" bölümü yeni yazıyı göstersin
+    try:
+        sys.path.insert(0, os.path.join(KOK, "_kaynak"))
+        import sayfalar
+        sayfalar.set_lang("tr")
+        for k, fn in [("sihirli-okuma", sayfalar.okuma), ("sihirli-dikkat", sayfalar.dikkat),
+                      ("sihirli-bilsem", sayfalar.bilsem), ("matematik-ozel-dersi", sayfalar.matematik),
+                      ("ogrenci-koclugu", sayfalar.kocluk)]:
+            sayfalar.yaz(k, fn())
+    except Exception as e:
+        print("UYARI: program sayfaları güncellenemedi:", e)
     print("yayın adresi: https://sakaryasihirliakademi.com/blog/%s/" % a.slug)
 
 

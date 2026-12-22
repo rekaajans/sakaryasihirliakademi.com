@@ -2,6 +2,7 @@
 """Sihirli Akademi - ortak sayfa şablonu (Türkçe / İngilizce).
 Sayfaları üretmek için depo kökünde:  python3 _kaynak/sayfalar.py
 """
+import os
 from urllib.parse import quote
 
 SITE = "https://sakaryasihirliakademi.com"
@@ -526,6 +527,36 @@ def prog_links(exclude=None):
     return "".join(
         f'<a href="{url(p[0])}" class="ocard reveal" style="--c:{p[3]}"><span class="card-ic">{ic(p[5])}</span><b>{name(p)}</b>{ic("i-arrow","oa")}</a>'
         for p in PROGS if p[0] != exclude)
+
+
+def rehberler(etiket, title, sub=None, adet=6):
+    """blog-icerik/ içindeki bu etiketli yazılardan en yenileri (program sayfası > blog iç bağlantı merkezi)."""
+    import json, glob, html as h
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ys = []
+    for f in glob.glob(os.path.join(kok, "blog-icerik", "*.json")):
+        try:
+            y = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if y.get("yayinda") and y.get("etiket") == etiket:
+            ys.append(y)
+    ys.sort(key=lambda y: y.get("tarih", ""), reverse=True)
+    if not ys:
+        return ""
+    kart = ""
+    for y in ys[:adet]:
+        sl = y["slug"]
+        g = (f'<img src="/assets/img/blog/{sl}.jpg" alt="" loading="lazy" width="1200" height="675">'
+             if os.path.exists(os.path.join(kok, "assets", "img", "blog", sl + ".jpg")) else '<span class="bk-yer">✦</span>')
+        kart += (f'<a href="/blog/{sl}/" class="bkart reveal"><div class="bk-img">{g}</div><div class="bk-ic">'
+                 f'<h3>{h.escape(y["baslik"])}</h3><p>{h.escape(y.get("aciklama", ""))}</p><span class="more">Devamını oku →</span></div></a>')
+    return f"""<section class="section rehber">
+  <div class="container">
+    {sec_head('Rehber yazılar', title, sub)}
+    <div class="bgrid">{kart}</div>
+  </div>
+</section>"""
 
 
 def others(current):

@@ -227,6 +227,7 @@ def matematik():
         ("Ödev veriliyor mu?", "Evet. Her dersin ardından konuyu pekiştirecek, öğrencinin seviyesine uygun ödevler veriyor ve bir sonraki derste birlikte kontrol ediyoruz."),
         ("Çocuğumun gelişimini nasıl takip edeceğim?", "Kontrol testlerinin sonuçlarını ve öğretmen gözlemlerini düzenli olarak sizinle paylaşıyoruz."),
     ])
+    body += rehberler("Matematik", "Matematik çalışmaya dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("matematik-ozel-dersi", "Matematikle barışmaya <span class=\"hl\">bugün</span> başlayın.")
     return page(s, "Sakarya Matematik Özel Ders | LGS, YKS | Sihirli Akademi",
@@ -304,6 +305,7 @@ def kocluk():
         ("Veli olarak benim rolüm ne?", "Veli sürecin önemli bir parçasıdır. Düzenli bilgilendirme yapıyor, evde öğrenciyi nasıl destekleyebileceğinizi birlikte planlıyoruz."),
         ("Sonuçları ne zaman görürüz?", "Her öğrenci farklıdır. Çalışma düzenindeki değişim genellikle ilk haftalardan itibaren fark edilir; akademik sonuçlar ise düzenli uygulamayla zaman içinde ortaya çıkar."),
     ])
+    body += rehberler("Koçluk", "Verimli ders çalışmaya dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("ogrenci-koclugu", "Planlı bir başlangıç için <span class=\"hl\">bize yazın.</span>")
     return page(s, "Sakarya Eğitim Koçluğu | Öğrenci Koçluğu | Sihirli Akademi",
@@ -324,7 +326,8 @@ def okuma():
         "Hızlı okuma, sadece hız değil; <span class=\"hl\">akıllı okumadır.</span>",
         ["Okuma, tüm derslerin anahtarıdır. Matematik problemi de, fen sorusu da, Türkçe paragrafı da önce okunur ve anlaşılır. Yavaş okuyan ya da okuduğunu anlamakta zorlanan bir öğrenci, bilgisi olduğu halde sınavda zamana yenilebilir.",
          "Sihirli Okuma; okuma hızını ve anlama oranını ölçen, bu iki beceriyi birlikte geliştiren bir hızlı okuma platformudur. Öğrenci kısa bir seviye belirleme testiyle başlar; sistem onu Başlangıç, Orta, İleri veya Profesyonel seviyeye yerleştirir. Ardından odak egzersizleri, göz alanı genişletme çalışmaları, anlama testleri ve zamanlı okuma alıştırmalarıyla ilerler.",
-         "Hızlı okuma yalnızca gözü hızlandırmak değildir. Metni taramak, anahtar kelimeleri yakalamak, ana fikri hızla bulmak ve gereksiz ayrıntılara takılmamak da bu becerinin parçasıdır. Sihirli Okuma'da hız ve anlama her zaman birlikte ölçülür."],
+         "Hızlı okuma yalnızca gözü hızlandırmak değildir. Metni taramak, anahtar kelimeleri yakalamak, ana fikri hızla bulmak ve gereksiz ayrıntılara takılmamak da bu becerinin parçasıdır. Sihirli Okuma'da hız ve anlama her zaman birlikte ölçülür.",
+         "Sihirli Akademi, Sihirli Okuma'nın Sakarya bayisidir. Kurumumuz Adapazarı'nda, Alya İş Merkezi'nde; Sakarya'nın 16 ilçesinin tamamından öğrenci kabul ediyoruz. Her öğrenciyle önce bir ön görüşme yapıyor, okumasını dinliyor ve seviye belirleme testinin sonucuna göre hangi seviyeden başlayacağını birlikte belirliyoruz."],
         "Her egzersizden sonra ölçülenler",
         ["<b>Okuma hızı</b> (kelime/dakika)", "<b>Anlama yüzdesi</b>", "<b>Günlük skor</b>",
          "Kişisel skor tablosu ve <b>haftalık grafikler</b>", "Her aşama sonunda <b>Seviye Testi</b>"])
@@ -387,12 +390,27 @@ def okuma():
         ("i-home", "Evde okuma köşesi", "Rahat bir minder ve ulaşılabilir bir kitaplık, okumayı davetkâr hale getirir."),
         ("i-award", "Örnek olun", "Kitap okuyan ebeveynin çocuğu, okumayı doğal bir alışkanlık olarak görür."),
     ])
+    body += f"""<section class="section">
+  <div class="container narrow">
+    {sec_head('Eğitmen', 'Sakarya hızlı okuma kursu <span class="hl">kimden?</span>')}
+    <div class="reveal">
+      <p>Sihirli Akademi'nin kurucusu <b>Tuğçe Kasa</b>, matematik öğretmeni ve hızlı okuma eğitmenidir. 2013 yılında Sakarya Üniversitesi Fen Edebiyat Fakültesi Matematik Bölümü'nden mezun oldu. Okumanın tüm derslerin temeli olduğuna inanıyor; matematik problemlerinde de, paragraf sorularında da öğrencinin önce soruyu doğru ve zamanında okuyabilmesi gerektiğini düşünüyor.</p>
+      <p>Hızlı okuma eğitiminde hızı tek başına hedef olarak görmüyoruz. Henüz hece hece okuyan bir çocukta önce akıcılığın oturması gerekir; akıcı okuyan bir öğrencide ise hız ve anlama birlikte geliştirilir. Hangi adımla başlanacağına çocuğu dinledikten sonra aileyle birlikte karar veriyoruz. <a href="/hakkimizda/">Hakkımızda</a> sayfasında kurumumuzu daha yakından tanıyabilirsiniz.</p>
+    </div>
+  </div>
+</section>"""
+    body += rehberler("Hızlı okuma", "Hızlı okuma ve okuduğunu anlama <span class=\"hl\">üzerine</span>",
+                      "Velilere yönelik, evde de uygulanabilecek önerilerle hazırladığımız yazılar.")
     body += faq([
+        ("Sakarya'da hızlı okuma kursu nerede?", "Sihirli Akademi, Adapazarı'nda Cumhuriyet Mahallesi Çalım Sokak No: 1, Alya İş Merkezi Kat: 2 D: 25 adresindedir. Serdivan, Erenler, Arifiye ve Sapanca'dan kısa sürede ulaşılır; Sakarya'nın 16 ilçesinin tamamından öğrenci kabul ediyoruz."),
+        ("Hızlı okuma kursuna başlamadan önce ne yapılıyor?", "Önce bir ön görüşme yapıyor ve çocuğun okumasını dinliyoruz. Ardından seviye belirleme testiyle okuma hızı ve anlama oranı ölçülür; öğrenci Başlangıç, Orta, İleri veya Profesyonel seviyeden başlar."),
+        ("Hece hece okuyan çocuk hızlı okumaya başlayabilir mi?", "Hece hece okuyan bir çocukta önce akıcı okumanın oturması gerekir. Bu durumda hızdan önce doğru ve akıcı okumayı destekleyen çalışmalar öne çıkar. Çocuğunuzun hangi aşamada olduğunu ön görüşmede birlikte değerlendiriyoruz."),
+        ("Hızlı okuma LGS ve TYT'de işe yarar mı?", "Paragraf ve uzun soru köklerinde süre önemli bir etkendir. Okuma hızı ve anlama birlikte geliştiğinde öğrenci metni daha kısa sürede okuyup soruya daha fazla zaman ayırabilir. Sınav sonucu birçok etkene bağlıdır; hızlı okuma bunlardan biridir."),
         ("Hızlı okuma, anlamayı düşürmez mi?", "Sihirli Okuma'da hız ve anlama her zaman birlikte ölçülür. Her egzersizden sonra okuma hızının yanında anlama yüzdesi de hesaplanır; amaç ikisini birlikte geliştirmektir."),
         ("Öğrencinin okuma seviyesi nasıl geliştiriliyor?", "Okuma metinleri, göz kası egzersizleri ve oyunlarla. Öğrenci kendi seviyesine uygun bölümlerle çalışır ve her aşama sonunda Seviye Testi'ne girer."),
         ("Puan sistemi nasıl çalışıyor?", "Sistem, öğrencinin okuma metinlerindeki performansına göre otomatik olarak bir değerlendirme sonucu oluşturur. Kişisel skor tablosu ve haftalık grafiklerde gelişim görülür."),
         ("Kaç yaşında başlanabilir?", "Okumayı sökmüş ve temel okuma becerisini kazanmış öğrenciler başlayabilir. Uygunluğu ön görüşmede birlikte değerlendiriyoruz."),
-        ("Ne kadar sürede sonuç alınır?", "Her öğrenci farklıdır; ancak düzenli çalışan öğrenciler birkaç hafta içinde belirgin bir gelişim görebilir. Haftalık grafikler bu gelişimi somut olarak gösterir."),
+        ("Ne kadar sürede gelişim görülür?", "Her öğrencinin başlangıç noktası ve ilerleme hızı farklıdır; en belirleyici etken düzenli çalışmaktır. Gelişim, haftalık grafiklerde hız ve anlama yüzdesi olarak somut biçimde izlenir."),
     ])
     body += others(s)
     body += contact_block("sihirli-okuma", "Seviye testine <span class=\"hl\">bugün</span> kayıt olun.")
@@ -473,6 +491,7 @@ def dikkat():
         ("Hesap nasıl açılıyor?", "Öğrenci hesapları yetkili kurumlar üzerinden açılır. Sakarya bayisi olarak hesabı kurumumuz tanımlar. Hesaplar süreli açılır ve süre dolunca kendiliğinden kapanır."),
         ("Çocuğum her alanda iyiyse ne olacak?", "Güçlü performans gösteren çocuklar için de çalışma önerileri hazırlanır; böylece güçlü yönler daha da desteklenir."),
     ])
+    body += rehberler("Dikkat", "Dikkat ve odaklanmaya dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("sihirli-dikkat", "Ölçüm için <span class=\"hl\">randevu alın.</span>")
     return page(s, "Sakarya Dikkat Eğitimi | Sihirli Dikkat | Sihirli Akademi",
@@ -555,6 +574,7 @@ def bilsem():
         ("Sihirli Bilsem, BİLSEM'i kazanmayı garanti eder mi?", "Hayır, hiçbir program böyle bir garanti veremez. Sihirli Bilsem'in amacı çocuğun örüntü, görsel düşünme, mantık ve problem çözme becerilerini eğlenceli bir şekilde geliştirmektir."),
         ("Çocuğum BİLSEM'e aday gösterilmediyse yine katılabilir mi?", "Elbette. Etkinlikler BİLSEM sürecinden bağımsız olarak, düşünme becerilerini geliştirmek isteyen tüm 1–3. sınıf öğrencileri için uygundur."),
     ])
+    body += rehberler("Bilsem", "Bilsem sürecine dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("sihirli-bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
     return page(s, "Sakarya Bilsem Hazırlık Kursu | Sihirli Bilsem | Sihirli Akademi",
