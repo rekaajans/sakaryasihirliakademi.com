@@ -39,7 +39,8 @@ Kurallar:
 
 - [x] Gizlilik/KVKK metni hukukçu kontrolünden geçti.
 - [x] Instagram hesapları (4) sitenin alt bilgisine ve kurum verisine (sameAs) eklendi.
-- [ ] Facebook sayfa adı ("Serdivan" kaldırılacak); düzelince Facebook bağlantısı da siteye eklenecek.
+- [x] Facebook sayfası (Sihirli Akademi) siteye eklendi.
+- [ ] Facebook sayfa adından "Serdivan" kaldırılacak.
 - [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
 - [x] Distribb: Search Console bağlantısı (proje 3105).
 - [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek. Blog artık depodan, günlük görevle yayınlanıyor (Distribb gerekmiyor).
