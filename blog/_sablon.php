@@ -156,7 +156,7 @@ __GOVDE__
   <div class="cerez-btn"><button type="button" class="btn btn-ghost-d" id="cerezHayir">Reddet</button><button type="button" class="btn btn-gold" id="cerezEvet">Kabul et</button></div>
 </div>
 <a href="https://wa.me/905050147208?text=Merhaba%2C%20bilgi%20almak%20istiyorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>Bize yazın</span></a>
-<script src="/assets/js/main.min.js?v=30" defer></script>
+<script src="/assets/js/main.min.js?v=31" defer></script>
 </body>
 </html>
 

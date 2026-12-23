@@ -60,6 +60,34 @@ if (strlen($rakam) < 10 || strlen($rakam) > 15) {
     cevap(false, 'tel', 422);
 }
 
+// Spam süzgeci: şüpheli gönderim sessizce düşer (bot "gönderildi" sanar),
+// e-posta gelmez; yalnızca spam kaydına yazılır.
+function spam_mi(string $ad, string $tel, string $rakam, string $mesaj): string {
+    // 1) Form sitedeki JavaScript ile gönderilmeli ve sayfa en az 3 sn açık kalmış olmalı
+    if (!preg_match('/^evet-(\d+)$/', (string)($_POST['insan'] ?? ''), $m)) return 'js-yok';
+    if ((int)$m[1] < 3000) return 'cok-hizli';
+    // 2) Bağlantı içeren mesaj ya da ad
+    if (preg_match('~(https?://|www\.|\.(com|org|net|io|xyz|info|biz|co)(/|\b))~i', $ad . ' ' . $mesaj)) return 'baglanti';
+    // 3) Telefon: Türkiye numarası (5xx, 05xx, 905xx, 0xxx sabit hat) ya da + ile uluslararası
+    $trCep  = preg_match('/^(90|0)?5\d{9}$/', $rakam);
+    $trSabit = preg_match('/^(90|0)?[2-4]\d{9}$/', $rakam);
+    $yabanci = str_starts_with(ltrim($tel), '+') && !str_starts_with($rakam, '90');
+    if (!$trCep && !$trSabit && !$yabanci) return 'telefon';
+    // 4) Tipik İngilizce pazarlama kalıpları
+    if (preg_match('/\b(unsubscribe|seo services?|backlinks?|outreach|cold emails?|lead generation|marketing services|guest post|crypto|casino|rank your (site|website)|web ?design services|clients outside)\b/i', $mesaj)) return 'pazarlama';
+    return '';
+}
+$spam = spam_mi($ad, $tel, $rakam, $mesaj);
+if ($spam !== '') {
+    $kayitKlasor = dirname(__DIR__) . '/form-kayitlari';
+    if (@is_dir($kayitKlasor) || @mkdir($kayitKlasor, 0750, true)) {
+        @file_put_contents($kayitKlasor . '/spam-' . date('Y-m') . '.txt',
+            '==== ' . date('d.m.Y H:i') . " | neden: {$spam} | ip: " . ($_SERVER['REMOTE_ADDR'] ?? '-') . " ====\n{$ad} | {$tel}\n{$mesaj}\n\n",
+            FILE_APPEND | LOCK_EX);
+    }
+    cevap(true, 'tamam');
+}
+
 // Basit gönderim sınırı: aynı IP'den 10 dakikada en fazla 5 form
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
 $sinirDosya = sys_get_temp_dir() . '/sa_form_' . md5($ip);

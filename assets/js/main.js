@@ -165,6 +165,7 @@
   });
 
   /* Bilgi formu -> e-posta (form-gonder.php) */
+  const formT0 = Date.now();
   $$('.wa-form').forEach(form => form.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('.form-msg', form), btn = $('button[type=submit]', form), bt = $('.bt', btn);
@@ -175,7 +176,8 @@
     if (tel.length < 10 || tel.length > 15) { form.tel.classList.add('bad'); form.tel.focus(); return say(t('Lütfen geçerli bir telefon numarası yazın.', 'Please enter a valid phone number.'), 'err'); }
     const eski = bt.textContent; btn.disabled = true; bt.textContent = t('Gönderiliyor…', 'Sending…'); say('');
     try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const fd = new FormData(form); fd.set('insan', 'evet-' + (Date.now() - formT0));
+      const r = await fetch(form.action, { method: 'POST', body: fd });
       const d = await r.json().catch(() => ({}));
       if (d.ok) {
         olay('form_gonderildi', { form_program: form.program.value, sayfa_dili: EN ? 'en' : 'tr' });
