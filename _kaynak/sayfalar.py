@@ -745,6 +745,8 @@ HTACCESS = """ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  # Kısa yorum adresi: /yorum -> Google İşletme Profili yorum penceresi (QR kodda bu adres var)
+  RewriteRule ^yorum/?$ https://g.page/r/CVs8NndmoVnBEBM/review [R=302,L]
 </IfModule>
 
 # --- Sıkıştırma ---
