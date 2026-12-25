@@ -591,7 +591,7 @@ def iletisim():
                  [TEL, "Alya İş Merkezi", "Adapazarı / Sakarya"],
                  "<span>İletişim</span>")
     body = body.replace('href="#basvuru"', 'href="#form-alani"')
-    body += contact_block(None, "Bize <span class=\"hl\">ulaşın.</span>", sid="form-alani")
+    body += contact_block(None, "Bize <span class=\"hl\">ulaşın.</span>", sid="form-alani", profiller=True)
     body += f"""<section class="section">
   <div class="container">
     {sec_head('Programlarımız', 'Hangi program <span class="hl">ilginizi çekiyor?</span>')}

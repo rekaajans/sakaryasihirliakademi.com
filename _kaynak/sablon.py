@@ -10,6 +10,8 @@ TEL = "0 505 014 72 08"
 TEL_LINK = "tel:+905050147208"
 WA = "https://wa.me/905050147208"
 MAPS = "https://maps.app.goo.gl/8sF2rT5x4kzHMf8g8"
+GOOGLE_PROFIL = "https://share.google/ESgKjhQl07efk5lhc"  # Google İşletme Profili (25.12.2026 doğrulandı)
+YANDEX = "https://yandex.com.tr/maps/org/65440781465/"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
 V = "31"  # css/js önbellek sürümü
@@ -273,7 +275,7 @@ def yapisal_veri(key):
         "areaServed": hizmet_alani(),
         "founder": {"@type": "Person", "name": "Tuğçe Kasa"},
         "hasMap": MAPS,
-        "sameAs": ["https://yandex.com.tr/maps/org/65440781465/"] + [f"https://www.instagram.com/{h}/" for h, _ in INSTAGRAM] + [FACEBOOK],
+        "sameAs": [GOOGLE_PROFIL, YANDEX] + [f"https://www.instagram.com/{h}/" for h, _ in INSTAGRAM] + [FACEBOOK],
     }
     graf = [org]
     if key != "home":
@@ -568,13 +570,17 @@ def others(current):
 </section>"""
 
 
-def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru"):
+def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru", profiller=False):
     heading = heading or T('Sihirli yolculuğa <span class="hl">bugün</span> başlayın.', 'Start the magic journey <span class="hl">today.</span>')
     opts = "".join(
         f"<option{' selected' if prog_key == p[0] else ''}>{name(p)}</option>" for p in PROGS)
     m = f"""<div class="container"><div class="map reveal">
       <iframe title="Sihirli Akademi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alya%20%C4%B0%C5%9F%20Merkezi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&amp;output=embed&amp;hl={LANG}"></iframe>
-    </div></div>""" if map_ else ""
+    </div>""" + (f"""
+    <div class="map-links reveal">
+      <a class="btn btn-ghost btn-sm" href="{GOOGLE_PROFIL}" target="_blank" rel="noopener">{ic('i-pin')} {T('Google Haritalar', 'Google Maps')}</a>
+      <a class="btn btn-ghost btn-sm" href="{YANDEX}" target="_blank" rel="noopener">{ic('i-pin')} {T('Yandex Haritalar', 'Yandex Maps')}</a>
+    </div>""" if profiller else "") + """</div>""" if map_ else ""
     return f"""<section class="contact" id="{sid}">
   <div class="container contact-in">
     <div class="contact-info reveal">
