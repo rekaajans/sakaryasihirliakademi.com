@@ -575,7 +575,7 @@ def contact_block(prog_key=None, heading=None, map_=True, sid="basvuru", profill
     opts = "".join(
         f"<option{' selected' if prog_key == p[0] else ''}>{name(p)}</option>" for p in PROGS)
     m = f"""<div class="container"><div class="map reveal">
-      <iframe title="Sihirli Akademi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alya%20%C4%B0%C5%9F%20Merkezi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&amp;output=embed&amp;hl={LANG}"></iframe>
+      <iframe title="Sihirli Akademi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sihirli%20Akademi%2C%20Cumhuriyet%20Mah.%20%C3%87al%C4%B1m%20Sk.%20No%3A1%2C%20Adapazar%C4%B1%2C%20Sakarya&amp;output=embed&amp;hl={LANG}"></iframe>
     </div>""" + (f"""
     <div class="map-links reveal">
       <a class="btn btn-ghost btn-sm" href="{GOOGLE_PROFIL}" target="_blank" rel="noopener">{ic('i-pin')} {T('Google Haritalar', 'Google Maps')}</a>
