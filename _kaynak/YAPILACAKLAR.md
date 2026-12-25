@@ -41,14 +41,18 @@ Kurallar:
 - [x] Instagram hesapları (4) sitenin alt bilgisine ve kurum verisine (sameAs) eklendi.
 - [x] Facebook sayfası (Sihirli Akademi) siteye eklendi.
 - [ ] Facebook sayfa adından "Serdivan" kaldırılacak.
-- [ ] Google İşletme Profili doğrulaması sonrası: ek kategoriler, hizmet açıklamaları, fotoğraflar.
+- [x] Google İşletme Profili doğrulandı (25.12.2026). Paylaşım bağlantısı: https://share.google/ESgKjhQl07efk5lhc
+- [ ] Google İşletme Profili: Haritalar bağlantısı (maps.app.goo.gl veya cid'li adres) alınınca sitenin koduna (sameAs, hasMap) eklenecek.
+- [ ] Google İşletme Profili: ek kategoriler, hizmet açıklamaları, fotoğraflar, hizmet bölgesi (16 ilçe).
+- [ ] Google İşletme Profili: veli yorumu isteme mesajı ve QR kod (madde 15).
+- [ ] Windsor'a Sihirli Akademi konumu bağlanacak (şu an yalnızca Reka Ajans konumu bağlı).
 - [x] Distribb: Search Console bağlantısı (proje 3105).
 - [ ] Distribb aboneliği 16 Aralık akşamına kadar iptal edilecek. Blog artık depodan, günlük görevle yayınlanıyor (Distribb gerekmiyor).
 - [x] Çerez onay çubuğu (KVKK): Analytics yalnızca onayla yükleniyor; altta "Çerez tercihleri" bağlantısı var.
 - [x] PageSpeed ölçümü: mobil 90/97/100/100.
 - [ ] Plesk'te HTTP/2'yi açmak.
-- [x] Apple Haritalar kaydı yapıldı (onay sonrası bağlantı sitenin koduna eklenecek).
-- [ ] Google onayı sonrası Bing kaydı (Google'dan içe aktarma).
+- [x] Apple Haritalar kaydı yapıldı; onay bekleniyor (25.12.2026 itibarıyla onaylanmadı). Onay sonrası bağlantı sitenin koduna eklenecek.
+- [ ] Bing Places kaydı: Google onaylandı, artık Google'dan içe aktarılabilir.
 - [x] Yandex Haritalar yayında; sitenin koduna (sameAs) eklendi: https://yandex.com.tr/maps/org/65440781465/
 
 - [x] Sihirli merkezine bayi bağlantısı e-postası gönderildi (yanıt bekleniyor).
