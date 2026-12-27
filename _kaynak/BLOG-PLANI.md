@@ -63,7 +63,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 9 | Ders çalışma programı nasıl hazırlanır? Haftalık şablon | Koçluk | ✅ 2026-12-24 /blog/ders-calisma-programi-nasil-hazirlanir/ |
 | 10 | LGS paragraf soruları ve okuma hızı | Hızlı okuma | ✅ 2026-12-25 /blog/lgs-paragraf-sorulari-ve-okuma-hizi/ |
 | 11 | Sesli okuma mı, sessiz okuma mı? Sınıf düzeyine göre hangisi | Hızlı okuma | ✅ 2026-12-26 /blog/sesli-okuma-mi-sessiz-okuma-mi/ |
-| 12 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat |
+| 12 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat | ✅ 2026-12-27 /blog/odev-basinda-dikkati-dagilan-cocuk/ |
 | 13 | Okurken geri dönmek: göz sıçramaları ve geri dönüşler | Hızlı okuma |
 | 14 | İçinden seslendirerek okuma: ne kadar azaltılabilir? | Hızlı okuma |
 | 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem |
