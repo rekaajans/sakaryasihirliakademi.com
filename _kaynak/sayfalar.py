@@ -549,6 +549,22 @@ def bilsem():
     </ol>
   </div>
 </section>"""
+    body += f"""<section class="section info-sec" id="bilsem-takvimi">
+  <div class="container info-in">
+    <div class="reveal">
+      <span class="eyebrow">Sakarya'daki veliler için</span>
+      <h2>2026-2027 BİLSEM <span class="hl">takvimi</span></h2>
+      <p>Sakarya'da da tanılama, MEB'in ülke genelinde uyguladığı takvime göre yapılır. Süreç bu yıl ilkokul 1, 2 ve 3. sınıf öğrencilerini kapsıyor; genel zihinsel, resim ve müzik yetenek alanlarında yürütülüyor. Uygulama yerini ve saatini öğrenmek için e-Okul'da yayımlanan giriş belgesini kontrol edin.</p>
+      <p class="note" style="--c:#3B82F6">Tarihler MEB'in <a href="https://orgm.meb.gov.tr/www/2026-2027-bilsem-ogrenci-tanilama-ve-yerlestirme-kilavuzu-yayimlandi/icerik/3701/tr" target="_blank" rel="noopener">2026-2027 BİLSEM Öğrenci Tanılama ve Yerleştirme Kılavuzu</a>'ndan alınmıştır. Değişiklik olabileceği için kılavuzu ve okulunuzun duyurularını takip edin. Sürecin ayrıntılı anlatımı: <a href="/blog/bilsem-sinavi-nedir-surec-nasil-isler/">Bilsem sınavı nedir, süreç nasıl işler?</a></p>
+    </div>
+    <ol class="mini-steps">
+      <li class="reveal"><b>1</b><div><h3>21 Aralık 2026 – 26 Şubat 2027</h3><p>Ön değerlendirme uygulamaları (tablet üzerinden grup tarama).</p></div></li>
+      <li class="reveal"><b>2</b><div><h3>5 Mart 2027</h3><p>Bireysel değerlendirmeye katılmaya hak kazanan öğrencilerin ilanı. İtirazlar 8–15 Mart 2027.</p></div></li>
+      <li class="reveal"><b>3</b><div><h3>12 Nisan – 25 Haziran 2027</h3><p>Bireysel değerlendirme uygulamaları. Giriş belgeleri 6 Nisan 2027'de yayımlanır.</p></div></li>
+      <li class="reveal"><b>4</b><div><h3>9 Temmuz 2027</h3><p>Kayıt hakkı kazanan öğrencilerin ilanı. Kayıtlar 9–27 Ağustos 2027.</p></div></li>
+    </ol>
+  </div>
+</section>"""
     body += timeline("Nasıl işliyor?", "Sihirli Akademi'de <span class=\"hl\">Bilsem yolculuğu</span>", [
         ("Tanışma", "Çocuğu ve ailesini tanıyor, çocuğun ilgi alanlarını ve beklentileri dinliyoruz."),
         ("Beceri gözlemi", "Basit ve eğlenceli etkinliklerle çocuğun hangi becerilerde rahat, hangilerinde desteğe ihtiyaç duyduğunu gözlemliyoruz."),
@@ -572,13 +588,14 @@ def bilsem():
         ("BİLSEM'e başvuruyu kim yapar?", "Tanılama sürecinde öğrenciyi sınıf öğretmeni aday gösterir. Süreç ve tarihler her yıl MEB'in yayımladığı kılavuzla belirlenir."),
         ("Hangi sınıflar katılabilir?", "Sihirli Bilsem etkinlikleri 1–3. sınıf öğrencileri için hazırlanmıştır."),
         ("Sihirli Bilsem, BİLSEM'i kazanmayı garanti eder mi?", "Hayır, hiçbir program böyle bir garanti veremez. Sihirli Bilsem'in amacı çocuğun örüntü, görsel düşünme, mantık ve problem çözme becerilerini eğlenceli bir şekilde geliştirmektir."),
+        ("Sakarya'da BİLSEM sınavı ne zaman?", "Sakarya'da da MEB'in ülke geneli takvimi geçerlidir. 2026-2027 döneminde ön değerlendirme uygulamaları 21 Aralık 2026 – 26 Şubat 2027, bireysel değerlendirmeler 12 Nisan – 25 Haziran 2027 arasında yapılır. Çocuğunuzun uygulama yeri ve saati e-Okul'daki giriş belgesinde yer alır."),
         ("Çocuğum BİLSEM'e aday gösterilmediyse yine katılabilir mi?", "Elbette. Etkinlikler BİLSEM sürecinden bağımsız olarak, düşünme becerilerini geliştirmek isteyen tüm 1–3. sınıf öğrencileri için uygundur."),
     ])
     body += rehberler("Bilsem", "Bilsem sürecine dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("sihirli-bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
     return page(s, "Sakarya Bilsem Hazırlık Kursu | Sihirli Bilsem | Sihirli Akademi",
-                "Sakarya Bilsem hazırlık: Sihirli Bilsem Sakarya bayisi. 1–3. sınıflar için örüntü, görsel düşünme, mantık ve problem çözme becerilerini geliştiren etkinlikler.",
+                "Sakarya Bilsem hazırlık: Adapazarı'nda 1–3. sınıflar için örüntü, mantık ve görsel düşünme etkinlikleri. 2026-2027 BİLSEM takvimi ve süreç rehberi.",
                 body)
 
 
