@@ -66,7 +66,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 12 | Ödev başında dikkati dağılan çocuk: veliler için pratik öneriler | Dikkat | ✅ 2026-12-27 /blog/odev-basinda-dikkati-dagilan-cocuk/ |
 | 13 | Okurken geri dönmek: göz sıçramaları ve geri dönüşler | Hızlı okuma | ✅ 2026-12-28 /blog/okurken-geri-donmek-goz-sicramalari/ |
 | 14 | İçinden seslendirerek okuma: ne kadar azaltılabilir? | Hızlı okuma | ✅ 2026-12-29 /blog/icinden-seslendirerek-okuma/ |
-| 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem |
+| 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem | ✅ 2026-12-30 /blog/bilsem-deneme-sinavi/ |
 | 16 | Kelime gruplarıyla okuma: göz açıklığı nasıl gelişir? | Hızlı okuma |
 | 17 | Sınavda süre yetmiyor: okuma hızının payı | Hızlı okuma |
 | 18 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
