@@ -213,6 +213,7 @@ function render(t,dt){fr++;U.t.value=still?6:t;const T=U.t.value;
  clouds.position.x=Math.sin(T*.012)*9;const o=ship.userData.o;ship.position.set(Math.sin(T*.07)*(wide?6:1.3)+o[0],.16+Math.sin(T*1.3)*.03,o[1]);ship.rotation.set(Math.sin(T*.9)*.05,Math.cos(T*.07)>0?0:PI,Math.sin(T*1.1)*.04);
  if(fr%(q>2?30:q?4:2)===0)main.shadowMap.needsUpdate=true;
  if(fr%(q>1?3:1)===0||fr<3)reflect();main.setRenderTarget(rt);main.clear();main.render(scene,cam);main.setRenderTarget(null);main.render(postS,pcam)}
-function lower(){if(q>=3)return false;q++;main.setPixelRatio(Math.min(devicePixelRatio,[2,1.4,1.1,.85][q]));if(q>=2&&land)land.userData.gr.count=land.userData.gr.userData.n>>1;return true}
+function setQ(n){if(n<0||n>3)return false;q=n;main.setPixelRatio(Math.min(devicePixelRatio,[1.75,1.4,1.1,.85][q]));if(land){const g=land.userData.gr;g.count=q>=2?g.userData.n>>1:g.userData.n}return true}
+const lower=()=>setQ(q+1);
 const grab=()=>{render(U.t.value,0);const c=document.createElement('canvas'),k=480/Math.max(W,Hh);c.width=W*k;c.height=Hh*k;c.getContext('2d').drawImage(main.domElement,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)};
-return{setMood,resize,render,project,focus,blur,grab,lower,Kit,MAT,owlKit,rbox,get mood(){return moodI},set hero(i){heroI=i},get busy(){return!!an},get focused(){return foc>=0}}};
+return{setMood,resize,render,project,focus,blur,grab,lower,setQ,get q(){return q},Kit,MAT,owlKit,rbox,get mood(){return moodI},set hero(i){heroI=i},get busy(){return!!an},get focused(){return foc>=0}}};

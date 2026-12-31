@@ -148,9 +148,9 @@ canvas{display:block}#home canvas,#stage canvas{width:100%;height:100%}
 <div id="veil" class="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <p id="err">Adalar yükleniyor…</p></div>
-<script src="sorular.js?v=3"></script>
+<script src="sorular.js?v=4"></script>
 <script src="lib/three-0.159.0.min.js"></script>
-<script src="dunya.js?v=3"></script>
+<script src="dunya.js?v=4"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),err=$('err');
 /* sn: soru başına saniye (3. sınıf). Küçük sınıflara daha fazla süre verilir. */
@@ -214,11 +214,11 @@ let host=null,ro=new ResizeObserver(()=>size());
 function mount(h){if(host)ro.unobserve(host);host=h;h.appendChild(main.domElement);ro.observe(h);size()}
 function size(){if(!host)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;if(host.id==='sky'){const wd=w/h>1.12;D.resize(w,h,wd?[h*.4,h<520?30:58]:[h*.38,96])}else{main.setSize(w,h,false);const a=w/h,k=a<1?half/a:half;Object.assign(scam,{left:-k*a,right:k*a,top:k,bottom:-k});scam.position.set(sdir[0]*60,sdir[1]*60,sdir[2]*60);scam.lookAt(0,0,0);scam.updateProjectionMatrix()}}
 let drag=0,px=0;$('stage').addEventListener('pointerdown',e=>{if(free){drag=1;px=e.clientX}});addEventListener('pointermove',e=>{if(drag){turn+=(e.clientX-px)*.012;px=e.clientX}});addEventListener('pointerup',()=>drag=0);
-let last=0,slow=0,cnt=0;function loop(t){requestAnimationFrame(loop);const raw=t-last;if(document.hidden||raw<14)return;last=t;const dt=Math.min(.05,raw/1000);
+let last=0,sum=0,cnt=0,prevA=0,prevQ=0,tune=1;function loop(t){requestAnimationFrame(loop);const raw=t-last;if(document.hidden||raw<14)return;last=t;const dt=Math.min(.05,raw/1000);
  if(!host||!host.isConnected)return;
  if(host.id==='sky'){if($('home').hidden)return;D.render(t/1000,dt);const L=$('labels').children;for(let i=0;i<L.length;i++){const[x,y]=D.project(i),w=host.clientWidth,hw=L[i].w||=L[i].offsetWidth/2;const tx=Math.round(Math.max(4,Math.min(w-hw*2-4,x-hw))),ty=Math.round(y-10),o=L[i].o;if(!o||Math.hypot(o[0]-tx,o[1]-ty)>14){L[i].o=[tx,ty];L[i].style.transform=`translate(${tx}px,${ty}px)`}}
   /* yavaş cihazda kaliteyi kendiliğinden düşür */
-  if(raw<400){slow+=raw>34?1:-1;slow=Math.max(0,slow);if(++cnt>40&&slow>35){slow=0;cnt=0;if(D.lower())size()}}}
+  if(tune&&raw<400&&!D.busy){sum+=raw;if(++cnt>=70){const a=sum/cnt;sum=cnt=0;if(prevA&&a>prevA*.9){tune=0;D.setQ(prevQ);size()}/* işe yaramadı: sınır cihazdan değil, geri al */else if(a>30){prevA=a;prevQ=D.q;if(D.lower())size();else tune=0}else prevA=0}}}
  else{if(free&&!drag&&!still)turn+=dt*.7;if(obj)obj.rotation.y=turn;main.setRenderTarget(null);main.render(st,scam)}}
 requestAnimationFrame(loop);
 /* konfeti */
