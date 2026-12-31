@@ -41,7 +41,7 @@ matris:retry(d=>{const n=d<=2?2:3,sh=shuf(SHP),co=shuf(COL);let f,why;
 kup:retry(d=>{const w=d<4?2:d<8?3:4,dp=d<3?2:3,H=d<3?2:d<7?3:4,h=[];
  for(let x=0;x<w;x++){h.push([]);for(let z=0;z<dp;z++)h[x].push(Math.min(x?h[x-1][z]:H,z?h[x][z-1]:H,Math.max(0,H-R(H+1))))}
  const c=cubesOf(h),n=c.length;if(n<3+d||n>6+d*3)return null;const under=n-h.flat().filter(Boolean).length;
- return{q:'Kaç küp var? Alttaki küpleri de say.',view:{t:'cub',c,h},...nums(n),why:`Toplam ${n} küp var. ${under} tanesinin üstünde başka küp duruyor.`}}),
+ return{q:'Kaç küp var? Alttaki küpleri de say.',view:{t:'cub',c,h},...nums(n),why:`Toplam ${n} küp var.`+(under?` ${under} tanesinin üstünde başka küp duruyor.`:''),ses:'Altta kalan küpleri de saymayı unutma.'}}),
 
 dondur:retry(d=>{const flat=d<=4,n=d<=2?4:d<=6?5:6,a=poly(n,flat),me=canon(a,flat);
  if(!flat&&(new Set(a.map(p=>p[0])).size<2||new Set(a.map(p=>p[1])).size<2||new Set(a.map(p=>p[2])).size<2))return null;
@@ -76,14 +76,14 @@ dikkat:retry(d=>{const w=d<=2?3:d<=4?4:d<=7?5:4,n=w*w,ans=R(n),c=one(COL),s=one(
  else if(d<=4){base=()=>T(s,c);odd=T(s,c,1,0,.68)}
  else if(d<=7){const r=R(4);base=()=>T('ok',c,1,r);odd=T('ok',c,1,(r+1+R(3))%4)}
  else{base=()=>T('kanca',c,1,R(4));odd=T('kanca',c,1,R(4),1,1)}
- return{q:d>=8?'Biri ters çevrilmiş, çevirince de diğerlerine benzemiyor. Hangisi?':'Farklı olan hangisi?',view:{t:'odd',w,g:[...Array(n)].map((_,i)=>i===ans?odd:base())},answer:ans,why:d<=2?'Onun şekli farklı.':d<=4?'O, diğerlerinden daha küçük.':d<=7?'Onun oku başka yöne bakıyor.':'O, diğerlerinin aynadaki hâli.'}}),
+ return{q:d>=8?'Biri ters çevrilmiş, çevirince de diğerlerine benzemiyor. Hangisi?':'Farklı olan hangisi?',view:{t:'odd',w,g:[...Array(n)].map((_,i)=>i===ans?odd:base())},answer:ans,why:d<=2?'Onun şekli farklı.':d<=4?'O, diğerlerinden daha küçük.':d<=7?'Onun oku başka yöne bakıyor.':'Bu, diğerlerinin aynadaki hâli.'}}),
 
 sifre:retry(d=>{const s=shuf(SHP),c=shuf(COL),t=i=>T(s[i],c[i]),m=d<=3?4+d:d+1,a=1+R(m),b=1+R(m),e=1+R(m);let rows,ask,v,why;
  if(a===b||b===e||a===e)return null;
  if(d<=3){rows=[[[t(0),'+',t(0)],2*a]];ask=[t(0)];v=a;why=`${a} + ${a} = ${2*a}. Şekil ${a} demek.`;if(d>1){rows.push([[t(0),'+',t(1)],a+b]);ask=[t(1)];v=b;why=`İlk şekil ${a}. ${a+b} − ${a} = ${b}.`}}
  else if(d<=6){rows=[[[t(0),'+',t(0)],2*a],[[t(0),'+',t(1)],a+b]];if(d>4){ask=[t(1),'+',t(1)];v=2*b;why=`İlk şekil ${a}, ikinci şekil ${b}. ${b} + ${b} = ${v}.`}else{ask=[t(1)];v=b;why=`İlk şekil ${a}. ${a+b} − ${a} = ${b}.`}}
  else{rows=[[[t(0),'+',t(0),'+',t(0)],3*a],[[t(1),'+',t(0)],a+b],[[t(1),'+',t(2)],b+e]];ask=[t(0),'+',t(2)];v=a+e;why=`Şekiller sırayla ${a}, ${b} ve ${e}. ${a} + ${e} = ${v}.`}
- return{q:'Her şekil gizli bir sayı. Soru işareti kaç?',view:{t:'eq',rows,ask},...nums(v),why}})
+ return{q:'Her şekil gizli bir sayı. Soru işareti kaç?',view:{t:'eq',rows,ask},...nums(v),why,ses:'Önce ilk şeklin kaç olduğunu bul, sonra diğerlerine geç.'}})
 };
 function conn(c){const S=new Set(c.map(p=>p.join())),q=[c[0]];S.delete(c[0].join());while(q.length){const p=q.pop();for(let i=0;i<3;i++)for(const e of[1,-1]){const k=[...p];k[i]+=e;if(S.delete(k.join()))q.push(k)}}return!S.size}
 window.ZEKA={GEN,canon,K,seen};
