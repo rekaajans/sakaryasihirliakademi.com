@@ -810,6 +810,11 @@ box-shadow:0 18px 50px -12px rgba(15,27,61,.45);opacity:0;transform:translateY(2
 .cerez[hidden]{display:none}
 /* Öğrenci girişi (üst şerit) */
 .topbar .tools{display:flex;align-items:center;gap:10px}
+.oyun-l{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:.25s}
+.oyun-l:hover{color:var(--gold2);border-color:rgba(212,167,58,.55)}
+.oyun-l svg{width:15px;height:15px;color:var(--gold)}
+@media (max-width:600px){.oyun-l{padding:5px 9px;font-size:.74rem}.topbar .tools{gap:6px}}
+@media (max-width:480px){.oyun-l svg{display:none}}
 .ogiris{position:relative}
 .ogiris summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:.25s;user-select:none}
 .ogiris summary::-webkit-details-marker{display:none}
@@ -821,6 +826,9 @@ box-shadow:0 18px 50px -12px rgba(15,27,61,.45);opacity:0;transform:translateY(2
 .og-menu a:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .og-menu i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 @media (max-width:600px){.ogiris .og-uzun{display:none}.ogiris .og-kisa{display:inline}.ogiris summary{padding:5px 9px;font-size:.74rem}.topbar .tb-lbl{display:none}}
+.tb-call{white-space:nowrap;flex:none}
+@media (max-width:480px){.topbar .tb-num,.tb-h{display:none}.topbar .tb-lbl{display:inline;font-weight:700;color:#fff}.tb-in{gap:10px}}
+@media (max-width:360px){.ogiris summary svg{display:none}}
 .topbar{position:relative;z-index:5}
 /* Instagram (alt bilgi) */
 .foot-ig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
