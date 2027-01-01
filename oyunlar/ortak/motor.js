@@ -20,12 +20,19 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#
 const NQ=G=>G.n||8,MIN=O.sinif[0],MAX=O.sinif[1],BK=O.best,GK=O.gk,CESIT=O.cesit||{};
 const moveSec=O.hamle,levelSec=O.sure||((G,g)=>Math.max(30,Math.round(moveSec(G,g)*NQ(G)*.8/15)*15));
 const sureYaz=s=>{const m=s/60|0,r=s%60;return[m&&m+' dakika',r&&r+' saniye'].filter(Boolean).join(' ')},mmss=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+/* ---- ekran boyu: iPhone tarayıcıları (Opera dahil) svh/dvh değerini yanlış bildirebiliyor; gerçekten görünen yükseklik ölçülüp --gh olarak CSS'e verilir ---- */
+const KOKEL=document.documentElement,boy=()=>{const v=window.visualViewport;if((v&&Math.abs(v.scale-1)>.02)||document.activeElement?.tagName==='INPUT')return;const h=Math.round(Math.min(innerHeight,v?.height||innerHeight));if(h>160)KOKEL.style.setProperty('--gh',h+'px')};
+const boyla=()=>{boy();for(const t of[120,450,1100])setTimeout(boy,t)};
+if(/iP(hone|od|ad)|Macintosh.*Mobile/.test(navigator.userAgent)&&/OPT\/|OPiOS|OPR\/|OPX\//.test(navigator.userAgent))KOKEL.classList.add('opera-ios');
+window.visualViewport?.addEventListener('resize',boy);addEventListener('resize',boy);for(const o of['orientationchange','pageshow','focusout'])addEventListener(o,boyla);boyla();
+/* oyun alanı biraz kaymışsa başa al; veli bölümünü okuyana dokunma */
+const basa=()=>{if(scrollY>0&&scrollY<$('ekran').offsetHeight-4)scrollTo(0,0)};
 /* ---- kayıt: yalnızca bu cihazda ---- */
 const KEY='zeka-adalari-1';let DB={p:[],cur:null,snd:1};try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch{}},me=()=>DB.p.find(p=>p.id===DB.cur);
 const total=O.toplam||(p=>Object.values(p[BK]||{}).reduce((a,b)=>a+b.pts,0)),gr=p=>Math.max(MIN,Math.min(MAX,p[GK]||p.grade||1)),bs=p=>p[BK]||={},bk=(g,l,s=gr(me()))=>s+'-'+g+'-'+l,starsOf=(g,l)=>bs(me())[bk(g,l)]?.st||0,lvlSum=g=>[1,2,3,4,5].reduce((a,l)=>a+starsOf(g,l),0);
 /* ---- ses ---- */
-let ac;const beep=(f,t=.12,w=0,type='triangle',v=.16)=>{if(!DB.snd)return;try{ac||=new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}};
+let ac;const beep=(f,t=.12,w=0,type='triangle',v=.16)=>{if(!DB.snd)return;try{ac||=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}};
 const whoosh=()=>{if(!DB.snd)return;try{ac||=new(window.AudioContext||webkitAudioContext)();const n=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,n);f.frequency.exponentialRampToValueAtTime(1500,n+.45);f.frequency.exponentialRampToValueAtTime(350,n+.95);g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(.12,n+.4);g.gain.linearRampToValueAtTime(.001,n+.95);s.connect(f).connect(g).connect(ac.destination);s.start();s.stop(n+1)}catch{}};
 const good=()=>[523,659,784].forEach((f,i)=>beep(f,.2,i*.09)),bad=()=>{beep(260,.2);beep(210,.3,.14)};
 /* seslendirme: önceden kaydedilmiş Türkçe cümleler (ses/liste.js: cümle -> dosya) */
@@ -41,6 +48,8 @@ let mk=0;setInterval(()=>{mk++;const t=konusuyor(),f=t?mk%40:mk%60===1?32:33+Mat
 function boot(){
 const X=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const main=new X.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});main.setPixelRatio(Math.min(devicePixelRatio,1.75));main.domElement.setAttribute('aria-hidden','true');
+/* telefon belleği boşaltmak için 3D'yi kapatırsa harita boş kalmasın: oyun oynanmıyorken sayfa yenilenir */
+let kopuk=0;main.domElement.addEventListener('webglcontextlost',()=>{kopuk=1;setTimeout(tazele,1500)});main.domElement.addEventListener('webglcontextrestored',()=>{kopuk=0});const tazele=()=>{if(kopuk&&!document.hidden&&!$('home').hidden&&$('veil').hidden)location.reload()};document.addEventListener('visibilitychange',()=>setTimeout(tazele,800));
 const lite=matchMedia('(pointer:coarse)').matches||!main.extensions.has('EXT_color_buffer_float');const D=Dunya(X,main,GAMES,still,lite,window.TEMA);
 const tiny=new X.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 /* parlak yüzeyler için stüdyo ışığı */
@@ -86,7 +95,7 @@ function burst(n=70,x=.5,y=.45){if(still)return;const w=fx.width=innerWidth,h=fx
  if(idle)(function f(){fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.l>0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.32;b.vx*=.985;b.r+=.14;b.l-=.013;fc.save();fc.globalAlpha=Math.min(1,b.l*2);fc.translate(b.x,b.y);fc.rotate(b.r);fc.fillStyle=b.c;fc.fillRect(-b.s/2,-b.s/2*Math.abs(Math.cos(b.r*1.7)),b.s,b.s*Math.abs(Math.cos(b.r*1.7))+1);fc.restore()}if(bits.length)requestAnimationFrame(f)})()}
 
 /* ===== EKRANLAR ===== */
-const show=id=>{for(const s of['home','play'])$(s).hidden=s!==id;document.body.classList.toggle('oyunda',id==='play')};
+const show=id=>{for(const s of['home','play'])$(s).hidden=s!==id;const o=id==='play',d=o!==document.body.classList.contains('oyunda');document.body.classList.toggle('oyunda',o);if(d){scrollTo(0,0);boyla()}};
 $('bm').onclick=()=>{const a=$('site').classList.toggle('ac');$('bm').setAttribute('aria-expanded',a)};document.addEventListener('pointerdown',e=>{if(!e.target.closest('#site'))$('site').classList.remove('ac')});
 const sheet=(h,cls='')=>{const s=$('sheet');s.innerHTML=h;s.className='sheet '+cls;s.dataset.lock='';$('veil').classList.toggle('side',cls==='side');$('veil').hidden=false;s.scrollTop=0},closeS=()=>{$('veil').hidden=true};
 const X_ICO='<button class="ico" data-x aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
@@ -97,11 +106,11 @@ function home(){clearInterval(anket);hush();const p=me();mood();if(!p&&!KAPI)ret
  if(!KAPI)$('grades').innerHTML=SN.map(g=>`<button data-g="${g}" aria-label="${g}. sınıf" aria-pressed="${g===gr(p)}">${g}${SN.length>4?'.':'. sınıf'}</button>`).join('');
  $('bSound').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z${DB.snd?'M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11':'M17 9.500l5 5M22 9.500l-5 5'}"/></svg>`;$('bSound').setAttribute('aria-pressed',!!DB.snd);
  $('labels').innerHTML=KAPI?O.etiket(p):GAMES.map((G,i)=>`<button class="isl" data-i="${i}" aria-label="${G.ad}, ${lvlSum(G.id)} yıldız">${G.ad}${lvlSum(G.id)?`<small>★ ${lvlSum(G.id)}/15</small>`:''}</button>`).join('');
- mount($('sky'));if(D.focused)D.blur()}
+ mount($('sky'));if(D.focused)D.blur();tazele()}
 $('labels').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&KAPI)e.preventDefault();if(b&&!D.busy)fly(+b.dataset.i)};
 /* adanın kendisine dokunma: en yakın ada açılır */
 $('sky').onclick=e=>{if(D.busy||(!me()&&!KAPI)||!$('veil').hidden)return;const r=$('sky').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,m=1e9;for(let i=0;i<(O.kapi||GAMES.length);i++){const[a,c]=D.project(i,KAPI?1.6:.9),[u,v]=D.project(i),h=Math.hypot(u-a,v-c),d=Math.hypot(x-a,(y-c));if(d<m){m=d;b=i;var lim=Math.max(48,h*1.5)}}if(m<lim)fly(b)};
-async function fly(i){beep(520);whoosh();$('home').classList.add('fly');await D.focus(i);if(KAPI)return O.git2(i);levels(i)}
+async function fly(i){basa();beep(520);whoosh();$('home').classList.add('fly');await D.focus(i);if(KAPI)return O.git2(i);levels(i)}
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b){me()[GK]=+b.dataset.g;save();beep(440);home()}};
 $('bSound').onclick=()=>{DB.snd=DB.snd?0:1;save();home();beep(600)};$('bBoard').onclick=board;$('who').onclick=players;
 function levels(i){const G=GAMES[i];let cur=1;while(cur<5&&starsOf(G.id,cur))cur++;

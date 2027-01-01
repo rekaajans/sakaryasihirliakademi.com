@@ -1,7 +1,8 @@
 /* Oyun ekranı + altındaki bilgi bölümü. Oyun oynanırken (body.oyunda) bilgi gizlenir, sayfa kaymaz. */
 body{display:block;height:auto;overflow:visible;overflow-x:clip}
-#ekran{display:flex;flex-direction:column;height:calc(100vh - 46px);height:calc(100svh - 46px)}
-body.oyunda{overflow:hidden}body.oyunda #ekran{height:100vh;height:100dvh}body.oyunda #bilgi{display:none}
+#ekran{display:flex;flex-direction:column;height:calc(var(--gh,100vh) - 46px)}
+@supports(height:1svh){#ekran{height:calc(min(100svh,var(--gh,100svh)) - 46px)}}
+body.oyunda{overflow:hidden;overscroll-behavior:none}body.oyunda #ekran{height:var(--gh,100vh)}body.oyunda #bilgi{display:none}
 #bilgi{background:#faf8f2;color:#0f1b3d;font:500 17px/1.65 Montserrat,sans-serif;-webkit-user-select:text;user-select:text}
 #bilgi .b-in{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;background:#0f1b3d;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .b-ic{max-width:820px;margin:auto;padding:30px 20px 40px}
@@ -18,4 +19,6 @@ body.oyunda{overflow:hidden}body.oyunda #ekran{height:100vh;height:100dvh}body.o
 .b-pr{background:#0f1b3d;color:#fff;border-radius:20px;padding:24px 26px 26px;margin-top:38px}#bilgi .b-pr h2{margin-top:0}#bilgi .b-pr a{color:#ecd27f}
 #bilgi .b-pr .b-dg{display:inline-block;background:linear-gradient(135deg,#ecd27f,#cda544);color:#0f1b3d;font-weight:700;text-decoration:none;border-radius:99px;padding:12px 22px;margin-right:14px}
 #bilgi .b-alt{font-size:14px;margin:38px 0 0}
-@media(max-height:520px){#ekran{height:100vh;height:100svh}}
+@media(max-height:520px){#ekran{height:var(--gh,100vh)}@supports(height:1svh){#ekran{height:min(100svh,var(--gh,100svh))}}}
+/* iPhone'da Opera: alt çubuk ölçüye girmezse düğmeler yine de yukarı kaydırılarak ulaşılabilsin */
+.opera-ios body.oyunda{overflow:visible;overflow-x:clip;background:#fdf0cf;padding-bottom:96px}

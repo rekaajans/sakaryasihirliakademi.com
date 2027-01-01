@@ -5,7 +5,7 @@ import html, json, os, re
 
 SITE = "https://sakaryasihirliakademi.com"
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "1"  # bilgi.css önbellek sürümü
+V = "2"  # bilgi.css önbellek sürümü
 
 ORTAK_SSS = [
     ("Oyunlar ücretsiz mi, üyelik gerekiyor mu?", "Oyunların tamamı ücretsizdir; üyelik, e-posta ya da şifre istenmez. Çocuk bir takma ad ve sınıfını seçip oynamaya başlar."),
