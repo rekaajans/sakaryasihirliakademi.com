@@ -69,16 +69,26 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem | ✅ 2026-12-30 /blog/bilsem-deneme-sinavi/ |
 | 16 | Kelime gruplarıyla okuma: göz açıklığı nasıl gelişir? | Hızlı okuma | ✅ 2026-12-31 /blog/kelime-gruplariyla-okuma-goz-acikligi/ |
 | 17 | Sınavda süre yetmiyor: okuma hızının payı | Hızlı okuma | ✅ 2027-01-01 /blog/sinavda-sure-yetmiyor-okuma-hizi/ |
+| 57 | Bilsem örüntü soruları nasıl çözülür? Örnekli anlatım (oyun: /oyunlar/bilsem/ Örüntü) | Bilsem |
 | 18 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
+| 58 | Bilsem küp sayma soruları: görünmeyen küpler nasıl sayılır? (oyun: Küp Sayma, Görünüm) | Bilsem |
 | 19 | Sınıf düzeyine göre okuma akıcılığı: evde nasıl ölçülür? | Hızlı okuma |
+| 59 | Bilsem matris soruları: satır ve sütun kuralı nasıl bulunur? (oyun: Matris) | Bilsem |
 | 20 | Kitap okumayı sevmeyen çocuğa okuma alışkanlığı kazandırmak | Hızlı okuma |
+| 60 | Hece ve kelime oyunları: 1. sınıfta okumayı oyunla pekiştirmek (oyun: /oyunlar/okuma/) | Hızlı okuma |
 | 21 | Eğitim koçluğu nedir, kimlere uygundur? | Koçluk |
+| 61 | Şekil döndürme ve ayna soruları: uzamsal düşünme nasıl gelişir? (oyun: Döndürme, Ayna) | Bilsem |
 | 22 | Yarıyıl tatilinde evde okuma ve matematik rutini | Hızlı okuma |
+| 62 | Bilsem tablet sınavına evde nasıl hazırlanılır? Ekranda soru çözme alışkanlığı (oyun: /oyunlar/bilsem/) | Bilsem |
 | 23 | Kelime dağarcığı ve okuma hızı: birbirini nasıl etkiler? | Hızlı okuma |
+| 63 | Farkı bul oyunları ne işe yarar? Sınıfa göre görsel dikkat çalışmaları (oyun: /oyunlar/dikkat/) | Dikkat |
 | 24 | Ekran süresi ve dikkat: aile için dengeli düzen | Dikkat |
+| 64 | Bilsem şifre ve sembol soruları: adım adım çözüm (oyun: Şifre) | Bilsem |
 | 25 | LGS Türkçe: uzun soru köklerini hızlı ve doğru okumak | Hızlı okuma |
+| 65 | Çocuklar için hafıza oyunları: çalışma belleğini destekleyen etkinlikler (oyun: Hafıza, Sıra Bende) | Dikkat |
 | 26 | Ders çalışırken göz atma ve tarama teknikleri | Hızlı okuma |
-| 27 | Bilsem'e hazırlık evde nasıl desteklenir? | Bilsem |
+| 27 | Bilsem'e hazırlık evde nasıl desteklenir? | Bilsem | ✅ 2027-01-01 /blog/bilseme-nasil-calisilir/ |
+| 66 | Bilsem 1. sınıf çalışma: küçük yaşta soru türleriyle tanışmak | Bilsem |
 | 28 | Yetişkinler için hızlı okuma: üniversite öğrencisi ve çalışanlar | Hızlı okuma |
 | 29 | Hızlı okuma ve not alma: okuduğunu özetlemek | Hızlı okuma |
 | 30 | Matematik korkusu: çocuğun özgüvenini geri kazanmak | Matematik |
@@ -87,7 +97,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 33 | LGS'ye kalan sürede çalışma planı | Koçluk |
 | 34 | Okurken satır atlayan, parmakla takip eden çocuk (gerekirse göz muayenesine yönlendirme) | Hızlı okuma |
 | 35 | Ortaokulda ders kitabı okuma: 5-8. sınıfta uzun metinlerle baş etmek | Hızlı okuma |
-| 36 | Zeka oyunları ve dikkat: hangi oyun hangi beceriyi çalıştırır? | Dikkat |
+| 36 | Zeka oyunları ve dikkat: hangi oyun hangi beceriyi çalıştırır? | Dikkat | ✅ 2027-01-01 /blog/bilsem-gelistirici-oyunlar/ |
 | 37 | TYT Türkçe paragraf soruları ve okuma hızı | Hızlı okuma |
 | 38 | Ana fikir nasıl bulunur? Okuduğunu anlama için adım adım yöntem | Hızlı okuma |
 | 39 | Öğretmen gözlemi ve Bilsem'e aday gösterilme süreci | Bilsem |
@@ -122,9 +132,21 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | Sayfa | Hedef |
 |---|---|
 | /oyunlar/ | eğitici oyunlar, ücretsiz eğitici oyunlar |
-| /oyunlar/bilsem/ | bilsem oyunları, bilsem zekâ oyunları |
+| /oyunlar/bilsem/ | bilsem oyunları, bilsem oyunu, bilsem zekâ oyunları, bilsem online oyun |
 | /oyunlar/dikkat/ | dikkat oyunları, online dikkat oyunları |
 | /oyunlar/okuma/ | okuma oyunları, hece oyunu, kelime avı |
 
 Metinler `_kaynak/oyunlar_seo.py` içinde; oyun index.html dosyalarında SEO ve BILGI işaretleri arasını elle değiştirmeyin.
 "Zekâ oyunları ve dikkat" yazısı /oyunlar/bilsem/ ve /oyunlar/dikkat/ sayfalarına bağlantı versin.
+
+## Bilsem kelime kümesi (site sahibinin isteği, 01.01.2027)
+
+| Kelime | Sayfa |
+|---|---|
+| bilsem oyunları, bilsem oyunu | /oyunlar/bilsem/ |
+| bilsem geliştirici oyunlar, zekâ geliştirici oyunlar, bilsem etkinlikleri | /blog/bilsem-gelistirici-oyunlar/ |
+| bilseme nasıl çalışılır, bilseme nasıl hazırlanılır, bilsem çalışma | /blog/bilseme-nasil-calisilir/ |
+| bilsem örüntü / küp / matris / döndürme / şifre soruları | takvimde 57, 58, 59, 61, 64 |
+| bilsem tablet sınavı, bilsem 1. sınıf çalışma | takvimde 62, 66 |
+
+Parantez içinde oyun adı yazan satırlarda: yazı o oyuna bağlam içinde bağlantı versin, en az iki çözümlü özgün örnek içersin (örneklerin cevabı kontrol edilsin). Parantez içi başlığa yazılmaz. "Çıkmış soru" ifadesi kullanılmaz; MEB soruları yayımlamıyor.
