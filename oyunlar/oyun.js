@@ -6,4 +6,4 @@ tanit:'Bir takma ad seç. Bütün oyunlarda aynı adla yarışırsın.',git:'Kap
 soz:{sel:'Merhaba! Üç sihirli kapımız var. Hangisinden girelim?'},
 etiket:p=>KP.map(([id,ad,al,k,r],i)=>`<a class="isl kapi" data-i="${i}" href="${id}/" style="--k:${r}"><b>${ad}</b><span>${al}</span><i>${top(p,k)?top(p,k)+' puan':'9 oyun'}</i></a>`).join(''),
 git2(i){document.getElementById('perde').classList.add('ac');setTimeout(()=>location.href=KP[i][0]+'/',400)},
-kur(x){c=x;const h=x.$('home');h.insertAdjacentHTML('beforeend','<h1 id="balon">Hangi kapıdan girelim?<small>Kapıya dokun, oyunlar başlasın.</small></h1>');document.getElementById('app').insertAdjacentHTML('beforeend','<div id="perde"></div>');addEventListener('pageshow',e=>{if(e.persisted)location.reload()})}}}
+kur(x){c=x;const h=x.$('home');h.insertAdjacentHTML('beforeend','<p id="balon">Hangi kapıdan girelim?<small>Kapıya dokun, oyunlar başlasın.</small></p>');document.getElementById('app').insertAdjacentHTML('beforeend','<div id="perde"></div>');addEventListener('pageshow',e=>{if(e.persisted)location.reload()})}}}

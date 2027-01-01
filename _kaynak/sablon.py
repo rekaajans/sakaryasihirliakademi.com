@@ -14,7 +14,7 @@ GOOGLE_PROFIL = "https://share.google/ESgKjhQl07efk5lhc"  # Google İşletme Pro
 YANDEX = "https://yandex.com.tr/maps/org/65440781465/"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "33"  # css/js önbellek sürümü
+V = "34"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -190,6 +190,7 @@ def footer():
       <h4>{T('İletişim', 'Contact')}</h4>
       <a href="{url('hakkimizda')}">{ic('i-user')} {T('Hakkımızda', 'About us')}</a>
       <a href="/blog/">{ic('i-pen')} {T('Blog', 'Blog (in Turkish)')}</a>
+      <a href="/oyunlar/">{ic('i-shapes')} {T('Eğitici oyunlar', 'Educational games (in Turkish)')}</a>
       <a href="{TEL_LINK}">{ic('i-phone')} {TEL}</a>
       <a href="{WA}" target="_blank" rel="noopener">{ic('i-wa')} WhatsApp</a>
       <a href="{MAPS}" target="_blank" rel="noopener">{ic('i-pin')} {ADRES1}<br>{ADRES2}</a>
@@ -558,6 +559,24 @@ def rehberler(etiket, title, sub=None, adet=6):
   <div class="container">
     {sec_head('Rehber yazılar', title, sub)}
     <div class="bgrid">{kart}</div>
+  </div>
+</section>"""
+
+
+OYUN = {
+    "sihirli-okuma": ("okuma", "Ücretsiz okuma oyunları", "Kitap Diyarı'nda hece birleştirme, kelime avı, göz takibi ve okuduğunu anlama dahil dokuz okuma oyunu var. 1-8. sınıflar için, üyelik gerekmez.", "Okuma oyunlarını oyna"),
+    "sihirli-dikkat": ("dikkat", "Ücretsiz dikkat oyunları", "Dikkat Galaksisi'nde farkı bul, sayı avı, labirent ve sıra hatırlama dahil dokuz dikkat oyunu var. 1-8. sınıflar için, üyelik gerekmez.", "Dikkat oyunlarını oyna"),
+    "sihirli-bilsem": ("bilsem", "Ücretsiz Bilsem oyunları", "Zekâ Adaları'nda örüntü, matris, küp sayma ve döndürme dahil dokuz zekâ oyunu var. 1, 2 ve 3. sınıflar için, üyelik gerekmez.", "Bilsem oyunlarını oyna"),
+}
+
+
+def oyun_kutu(key):
+    """Program sayfasından ilgili oyuna görselli bağlantı."""
+    k, b, t, l = OYUN[key]
+    return f"""<section class="section oyun-kutu">
+  <div class="container">
+    <a href="/oyunlar/{k}/" class="ok-kart reveal"><img src="/assets/img/oyun/oyun-{k}.jpg" alt="{b}: oyun ekranı" loading="lazy" width="1200" height="630">
+      <div><h2>{b}</h2><p>{t}</p><span class="btn btn-gold">{l}</span></div></a>
   </div>
 </section>"""
 

@@ -399,6 +399,7 @@ def okuma():
     </div>
   </div>
 </section>"""
+    body += oyun_kutu("sihirli-okuma")
     body += rehberler("Hızlı okuma", "Hızlı okuma ve okuduğunu anlama <span class=\"hl\">üzerine</span>",
                       "Velilere yönelik, evde de uygulanabilecek önerilerle hazırladığımız yazılar.")
     body += faq([
@@ -491,6 +492,7 @@ def dikkat():
         ("Hesap nasıl açılıyor?", "Öğrenci hesapları yetkili kurumlar üzerinden açılır. Sakarya bayisi olarak hesabı kurumumuz tanımlar. Hesaplar süreli açılır ve süre dolunca kendiliğinden kapanır."),
         ("Çocuğum her alanda iyiyse ne olacak?", "Güçlü performans gösteren çocuklar için de çalışma önerileri hazırlanır; böylece güçlü yönler daha da desteklenir."),
     ])
+    body += oyun_kutu("sihirli-dikkat")
     body += rehberler("Dikkat", "Dikkat ve odaklanmaya dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("sihirli-dikkat", "Ölçüm için <span class=\"hl\">randevu alın.</span>")
@@ -591,6 +593,7 @@ def bilsem():
         ("Sakarya'da BİLSEM sınavı ne zaman?", "Sakarya'da da MEB'in ülke geneli takvimi geçerlidir. 2026-2027 döneminde ön değerlendirme uygulamaları 21 Aralık 2026 – 26 Şubat 2027, bireysel değerlendirmeler 12 Nisan – 25 Haziran 2027 arasında yapılır. Çocuğunuzun uygulama yeri ve saati e-Okul'daki giriş belgesinde yer alır."),
         ("Çocuğum BİLSEM'e aday gösterilmediyse yine katılabilir mi?", "Elbette. Etkinlikler BİLSEM sürecinden bağımsız olarak, düşünme becerilerini geliştirmek isteyen tüm 1–3. sınıf öğrencileri için uygundur."),
     ])
+    body += oyun_kutu("sihirli-bilsem")
     body += rehberler("Bilsem", "Bilsem sürecine dair <span class=\"hl\">yazılar</span>")
     body += others(s)
     body += contact_block("sihirli-bilsem", "Keşif yolculuğuna <span class=\"hl\">bugün</span> başlayın.")
@@ -850,3 +853,5 @@ if __name__ == "__main__":
     set_lang("tr")
     hata_sayfasi()
     blog_sablonu()
+    import oyunlar_seo
+    oyunlar_seo.yaz()

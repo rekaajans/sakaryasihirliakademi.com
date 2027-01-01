@@ -116,3 +116,15 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 3. **Tutarlı ad, adres, telefon:** Yandex, Apple, Bing, ÖğretmenBulun, Superprof, Facebook, Instagram.
 4. **Yerel bahsetmeler:** Yerel basın bülteni, okul ve veli semineri.
 5. **Search Console:** Ayda bir sorgu ve sıralama kontrolü; 4–15. sıradaki sayfalar için içerik güçlendirme.
+
+## Oyun sayfalarının hedef kelimeleri (blog yazıları bunlarla yarışmasın, bağlantı versin)
+
+| Sayfa | Hedef |
+|---|---|
+| /oyunlar/ | eğitici oyunlar, ücretsiz eğitici oyunlar |
+| /oyunlar/bilsem/ | bilsem oyunları, bilsem zekâ oyunları |
+| /oyunlar/dikkat/ | dikkat oyunları, online dikkat oyunları |
+| /oyunlar/okuma/ | okuma oyunları, hece oyunu, kelime avı |
+
+Metinler `_kaynak/oyunlar_seo.py` içinde; oyun index.html dosyalarında SEO ve BILGI işaretleri arasını elle değiştirmeyin.
+"Zekâ oyunları ve dikkat" yazısı /oyunlar/bilsem/ ve /oyunlar/dikkat/ sayfalarına bağlantı versin.
