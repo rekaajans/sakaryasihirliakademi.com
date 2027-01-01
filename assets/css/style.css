@@ -815,6 +815,8 @@ box-shadow:0 18px 50px -12px rgba(15,27,61,.45);opacity:0;transform:translateY(2
 .oyun-l svg{width:15px;height:15px;color:var(--gold)}
 @media (max-width:600px){.oyun-l{padding:5px 9px;font-size:.74rem}.topbar .tools{gap:6px}}
 @media (max-width:480px){.oyun-l svg{display:none}}
+.oyun-l .oy-uz{font-style:normal}
+@media (max-width:760px){.oyun-l .oy-uz{display:none}}
 .ogiris{position:relative}
 .ogiris summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);padding:6px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:.25s;user-select:none}
 .ogiris summary::-webkit-details-marker{display:none}

@@ -14,7 +14,7 @@ GOOGLE_PROFIL = "https://share.google/ESgKjhQl07efk5lhc"  # Google İşletme Pro
 YANDEX = "https://yandex.com.tr/maps/org/65440781465/"
 ADRES1 = "Cumhuriyet Mah. Çalım Sk. No: 1 Kat: 2 D: 25"
 ADRES2 = "Alya İş Merkezi, Adapazarı / Sakarya"
-V = "32"  # css/js önbellek sürümü
+V = "33"  # css/js önbellek sürümü
 GTM = "GTM-5XNXSCZ3"  # Google etiketi (Analytics'in verdiği)
 
 # Etkin dil: sayfalar üretilirken "tr" veya "en" yapılır
@@ -131,7 +131,7 @@ def header(active):
     <div class="container tb-in">
       <a href="{TEL_LINK}" class="tb-call">{ic('i-phone')}<span class="tb-lbl">{T('<span class="tb-h">Hemen </span>Ara', 'Call<span class="tb-h"> Now</span>')}</span><span class="tb-num">{TEL}</span></a>
       <div class="tools">
-        <a href="/oyunlar/bilsem/" class="oyun-l">{ic('i-shapes')}<span>{T('Oyunlar', 'Games')}</span></a>
+        <a href="/oyunlar/" class="oyun-l">{ic('i-shapes')}<span>{T('<i class="oy-uz">Eğitici </i>Oyunlar', '<i class="oy-uz">Educational </i>Games')}</span></a>
         <details class="ogiris">
           <summary>{ic('i-user')}<span class="og-uzun">{T('Öğrenci girişi', 'Student login')}</span><span class="og-kisa">{T('Giriş', 'Login')}</span></summary>
           <div class="og-menu">

@@ -1,13 +1,13 @@
 <?php
 /**
- * Zekâ Adaları - ortak skor tablosu.
+ * Eğitici oyunlar - ortak skor tablosu. Oyunlar: b = Bilsem, d = Dikkat, o = Okuma, h = genel toplam.
  * Yalnızca takma ad, renk, sınıf ve toplam puan tutulur; gerçek ad, e-posta, IP kaydı yoktur.
  * Veri web'den erişilemeyen klasörde (httpdocs'un bir üstü) durur.
  */
 declare(strict_types=1);
 const SITE = 'sakaryasihirliakademi.com';
 const ENCOK = 5000;            // en fazla oyuncu
-const TAVAN = 180000;          // ulaşılabilecek en yüksek toplam puanın biraz üstü
+const TAVAN = ['b' => 180000, 'd' => 460000, 'o' => 460000]; // ulaşılabilecek en yüksek puanın biraz üstü
 const UNUT = 365 * 86400;      // 1 yıl oynamayan silinir
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -46,15 +46,20 @@ function veri(?callable $f = null): array {
     flock($h, LOCK_UN); fclose($h);
     return $v;
 }
-function tablo(array $v, string $ben): array {
-    uasort($v, fn($a, $b) => $b['t'] <=> $a['t'] ?: $a['u'] <=> $b['u']);
+/** Kayıttaki puan: her oyunun puanı ve sınıfı ayrı durur (b için eski alan adları: t, g). */
+function puan(array $r, string $o): int { return $o === 'h' ? puan($r, 'b') + puan($r, 'd') + puan($r, 'o') : (int)($o === 'b' ? ($r['t'] ?? 0) : ($r['t' . $o] ?? 0)); }
+function sinif(array $r, string $o): int { return (int)($o === 'b' ? $r['g'] : ($r['g' . $o] ?? ($r['gh'] ?? $r['g']))); }
+function tablo(array $v, string $ben, string $o): array {
+    $v = array_filter($v, fn($r, $id) => puan($r, $o) > 0 || (string)$id === $ben, ARRAY_FILTER_USE_BOTH);
+    uasort($v, fn($a, $b) => puan($b, $o) <=> puan($a, $o) ?: $a['u'] <=> $b['u']);
     $ids = array_keys($v); $n = count($ids); $s = array_search($ben, $ids, true); $l = [];
     foreach ($ids as $i => $id) if ($i < 10 || ($s !== false && abs($i - $s) <= 2))
-        $l[] = ['s' => $i + 1, 'n' => $v[$id]['n'], 'c' => $v[$id]['c'], 'g' => $v[$id]['g'], 't' => $v[$id]['t'], 'b' => $id === $ben];
+        $l[] = ['s' => $i + 1, 'n' => $v[$id]['n'], 'c' => $v[$id]['c'], 'g' => sinif($v[$id], $o), 't' => puan($v[$id], $o), 'b' => $id === $ben];
     return ['ok' => true, 'l' => $l, 'n' => $n, 'sira' => $s === false ? 0 : $s + 1];
 }
 $y = $_SERVER['REQUEST_METHOD'] ?? '';
-if ($y === 'GET') { $i = (string)($_GET['i'] ?? ''); cevap(tablo(veri(), preg_match('/^[a-f0-9]{16}$/', $i) ? 'o' . $i : '')); }
+function oyun(mixed $o): string { return in_array($o, ['b', 'd', 'o', 'h'], true) ? $o : 'b'; }
+if ($y === 'GET') { $i = (string)($_GET['i'] ?? ''); cevap(tablo(veri(), preg_match('/^[a-f0-9]{16}$/', $i) ? 'o' . $i : '', oyun($_GET['o'] ?? 'b'))); }
 if ($y !== 'POST') cevap(['ok' => false, 'kod' => 'yontem'], 405);
 $o = $_SERVER['HTTP_ORIGIN'] ?? ''; $ho = strtolower((string)parse_url($o, PHP_URL_HOST));
 if ($o !== '' && $ho !== SITE && !str_ends_with($ho, '.' . SITE) && $ho !== 'localhost') cevap(['ok' => false, 'kod' => 'kaynak'], 403);
@@ -64,19 +69,25 @@ $i = (string)($p['i'] ?? ''); $k = (string)($p['k'] ?? '');
 if (!preg_match('/^[a-f0-9]{16}$/', $i) || !preg_match('/^[a-f0-9]{32}$/', $k)) cevap(['ok' => false, 'kod' => 'kimlik'], 422);
 sinir('y', 400, 600); $i = 'o' . $i; // baştaki harf: tümü rakam olan anahtar sayıya dönüşmesin
 $hash = hash('sha256', $k); $sil = !empty($p['sil']);
-$n = trim((string)($p['n'] ?? '')); $t = (int)($p['t'] ?? 0); $c = max(0, min(4, (int)($p['c'] ?? 0))); $g = max(1, min(3, (int)($p['g'] ?? 1)));
+$n = trim((string)($p['n'] ?? '')); $t = (int)($p['t'] ?? 0); $c = max(0, min(4, (int)($p['c'] ?? 0))); $o = oyun($p['o'] ?? 'b'); $g = max(1, min($o === 'b' ? 3 : 8, (int)($p['g'] ?? 1)));
 if (!$sil && !ad_uygun($n)) cevap(['ok' => false, 'kod' => 'ad'], 422);
-if ($t < 0 || $t > TAVAN) cevap(['ok' => false, 'kod' => 'puan'], 422);
+if ($t < 0 || ($o !== 'h' && $t > TAVAN[$o])) cevap(['ok' => false, 'kod' => 'puan'], 422);
 $v = veri(null); if (!$sil && !isset($v[$i])) sinir('n', 60, 3600);
-$v = veri(function (array $v) use ($i, $hash, $sil, $n, $t, $c, $g): array {
+$v = veri(function (array $v) use ($i, $hash, $sil, $n, $t, $c, $g, $o): array {
     $e = $v[$i] ?? null; $z = time();
     if ($e && !hash_equals($e['h'], $hash)) return $v;
     if ($sil) { unset($v[$i]); return $v; }
     // Puan birden uçamaz: iki kayıt arasında oynanabilecek kadar artabilir
-    $ust = $e ? $e['t'] + 3000 + 60 * ($z - $e['u']) : 40000;
-    $v[$i] = ['n' => $n, 'c' => $c, 'g' => $g, 't' => max($e['t'] ?? 0, min($t, $ust)), 'h' => $hash, 'u' => $z];
+    $r = $e ?? ['g' => min(3, $g), 't' => 0]; $r['n'] = $n; $r['c'] = $c; $r['h'] = $hash; $r['gh'] = $g;
+    if ($o !== 'h') {
+        $eski = puan($r, $o); $ust = $e ? $eski + 3000 + 60 * ($z - $e['u']) : 40000;
+        if ($e && $eski === 0) $ust = max($ust, 40000);
+        $yeni = max($eski, min($t, $ust));
+        if ($o === 'b') { $r['t'] = $yeni; $r['g'] = $g; } else { $r['t' . $o] = $yeni; $r['g' . $o] = $g; }
+    }
+    $r['u'] = $z; $v[$i] = $r;
     foreach ($v as $id => $r) if ($r['u'] < $z - UNUT) unset($v[$id]);
-    if (count($v) > ENCOK) { uasort($v, fn($a, $b) => $b['t'] <=> $a['t'] ?: $b['u'] <=> $a['u']); $v = array_slice($v, 0, ENCOK, true); }
+    if (count($v) > ENCOK) { uasort($v, fn($a, $b) => puan($b, 'h') <=> puan($a, 'h') ?: $b['u'] <=> $a['u']); $v = array_slice($v, 0, ENCOK, true); }
     return $v;
 });
-cevap(tablo($v, $i));
+cevap(tablo($v, $i, $o));

@@ -1,13 +1,4 @@
 /* ===== SORU ÜRETİCİLERİ — çizimden bağımsız, saf mantık. d: zorluk 1..9 ===== */
-const R=n=>Math.floor(Math.random()*n),one=a=>a[R(a.length)],shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-const COL=['kirmizi','mavi','sari','yesil','mor'],HEX={kirmizi:'#e8483f',mavi:'#2f7de1',sari:'#f7b916',yesil:'#2fa866',mor:'#8a56c9'};
-const SHP=['kup','kure','koni','silindir','halka','yildiz'];
-const T=(s,c,n=1,r=0,z=1,f=0)=>({s,c,n,r,z,f}),K=t=>JSON.stringify(t);
-function mk(ans,cands){const seen=new Set([K(ans)]),out=[];for(const c of cands){const k=K(c);if(!seen.has(k)){seen.add(k);out.push(c)}if(out.length===3)break}
- if(out.length<3)return null;const o=shuf([ans,...out]);return{options:o,answer:o.findIndex(x=>K(x)===K(ans))}}
-const retry=f=>(d)=>{for(let i=0;i<500;i++){const q=f(d);if(q)return q}throw Error('soru üretilemedi')};
-function nums(a){return mk(a,shuf([a-1,a+1,a+2,a-2,a+3]).filter(x=>x>0))}
-const DIR=(v=>{const l=Math.hypot(...v);return v.map(x=>x/l)})([1,.95,1.12]);
 // bir küpün kameradan görünüp görünmediği: üç yüzünden örnek noktalar kameraya doğru izlenir
 function seen(cubes){const S=new Set(cubes.map(c=>c.join()));return cubes.every(([x,y,z])=>{let v=0;
  for(const a of[-.3,.3])for(const b of[-.3,.3])for(const p of[[.51,a,b],[a,.51,b],[a,b,.51]]){let hit=0;for(let t=.02;t<9&&!hit;t+=.06)hit=S.has([x+p[0]+DIR[0]*t,y+p[1]+DIR[1]*t,z+p[2]+DIR[2]*t].map(k=>Math.round(k)||0).join());if(!hit)v++}

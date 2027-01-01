@@ -718,7 +718,8 @@ def site_haritasi():
             alt += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url(k, "tr")}"/>'
             oncelik = "1.0" if k == "home" and dil == "tr" else ("0.8" if dil == "tr" else "0.6")
             satir.append(f"  <url>\n    <loc>{SITE}{url(k, dil)}</loc>\n    <lastmod>{bugun}</lastmod>\n    <priority>{oncelik}</priority>{alt}\n  </url>")
-    satir.append(f"  <url>\n    <loc>{SITE}/oyunlar/bilsem/</loc>\n    <lastmod>{bugun}</lastmod>\n    <priority>0.7</priority>\n  </url>")
+    for y in ("", "bilsem/", "dikkat/", "okuma/"):
+        satir.append(f"  <url>\n    <loc>{SITE}/oyunlar/{y}</loc>\n    <lastmod>{bugun}</lastmod>\n    <priority>0.7</priority>\n  </url>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
            + "\n".join(satir) + "\n</urlset>\n")
@@ -765,8 +766,6 @@ HTACCESS = """ErrorDocument 404 /404.html
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
   # Kısa yorum adresi: /yorum -> Google İşletme Profili yorum penceresi (QR kodda bu adres var)
   RewriteRule ^yorum/?$ https://g.page/r/CVs8NndmoVnBEBM/review [R=302,L]
-  # /oyunlar -> şimdilik tek oyun var
-  RewriteRule ^oyunlar/?$ /oyunlar/bilsem/ [R=302,L]
 </IfModule>
 
 # --- Sıkıştırma ---
