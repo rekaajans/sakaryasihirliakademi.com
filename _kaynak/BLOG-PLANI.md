@@ -69,7 +69,7 @@ Her gün sıradaki işaretsiz satır yazılır ve `_kaynak/yazi_yayinla.py` ile 
 | 15 | Bilsem deneme sınavı: ne işe yarar, nasıl değerlendirilir? | Bilsem | ✅ 2026-12-30 /blog/bilsem-deneme-sinavi/ |
 | 16 | Kelime gruplarıyla okuma: göz açıklığı nasıl gelişir? | Hızlı okuma | ✅ 2026-12-31 /blog/kelime-gruplariyla-okuma-goz-acikligi/ |
 | 17 | Sınavda süre yetmiyor: okuma hızının payı | Hızlı okuma | ✅ 2027-01-01 /blog/sinavda-sure-yetmiyor-okuma-hizi/ |
-| 57 | Bilsem örüntü soruları nasıl çözülür? Örnekli anlatım (oyun: /oyunlar/bilsem/ Örüntü) | Bilsem |
+| 57 | Bilsem örüntü soruları nasıl çözülür? Örnekli anlatım (oyun: /oyunlar/bilsem/ Örüntü) | Bilsem | ✅ 2027-01-02 /blog/bilsem-oruntu-sorulari/ |
 | 18 | LGS matematik nasıl çalışılır? Konu konu plan | Matematik |
 | 58 | Bilsem küp sayma soruları: görünmeyen küpler nasıl sayılır? (oyun: Küp Sayma, Görünüm) | Bilsem |
 | 19 | Sınıf düzeyine göre okuma akıcılığı: evde nasıl ölçülür? | Hızlı okuma |
